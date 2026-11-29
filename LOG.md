@@ -505,3 +505,25 @@ Buffer (X 7→10, Facebook 8→10, LinkedIn 8→10):
 - LinkedIn 1 Dec 13:00: A two-gateways (UTM linkedin 2026-12-01_a); 17:00: B any-origin (UTM _b → international-freight-air-sea/)
 Swapped into already-scheduled posts (new files; old files untouched): 30 A v2 on X 30 10:30, FB 30 13:00, LinkedIn 30 13:00; 29 E v2 on Threads and TikTok 29 20:30; 29 B video v3 on TikTok 29 18:00.
 Still to do: IG from 30 Nov 07:30 (A reel cbm-count, Story A 30, C, D, B reel talk-first, Story B 30, E); TikTok/Threads 30 18:00 (B) and 20:30 (E); 30 E card; 30 B video and stories; X/FB 1 Dec; the rest of the 1 Dec set (C/D/E, videos, stories).
+
+## Assets made in run 2026-11-29 06:51
+- 30 E `posters/2026-11-30_e_uk-minimums.jpg`: QUICK TIP, "Shipping from the UK? Know the minimums." Air freight 45 kg minimum weight per shipment; LCL sea freight 1 CBM minimum; "Bigger order? Ask us about a full container (FCL)." Lane: UK. Photo: ship-pink-sky_01 (full-bleed, ANL container ship at dusk, navy scrim behind the headline), one navy-glass stats panel with a vertical rule. Facts from shipping-from-uk-to-kenya/ ("Minimum weight- 45KG", "Minimum 1 CBM"), read this run. Question: which fits your next UK order, air or LCL? QA: fixed (round 1: layout repeated the photo-band-on-top template, rebuilt full-bleed; round 2: teal headline contrast on the pink sky, scrim added).
+- Story A 30 `posters/stories/2026-11-30_a_cbm-count_v2_story.jpg`: poster 1:1 at y=130-1480 on darkened, desaturated containers-topdown_01 with teal rules and the cue "Tap the link for the full LCL guide"; sticker zone about y=1590-1700. QA: fixed (round 1: top band cut from 250 to 130 px to free the sticker zone).
+- 30 B video (talk-first): rendered twice (zoom/wipe, then split/wipe, maritime, backdrop ship-aerial_02). The reviewer flagged near-empty navy frames at both transitions in both versions, so it was dropped and not pushed; TikTok 30 Nov 18:00 uses the still talk-first_v2.jpg instead. QA: dropped (transitions pass through blank navy frames; template follow-up needed).
+- Reused, re-checked by the reviewer: 30 C transit-uganda, 1 Dec A two-gateways, 30 B talk-first_v2, 30 A cbm-count video cover. QA: pass.
+- 2 Dec (Wed) article-link post: shipping-from-usa-to-kenya/ (lane: USA; plan Week 3 Wed is cost clarity, but the USA lane was used to balance the lanes). Facts: export documentation in the USA, freight booking, clearance, duties and taxes, delivery within Kenya; major international airlines; LCL/FCL in 20ft or 40ft; advice on restricted items, documentation and estimated duties "to avoid unexpected costs". The rest of the 2 Dec set is still to design.
+
+## Scheduled this run (2026-11-29 06:51)
+Push check: OK (detached HEAD → main reset to origin/main; dry-run "Everything up-to-date"). Metricool not used. Claude Docs plan read (Week 3). Clearon pages read via curl this run: shipping-from-uk-to-kenya, shipping-from-usa-to-kenya, air-freight-china-to-kenya-guangzhou-hong-kong, how-to-calculate-landed-cost-in-kenya, 40ft-container-china-to-kenya-landed-cost.
+Quality gate: 3 new assets (1 card, 1 story, 1 video) + 4 reused + 12 captions; independent reviewer agent, 3 rounds. Passed first time: the 4 reused assets and 8 captions. Fixed: card E (layout, then contrast), Story A (sticker zone), captions TH 30 B, TH 30 E, X 1 Dec link (each given a specific ask), LI 2 Dec ("so there are no unexpected costs" became "to help you avoid unexpected costs"). Dropped: 30 B video.
+Failures: none new in the last 48 h. Two older errors are still listed (IG 23 Nov 6b031d1dc72676f5e944559d "stuck processing", Threads 25 Nov 6b050a83db52b449cf22439c media); both are older than 48 h and were handled in earlier runs.
+X on Sunday 29 Nov: 17:00 and 20:00 were left empty on purpose (INSIGHTS: keep Sundays light on X; three X posts already).
+Buffer 2 (IG 7→10, TikTok 8→10, Threads 8→10):
+- Instagram 30 Nov 07:30: A cbm-count REEL (split/wipe, ambient, offset 5100); 08:00: Story A (sticker → lcl-shipping-india-to-kenya/ UTM instagram 2026-11-30_a); 10:00: C transit-uganda
+- TikTok 30 Nov 18:00: B talk-first_v2 STILL (video dropped); 20:30: E uk-minimums
+- Threads 30 Nov 18:00: B talk-first_v2 (UTM threads _b → lcl-shipping-india-to-kenya/); 20:30: E uk-minimums (UTM threads _e → shipping-from-uk-to-kenya/)
+Buffer (X 8→10, Facebook 8→10, LinkedIn 9→10):
+- X 1 Dec 08:00: article link air-freight-china-to-kenya-guangzhou-hong-kong/ (UTM x 2026-12-01_link); 10:30: A two-gateways (UTM x _a)
+- Facebook 1 Dec 10:00: article link (linkAttachment, UTM facebook 2026-12-01_link); 13:00: A two-gateways (UTM facebook _a)
+- LinkedIn 2 Dec 11:00: article link shipping-from-usa-to-kenya/ (UTM linkedin 2026-12-02_link)
+Still to do: IG from 30 Nov 13:00 (D question-dubai, B reel talk-first (needs a video that passes, or the still), Story B 30, E uk-minimums); TikTok/Threads from 1 Dec; X 1 Dec 12:00 onwards (C); FB 1 Dec 17:00 (C) and 20:00 (B any-origin); the 1 Dec C/D/E cards, 1 Dec A/B videos and stories; the 2 Dec set (USA/cost clarity).

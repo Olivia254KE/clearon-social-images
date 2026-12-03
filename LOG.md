@@ -555,3 +555,42 @@ Buffer (X 7→10, Facebook 6→10, LinkedIn 7→10):
 - Facebook 1 Dec 17:00: C; 20:00: B any-origin; 2 Dec 10:00: article link shipping-from-usa-to-kenya (UTM facebook 2026-12-02_link); 13:00: A whole-bill (UTM _a → italy)
 - LinkedIn 2 Dec 13:00: A whole-bill; 17:00: B usa-chain (UTM _b → usa); 3 Dec 11:00: article link exporting-from-kenya-documents-required-guide (UTM linkedin 2026-12-03_link)
 Still to do: Instagram from 1 Dec 13:00 (D, B reel any-origin, Story B 1 Dec, E); TikTok/Threads 2 Dec; X 2 Dec; FB 2 Dec 17:00/20:00; LinkedIn 3 Dec 13:00/17:00; 2 Dec C/D/E cards, 2 Dec A/B videos and stories; Story B 1 Dec (any-origin, wa.me sticker).
+
+## Assets made in run 2026-12-03 06:51
+Note: Buffer queues were nearly empty at the start of this run (Buffer 2: 0 scheduled; Buffer: 1 LinkedIn post), so runs between 30 Nov 06:51 and today appear not to have run or logged. No error posts in either account in the last 48 h.
+Themes: Claude Docs plan Week 3. Thu 3 Dec = customs clearance mistakes (origin-neutral); Fri 4 Dec = peak season + quote checklist. Lanes 3 Dec: neutral/Mombasa, China, DRC transit. Lanes 4 Dec: Mombasa peak, India, Dubai, Switzerland. Clearon pages read via curl this run: customs-clearance-mistakes-kenya, peak-season-shipping-kenya, shipping-from-china-to-kenya, shipping-from-india-to-kenya, shipping-from-dubai-to-kenya, air-freight-from-switzerland-to-kenya, container-transit-to-drc-through-mombasa, shipping-from-south-korea-to-kenya (not used).
+- 3 A `posters/2026-12-03_a_choose-cfs.jpg`: educational, "Choose your CFS, or it gets chosen for you". Since Dec 2025, cargo with no CFS nomination is allocated a CFS automatically; there is a "you nominate" vs "no nomination" fork; confirm the nomination clause on the Bill of Lading. Photo: terminal-carriers_01 (top). Fact source: customs-clearance-mistakes-kenya/. QA: fixed (2 rounds: "CFSA" wording dropped, cards shortened, block moved down).
+- 3 B `posters/2026-12-03_b_china-to-site.jpg`: CTA "From your supplier in China to your site". Full-bleed ship-crane-bluehour_01; sea ports card (Shanghai, Qingdao, Nansha, Tianjin → Mombasa); who-we-serve tags; WhatsApp button. Source: shipping-from-china-to-kenya/. QA: pass.
+- 3 C `posters/2026-12-03_c_five-year-audit.jpg`: DID YOU KNOW: KRA can open a post-clearance audit up to five years after clearance. Big "5"; container-stack-texture_01 greyscale under navy. Source: customs-clearance-mistakes-kenya/. Question: how do you store your import records? QA: pass.
+- 3 D `posters/2026-12-03_d_drc-where.jpg`: QUESTION OF THE DAY: where in the DRC is your container going? Drawn route Mombasa → Nairobi → Uganda → DRC border points, forking to Beni, Goma and Bukavu; terminal-aerial_01 under navy. Source: container-transit-to-drc-through-mombasa/. QA: fixed (2 rounds: pin order north to south, photo swap from terminal-topdown_01, navy scrim behind the headline).
+- 3 E `posters/2026-12-03_e_hs-code-tip.jpg`: QUICK TIP: don't just accept your supplier's HS code; it decides your duty rate, whether permits apply and how customs treats your goods. White paper layout, container-doors_02 strip. Source: customs-clearance-mistakes-kenya/. QA: fixed (photo swap, logo scrim, eyebrow, spacing).
+- Story B 3 Dec `posters/stories/2026-12-03_b_china-to-site_story.jpg`: native 9:16; WhatsApp sticker zone about y 1395–1578. QA: pass.
+- 3 B video `posters/videos/2026-12-03_b_china-to-site.mp4` (+ _cover.jpg): seed 20261205; STYLE transitions=split,wipe; mood=maritime; slide 7 s; backdrop containers-dark-sky_01 (port-sea-panorama_01 was tried first and gave a flat grey band); 13.6 s; offset 5100. QA: pass.
+- 4 A CAROUSEL, 7 slides `posters/2026-12-04_a_peak-plan_01..07.jpg`, PDF `posters/docs/2026-12-04_a_peak-plan.pdf`: "Peak season at Mombasa? Plan around it."
+  - Slide 2: roughly late Oct–Jan; heaviest traffic in November.
+  - Slides 3–6: 4 of the guide's 5 ways (ship earlier; budget for surcharges; regular updates; an agent who tracks the port). The CFS nomination way was skipped because 3 A used it.
+  - Slide 7: WhatsApp CTA.
+  - Photos: port-sea-panorama_01, terminal-aerial-overcast_01, cranes-sky_01, bulker-golden-hour_01, ship-tugs-wide_01, crane-containers-sky_01, ship-tugs_01.
+  - Source: peak-season-shipping-kenya/.
+  - QA: fixed (logo scrims; slide 2 rebalanced; slide 5 given a second guide line and re-aligned).
+- Story A 4 Dec `posters/stories/2026-12-04_a_peak-plan_story.jpg`: native 9:16 hook; sticker → peak guide. QA: pass.
+- 4 A video `posters/videos/2026-12-04_a_peak-plan.mp4` (+ _cover.jpg): native 9:16 hook (no carousel UI) + slides 2–6; seed 20261205; STYLE transitions=wipe (all); mood=ambient; slide 6.5 s; no backdrop (clean navy frame); 45.6 s; offset 4850. QA: fixed (the first render's split transition showed a near-empty navy frame, and the backdrop gave a grey sky band).
+- 4 B `posters/2026-12-04_b_india-urgent-parts.jpg`: CTA "Production waiting on a part from India?" Air may be worth it even if the cost per kg is higher than sea; Air/Sea strip; "Send us: the part, its weight and size, and your supplier's city". No photo: navy gradient with a drawn dotted route, Kenya ← India. Source: shipping-from-india-to-kenya/. QA: fixed (3 rounds: the air-night-apron_01 versions repeated 1 Dec A; the route was mirrored; a background seam).
+- 4 B video `posters/videos/2026-12-04_b_india-urgent-parts.mp4` (+ _cover.jpg): seed 20261206; transitions wipe_up; mood=pluck; backdrop terminal-topdown_01; 13.6 s; offset 5100. QA: pass (final).
+- 4 C `posters/2026-12-04_c_dubai-lcl-fcl.jpg`: THIS OR THAT: Dubai LCL vs FCL (white and blue cards, VS badge); container-canyon_01. Source: shipping-from-dubai-to-kenya/. QA: fixed (spacing, overlay, added source lines).
+- 4 D `posters/2026-12-04_d_swiss-special-cargo.jpg`: QUICK TIP: special cargo from Switzerland? Tell us before you book (checklist: dangerous goods, temperature-sensitive, regulated pharma). No photo: navy band and teal. Source: air-freight-from-switzerland-to-kenya/. QA: fixed (crane photo dropped; three-card row replaced with a checklist).
+- 4 E quote card: QA dropped (photo reuse within the day and the quote format repeated 28 Nov). Not pushed.
+
+## Scheduled this run (2026-12-03 06:51)
+Push check: OK (main = origin/main; dry-run "Everything up-to-date"). Metricool not used. Claude Docs plan read (Week 3). Photo hosts: the classifier refused the probe of unsplash.com/pexels.com search, so no new photos were added.
+Quality gate: 26 new assets (5 + 4 cards/posters, 7 carousel slides, PDF, 2 stories, 3 videos + covers) + 46 captions; independent reviewer agent, 3 Dec: 2 rounds, 4 Dec: 3 rounds. Passed first time: 3 B, 3 C, Story B, 3 B video, slides 1/3/4/6/7, Story A, most captions. Dropped: 4 E.
+Failures: none in the last 48 h.
+Buffer 2:
+- Instagram 3 Dec 10:00 C; 13:00 D; 18:00 B REEL (offset 5100); 18:30 Story B (wa.me sticker); 20:30 E | 4 Dec 07:30 A REEL (offset 4850); 08:00 Story A (sticker peak UTM instagram 2026-12-04_a); 10:00 C; 13:00 D; 18:00 B REEL → 10/10
+- TikTok 3 Dec 10:00 C; 13:00 D; 18:00 B VIDEO; 20:30 E | 4 Dec 07:30 A VIDEO; 10:00 C; 13:00 D; 18:00 B VIDEO → 8
+- Threads (INSIGHTS: max 3 a day) 3 Dec 10:00 C; 13:00 A; 18:00 B | 4 Dec 07:30 A carousel (7); 10:00 C; 18:00 B → 6
+Buffer:
+- X 3 Dec 10:30 A; 12:00 C; 17:00 B; 20:00 D | 4 Dec 08:00 link air-freight-from-switzerland (UTM x 2026-12-04_link); 10:30 A (slides 1, 2, 3, 7); 12:00 C; 17:00 B; 20:00 D → 9
+- Facebook 3 Dec 10:00 link customs-clearance-mistakes (UTM _link); 13:00 A; 17:00 C; 20:00 B | 4 Dec 10:00 link switzerland; 13:00 A carousel (7); 17:00 C; 20:00 B → 8
+- LinkedIn 3 Dec 11:00 (existing link post); 13:00 A; 17:00 B | 4 Dec 11:00 link switzerland; 13:00 A PDF document; 17:00 B → 6
+Still to do: TikTok 4 Dec 20:30 (E dropped); the 5 Dec set (Sat) onwards.

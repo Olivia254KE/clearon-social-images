@@ -1,17 +1,20 @@
 # Clearon Logistics social autopilot: handover to Claude Code
 
-This is the complete brief for the twice-daily social media run. It replaces the scheduled-task prompt, the standing rules in INSIGHTS.md "OWNER FEEDBACK", and what earlier runs learned. It is the repository's `CLAUDE.md`, so every run loads it automatically.
+This is the complete brief for the daily social media run. It replaces the scheduled-task prompt, the standing rules in INSIGHTS.md "OWNER FEEDBACK", and what earlier runs learned. It is the repository's `CLAUDE.md`, so every run loads it automatically.
 
 ---
 
 ## 1. What the run does
 Clearon Logistics is a Kenyan clearing and forwarding company. It sells air and sea freight (FCL and LCL) from any country, customs clearing at Mombasa Port and JKIA, and transit to Uganda, Rwanda and the DRC. Its customers are commercial importers and exporters, not retail.
 
-Run at **06:51 and 14:51 Africa/Nairobi**. Each run keeps every Buffer channel filled with designed posts, cards, carousels, videos and Stories. Everything is fully automatic: never ask the owner a question, never wait for approval, and never leave a step for the owner to do. If something fails, use the fallbacks and keep going. Fewer, better posts are preferred to full slots with weak content.
+Run once a day at **06:51 Africa/Nairobi** (main run), plus a light **20:51 Africa/Nairobi** check (see below). Each main run keeps every Buffer channel filled with designed posts, cards, carousels, videos and Stories. Everything is fully automatic: never ask the owner a question, never wait for approval, and never leave a step for the owner to do. If something fails, use the fallbacks and keep going. Fewer, better posts are preferred to full slots with weak content.
+
+- **Main run (06:51):** build and schedule tomorrow's full set, plus any of today's slots that are still at least 2 hours away. Don't build further ahead: Instagram carries 7 a day (with 2 Stories) against Buffer's 10-per-channel cap, so one day ahead keeps room for retries.
+- **Evening check (20:51):** read both Buffer queues only. If tomorrow already has its posts on every channel (Instagram, TikTok, Threads, X, Facebook, LinkedIn), stop: build nothing, write nothing, push nothing, and end with one line "Evening check: tomorrow full". If tomorrow is missing posts (the morning run failed or was partial), run this brief in full for tomorrow's empty slots only, then log it as a catch-up run.
 
 ## 2. Running it in Claude Code
 - **Schedule:** Claude Code has no built-in recurring timer. Use one of these:
-  - cron on an always-on machine: `51 3,11 * * *` in UTC = 06:51 and 14:51 EAT, running `cd <repo> && claude -p "Run the Clearon autopilot per CLAUDE.md" --permission-mode acceptEdits`;
+  - cron on an always-on machine: `51 3 * * *` in UTC = 06:51 EAT (main run) and `51 17 * * *` = 20:51 EAT (evening check), running `cd <repo> && claude -p "Run the Clearon autopilot per CLAUDE.md" --permission-mode acceptEdits`;
   - a GitHub Actions schedule using `anthropics/claude-code-action`.
 - **Environment variables** (keep them secret, never commit them):
   - `BUFFER_KEY_MAIN`: Buffer API key for info@clearonlogistics.co.ke (LinkedIn, Facebook, X);

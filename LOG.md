@@ -594,3 +594,32 @@ Buffer:
 - Facebook 3 Dec 10:00 link customs-clearance-mistakes (UTM _link); 13:00 A; 17:00 C; 20:00 B | 4 Dec 10:00 link switzerland; 13:00 A carousel (7); 17:00 C; 20:00 B → 8
 - LinkedIn 3 Dec 11:00 (existing link post); 13:00 A; 17:00 B | 4 Dec 11:00 link switzerland; 13:00 A PDF document; 17:00 B → 6
 Still to do: TikTok 4 Dec 20:30 (E dropped); the 5 Dec set (Sat) onwards.
+
+## Assets made in run 2026-12-04 14:51 (first Claude Code run; started ~17:00 EAT)
+Setup: cloud session; personal environment "clearon-social-images" (allows clearonlogistics.co.ke, images.unsplash.com, images.pexels.com); Playwright 1.63 Python to match the pre-installed Chromium; npm fonts in ../node_modules. No Buffer API keys: queues read and posts sent through the Buffer MCP connectors (plan.py --scheduled; publish.py schedule --via mcp).
+Themes 5 Dec (Sat): India vs China sourcing (China/India), transit via Naivasha ICD (transit), local marine insurance (compliance), South Korea (worldwide), Jamhuri Day planning (seasonal). Pages read this run: india-vs-china-importing-to-kenya, transit-cargo-through-kenya, marine-cargo-insurance-kenya-mandatory, shipping-from-south-korea-to-kenya, how-to-calculate-landed-cost-in-kenya, incoterms-explained-kenya-import.
+Photos: no new photo kept. truck-road-aerial_01 (Pexels) was added then rejected by the reviewer (DAY & ROSS branding on the trailer) and removed with its credit line; Pexels 14005602 rejected earlier (haulier branding).
+- 5 A CAROUSEL, 6 slides `posters/2026-12-05_a_india-or-china_01..06.jpg`, PDF `posters/docs/2026-12-05_a_india-or-china.pdf`: hook (ship-aerial_02) + "STEP n OF 4" slides (product spec; supplier checks with India IEC / China supplier documents; gateways; landed cost list) + WhatsApp CTA. QA: fixed (round 1 repeated the 4 Dec device; round 2 misleading duplicate columns on slides 2, 3, 5).
+- 5 A video `posters/videos/2026-12-05_a_india-or-china.mp4` (+ _cover.jpg): native 9:16 hook + slides 2–5; seed 20261206; wipe; maritime; 39.1 s; offset 4850. QA: pass.
+- 5 B `posters/2026-12-05_b_transit-label.jpg`: light shipping-label graphic, Naivasha ICD transit fact. Photo-free after the truck photo was rejected. QA: fixed (double negative removed).
+- 5 B video `posters/videos/2026-12-05_b_transit-label.mp4` (+ _cover.jpg): seed 20261207; wipe_up; piano; tagline "MOMBASA · NAIVASHA ICD · TRANSIT" (new make_video --tagline option); 13.6 s; offset 5100. QA: pass.
+- 5 C `posters/2026-12-05_c_myth-insurance.jpg`: myth vs fact, Section 16A Marine Insurance Act. QA: pass.
+- 5 D `posters/2026-12-05_d_korea-question_v2.jpg`: question of the day, teal with navy logo badge. QA: fixed (logo contrast; badge inside the margin).
+- 5 E `posters/2026-12-05_e_jamhuri-stamp.jpg`: quick tip, Jamhuri Day (Sat 12 Dec public holiday) stamp card. QA: fixed (round 1 repeated the 29 Nov tile strip).
+- Stories `posters/stories/2026-12-05_a_india-or-china_v2_story.jpg`, `posters/stories/2026-12-05_b_transit-label_story.jpg`: footer moved to end at y 1670 (clear of the sticker zone). QA: fixed.
+
+## Scheduled this run (2026-12-04 14:51)
+Push check: OK. Metricool not used. Quality gate: one fresh reviewer agent, 3 rounds, all pass.
+Buffer 2:
+- Instagram 5 Dec 07:30 A REEL; 08:00 Story A; 10:00 C; 13:00 D; 18:00 B REEL; 18:30 Story B; 20:30 E → 7
+- TikTok 5 Dec 07:30 A VIDEO; 10:00 C; 13:00 D; 18:00 B VIDEO; 20:30 E → 5
+- Threads 5 Dec 07:30 A carousel (6); 10:00 C; 18:00 B → 3
+Buffer:
+- X 5 Dec 08:00 link landed-cost (UTM x 2026-12-05_link); 10:30 A (slides 1, 2, 3, 6); 12:00 C; 17:00 B; 20:00 D → 5
+- Facebook 5 Dec 10:00 link landed-cost; 13:00 A carousel (6); 17:00 C; 20:00 B → 4
+- LinkedIn 5 Dec 11:00 link landed-cost; 13:00 A PDF document; 17:00 B → 3
+Total 27 posts, each checked once in Buffer, no errors. The 12 Buffer (X/Facebook/LinkedIn) posts were sent from a separate fresh session after the permission fix.
+Failures: none. Skipped: Instagram/TikTok 4 Dec 20:30 E (too close to post time when scheduling).
+Owner actions done this run: `.claude/settings.json` fixed (path, file name, connector IDs); Buffer connector "Create Post" set to Always allow on claude.ai (that connector setting, not the repo file, was what kept asking for approval).
+Schedule change: one main run a day at 06:51 EAT (builds tomorrow) plus a 20:51 EAT check that only rebuilds if tomorrow is missing posts. Instagram Stories kept.
+To check next run: LinkedIn 5 Dec 13:00 PDF showed 0 pages (likely still processing); first no-prompt run on the Instagram/TikTok/Threads connector. Empty: 6 Dec onwards (next run).

@@ -94,7 +94,7 @@ def to_vertical(path):
     return bg
 
 
-def render_cards(nm, headline):
+def render_cards(nm, headline, tagline='MOMBASA PORT · JKIA · CHINA · INDIA'):
     """Render intro background and end card with headless Chrome (brand fonts)."""
     from playwright.sync_api import sync_playwright
     f = lambda pkg, file: f"data:font/woff2;base64,{b64(os.path.join(nm, '@fontsource', pkg, 'files', file))}"
@@ -122,7 +122,7 @@ def render_cards(nm, headline):
       <div class=c style="top:1330px;font-weight:500;font-size:40px">info@clearonlogistics.co.ke</div>
       <div class=c style="top:1400px;font-weight:500;font-size:34px;color:#9fe9e2">clearonlogistics.co.ke</div>
       <div class=c style="top:1640px;font-weight:500;font-size:28px;letter-spacing:8px;opacity:.75">
-      MOMBASA PORT · JKIA · CHINA · INDIA</div></body></html>"""
+      {tagline}</div></body></html>"""
     out = {}
     with sync_playwright() as p:
         exe = '/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None
@@ -381,6 +381,8 @@ def main():
                     help='seconds the WhatsApp end card holds (default 5.0, long enough to note the number)')
     ap.add_argument('--backdrop', default=None,
                     help='optional real photo (e.g. brand/backgrounds/x.jpg) shown darkened behind 4:5 posters')
+    ap.add_argument('--tagline', default='MOMBASA PORT · JKIA · CHINA · INDIA',
+                    help='end-card bottom line (default unchanged)')
     ap.add_argument('--motion', default='still', choices=['still', 'zoom'],
                     help='still (default): slides held pixel-sharp; zoom: slow bicubic push-in')
     a = ap.parse_args()
@@ -390,7 +392,7 @@ def main():
     if a.end_seconds: END = a.end_seconds
 
     nm = find_node_modules(a.node_modules)
-    cards = render_cards(nm, a.headline.upper())
+    cards = render_cards(nm, a.headline.upper(), a.tagline.upper())
     logo = Image.open(os.path.join(REPO, 'brand', 'logo_white.png')).convert('RGBA')
     slides = [to_vertical(s) for s in a.slides]
 

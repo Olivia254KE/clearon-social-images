@@ -41,4 +41,3 @@ All photos: Unsplash License (https://unsplash.com/license): free for commercial
 | warehouse-racks_01.jpg | Ashley | https://unsplash.com/photos/28b8xlTT5t4 | 2400x3188 | warehouse aisle with forklift and racks |
 | ship-tugs-wide_01.jpg | william william | https://unsplash.com/photos/NndKt2kF1L4 | 2400x1602 | ships and tugs at port, golden hour (full frame) |
 | container-doors-lowangle_01.jpg | OSG Containers | https://unsplash.com/photos/uyDNkvdIKv8 | 2400x1800 | low-angle container doors, bright sky (full frame) |
-| truck-road-aerial_01.jpg | Erik Mclean | https://www.pexels.com/photo/aerial-photography-of-a-container-truck-on-the-road-near-by-the-forest-9195241/ (Pexels License) | 2400x1800 | aerial: white trailer truck on a forest highway; no faces; only small unreadable trailer decals, no logistics-company name; added 2026-12-04 |

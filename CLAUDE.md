@@ -1,0 +1,332 @@
+# Clearon Logistics social autopilot: handover to Claude Code
+
+This is the complete brief for the twice-daily social media run. It replaces the scheduled-task prompt, the standing rules in INSIGHTS.md "OWNER FEEDBACK", and what earlier runs learned. It is the repository's `CLAUDE.md`, so every run loads it automatically.
+
+---
+
+## 1. What the run does
+Clearon Logistics is a Kenyan clearing and forwarding company. It sells air and sea freight (FCL and LCL) from any country, customs clearing at Mombasa Port and JKIA, and transit to Uganda, Rwanda and the DRC. Its customers are commercial importers and exporters, not retail.
+
+Run at **06:51 and 14:51 Africa/Nairobi**. Each run keeps every Buffer channel filled with designed posts, cards, carousels, videos and Stories. Everything is fully automatic: never ask the owner a question, never wait for approval, and never leave a step for the owner to do. If something fails, use the fallbacks and keep going. Fewer, better posts are preferred to full slots with weak content.
+
+## 2. Running it in Claude Code
+- **Schedule:** Claude Code has no built-in recurring timer. Use one of these:
+  - cron on an always-on machine: `51 3,11 * * *` in UTC = 06:51 and 14:51 EAT, running `cd <repo> && claude -p "Run the Clearon autopilot per CLAUDE.md" --permission-mode acceptEdits`;
+  - a GitHub Actions schedule using `anthropics/claude-code-action`.
+- **Environment variables** (keep them secret, never commit them):
+  - `BUFFER_KEY_MAIN`: Buffer API key for info@clearonlogistics.co.ke (LinkedIn, Facebook, X);
+  - `BUFFER_KEY_IG`: Buffer API key for olivia.grace.studynotes@gmail.com (Instagram, TikTok, Threads);
+  - `CLEARON_NODE_MODULES`: folder with the npm packages;
+  - `CLEARON_WORK`: scratch folder, default `../clearon-work`.
+  - Keys are made in Buffer at Settings → API → Personal Access → "+ New Key" (one per account; the free plan allows 1). Choose the 1-year expiry and renew it before it lapses.
+  - Test both keys once with `python3 tools/publish.py apitest`: it saves one draft per account, which never publishes. Delete the drafts afterwards.
+- **MCP servers** (`claude mcp add …`): Buffer and Buffer 2 are a fallback if the API keys are missing or failing; Claude Docs is optional (use §5 if it isn't there).
+- **Permissions** (`.claude/settings.json`):
+  - allow `Bash(git:*)`, `Bash(python3:*)`, `Bash(node:*)`, `Bash(npm:*)`, `Bash(curl:*)`, `Bash(ffmpeg:*)`, and the Buffer MCP tools;
+  - allow web fetch for clearonlogistics.co.ke, images.unsplash.com and images.pexels.com.
+- **One-time setup:**
+  - `npm i @fontsource/anton @fontsource/poppins lucide-static` in a folder next to the repo, then set `CLEARON_NODE_MODULES` to it;
+  - `pip install playwright pillow beautifulsoup4 && playwright install chromium`;
+  - ffmpeg with x264 and AAC support.
+- **Notifications:** headless Claude Code has no phone push. End every run by appending the summary (§15) to LOG.md. If something needs the owner, also open a GitHub issue in the repository titled `[ACTION NEEDED] …`, or send an email if you add an email MCP. That issue or email is the alert.
+
+## 3. Scripts do the routine work; Claude does the judgement
+The scripts in `tools/` cost almost no tokens. Never do their jobs by hand.
+
+| Script | What it does |
+|---|---|
+| `plan.py [--days 3]` | Reads both Buffer queues and failed posts (last 48 h) via the API and lists every empty slot (45-minute rule, 2-hour lead, 10-per-channel cap, Threads 3 a day, Instagram Stories counted). Also lists photos free to use (not in the last 7 days; same-photo twins handled) and pages used in the last 28 days. Writes `plan.json`. Without API keys: `--scheduled FILE`, a JSON list of `{"channel","dueAt"}` saved from the MCP `list_posts`. |
+| `render_kit.py` | Design helpers: `page()`, `render()` (with the qa_dom layout check), `photo()`, `photo_crop()`, `icon()`, fonts, logo, footer. Claude writes only each asset's body HTML and CSS. |
+| `build.py video <make_video args>` | Makes a video and records its thumbnail offset, cover and style in `videos.json`. |
+| `build.py check <dates>` | Makes or refreshes carousel PDFs, runs the file checks on images, Stories and videos, makes the review sheets, and runs the caption checks on `posts.json`. Prints ALL CHECKS PASSED. |
+| `publish.py push` | Commits and pushes to main (retries once), then confirms every image and video link in `posts.json` returns 200. |
+| `publish.py schedule` | Schedules every post in `posts.json` through the Buffer API and appends the results to LOG.md. `--dry-run` previews. Without keys (or with `--via mcp`) it writes `mcp_calls.json`: the exact create_post arguments for Claude to send through the Buffer MCP tools, unchanged. |
+| `publish.py apitest` | One-off check of the API keys (saves a draft per account). |
+
+**`posts.json`** (in the work folder) is the one file Claude writes for scheduling. It is a list of:
+```
+{"label":"5 A","channel":"instagram|tiktok|threads|x|facebook|linkedin","due":"2026-12-05T07:30",
+ "text":"…","images":[{"path":"posters/…jpg","alt":"…"}],"video":"posters/videos/…mp4","story":true,
+ "link":"https://…(link preview, or Story sticker)","pdf":"posters/docs/…pdf","pdf_title":"…","thumb":"posters/…_01.jpg",
+ "title":"TikTok title","card":true,"fact_source":"https://clearonlogistics.co.ke/<page>/"}
+```
+`publish.py` fills in channel IDs, metadata (Facebook type, Instagram post/reel/story, TikTok title, Threads type, link previews), UTC times, raw URLs and video offsets.
+
+**Other token-saving rules (quality stays the same):**
+1. Read Clearon pages as text: fetch with curl, strip to text with BeautifulSoup (cut at "Connecting Kenya to the world"), save to scratch files and grep. Never paste whole pages into context.
+2. Check images on contact sheets; open a full-size crop only where something looks wrong.
+3. Run one reviewer agent for the whole run and send fixes back to the same agent.
+4. Read the content plan doc only when the dated rotation changes (it is about 135k characters). The rotation is copied in §5.
+5. Keep LOG.md entries to one line per asset.
+
+**API note:** the API path was built from Buffer's documentation but has not yet made a real post. Run `apitest` first. If the API rejects a field, fix it in `publish.py` (Buffer's API explorer: https://developers.buffer.com/explorer.html) or use `--via mcp`, whose format is proven.
+
+## 4. Run order
+1. **Repo:**
+   - `git fetch origin main && git checkout -B main origin/main` (the clone is often left on a detached HEAD);
+   - `git push --dry-run origin main`; its result goes in the first line of the summary;
+   - read the end of LOG.md and INSIGHTS.md.
+2. **Plan:** `python3 tools/plan.py`.
+   - Failed posts: skip any failure LOG.md already records as handled. For the rest, fix the cause and add a corrected copy to `posts.json` for the next matching empty slot (today if possible).
+   - Common causes: a PNG image, an embedded ICC profile, a caption over the limit, a media rejection (re-save the file under a new name).
+   - Retry each failure at most once and never delete the failed post. Log it under "Failures".
+3. **Content:** pick the themes (§5), lanes and formats for the days with empty slots; soonest first. If time is short, cover today and tomorrow first.
+4. **Facts:** read the Clearon pages you need; check LOG.md for repeats.
+5. **Assets:** design with `render_kit.py`, make videos with `build.py video`, look at each asset (§8, §9).
+6. **Captions:** write `posts.json`.
+7. **Checks:** `build.py check <dates>` until ALL CHECKS PASSED, then the design review (§10).
+8. **Publish:** `publish.py push`, then `publish.py schedule`, then add the per-asset LOG.md lines and the summary (§15), and commit and push LOG.md.
+
+## 5. Content plan, themes and lanes
+- **Source of truth:** the Claude Docs content plan "Clearon Logistics — Weekly Social Media Content Plan" (slug 52c63717-de65-4365-a3a0-16c7b179a21e).
+- **Week 4 (8–14 Dec), focus: sectors and planning Q1 imports.** Each entry is a page on clearonlogistics.co.ke:
+  - Mon: kenya-2026-import-compliance-overhaul
+  - Tue: clearing-agent-fcl-vs-lcl-kenya
+  - Wed: cost-of-choosing-clearing-agent-on-price-alone
+  - Thu: importing-chemicals-into-kenya-nema, importing-telecommunications-equipment-into-kenya
+  - Fri: "Planning Q1 imports?" with shipping-from-china-to-kenya, shipping-from-india-to-kenya and the quote checklist
+  - Video: owner's year-end message, how-long-does-shipping-from-china-to-kenya-take
+  - Extra: live "Importer Clinic: planning Q1 and Chinese New Year"
+- **After Week 4:** don't stop. Keep cycling through the lanes (China, India, worldwide origins, transit and exports, compliance, costs and process, sectors), using page URLs not used in the last 4 weeks. The site's sitemap is https://clearonlogistics.co.ke/sitemap_index.xml (it includes the clearing-agent-for-… sector guides and export guides).
+- **Lane balance:** China and India together are about half of all content. Rotate the rest through Dubai/UAE, the UK, the USA, Europe (Italy; Switzerland air), South Korea, other origins, transit to Uganda/Rwanda/DRC, exports from Kenya, sector clearing and origin-neutral compliance.
+  - At least 2 non-China/India posts a week, including a transit or export post every fortnight.
+  - Don't run the transit lane three days in a row.
+  - Calls to action welcome any origin: "from China, India, Dubai, the UK, the US, Europe or anywhere else".
+- **Lane pages** (all under https://clearonlogistics.co.ke/, each ending with "/"):
+  - Freight and services: international-freight-air-sea, clearing-forwarding-services
+  - Origins: shipping-from-dubai-to-kenya, -uk-, -usa-, -italy-, air-freight-from-switzerland-to-kenya, shipping-from-south-korea-to-kenya, -china-, -india-
+  - Transit and exports: container-transit-to-uganda/rwanda/drc-through-mombasa, transit-cargo-through-kenya, exporting-from-kenya-documents-required-guide
+  - India guides: indian-export-documents-kenya-importers, india-to-kenya-freight-guide-fcl-lcl-air, exw-vs-fob-india-to-kenya, india-vs-china-importing-to-kenya, air-freight-india-to-kenya, lcl-shipping-india-to-kenya, fcl-shipping-india-to-kenya-ports
+  - China guides: china-to-kenya-freight-guide-fcl-lcl-air, exw-vs-fob-china-to-kenya, lcl-shipping-china-to-kenya, air-freight-china-to-kenya-guangzhou-hong-kong, supplier-documents-checklist-china-to-kenya, 40ft-container-china-to-kenya-landed-cost, pre-shipment-inspection-china-to-kenya, china-cargo-arrival-mombasa-to-delivery
+  - Compliance and costs: advance-cargo-declaration-kenya, certificate-of-origin-kenya-imports, marine-cargo-insurance-kenya-mandatory, how-to-calculate-landed-cost-in-kenya, reading-a-clearing-agent-quote, customs-clearance-mistakes-kenya, peak-season-shipping-kenya
+  - Process and gateways: clearing-agent-fcl-vs-lcl-kenya, air-freight-vs-sea-freight-kenya, incoterms-explained-kenya-import, clearing-agent-at-mombasa-port, clearing-agent-at-jkia
+- **Already used** (avoid repeating facts within 8 weeks; LOG.md has the full list):
+  - CFS nomination rule, 5-year KRA audit, HS code check (customs-clearance-mistakes);
+  - peak season ways 1–4 (peak-season);
+  - India urgent-parts air example; Dubai LCL/FCL definitions; Switzerland special cargo;
+  - 45 kg / 1 CBM minimums (UK); chargeable weight;
+  - certificate of origin for exports; Italy quote fields; the USA chain; Rwanda/Uganda/DRC transit routes.
+
+## 6. Accounts, channels and slots (Africa/Nairobi)
+**Buffer** (tools `mcp__Buffer__*`), organisation 6950cc33552e44be216a8b21:
+
+| Channel | Channel ID | Slots |
+|---|---|---|
+| LinkedIn | 6a643da9e2638b94d7cf91fd | 11:00, 13:00, 17:00 |
+| Facebook | 6a643d7ce2638b94d7cf918e | 10:00, 13:00, 17:00, 20:00 (metadata.facebook.type "post" always) |
+| X | 6aa15a02cd8b9c702c37883d | 08:00, 10:30, 12:00, 17:00, 20:00 |
+
+**Buffer 2** (tools `mcp__Buffer_2__*`), organisation 677a36b2d01115824d984204:
+
+| Channel | Channel ID | Slots |
+|---|---|---|
+| Instagram | 6af1ae8d62b70b94b0ce6f76 | feed 07:30, 10:00, 13:00, 18:00, 20:30; Stories 08:00 (A) and 18:30 (B) |
+| TikTok | 6af1b02e62b70b94b0ce7c97 | the 5 feed times |
+| Threads | 6b0318128541f09ecb6621e2 | at most 3 a day (INSIGHTS): A, B and one card |
+
+**Rules for both accounts:**
+- Never use a channel ID with the other connector. If a connector is missing or a channel is disconnected, skip those channels this run and report it in one line.
+- Both accounts are on Buffer's free plan: at most 10 scheduled posts per channel. On Instagram, Stories and feed posts share the 10.
+- A slot is filled if a post is already scheduled within 45 minutes of it. Leave existing posts alone and never add a second post beside them.
+- Every post: mode customScheduled, schedulingType automatic, dueAt with +03:00.
+- Never use shareNow. Never set firstComment (it needs a paid plan).
+- Do not use Metricool at all.
+- Don't add new slots on any platform (INSIGHTS).
+- Never edit or delete posts someone else scheduled.
+
+## 7. Each day's content set
+Five pieces, each on a different topic:
+- **Poster A:** educational, on the day's theme.
+- **Poster B:** a clear call to action (itemised quote, send your supplier's documents, talk to us before you ship, chat on WhatsApp). A and B must make clearly different points.
+- **Cards C, D, E:** lighter engagement cards. No format twice in a day. Every card caption ends with a question or prompt.
+  - Formats: did you know, quote card (original line, unattributed or credited to "Clearon Logistics", never a real person), myth vs fact, this or that / A/B/C poll, quick tip, term of the day, spot the mistake, fill in the blank, question of the day (keep at least one direct question a day), example scenario.
+- **Example scenario,** 2–3 times a week, best as a carousel:
+  - an "EXAMPLE" badge on every slide, and "Picture this", "Example" or "Scenario" in the opening line and the caption;
+  - no disclaimer line, no names, results, savings or quotes, never presented as a real Clearon client;
+  - facts only from Clearon pages or the allowed stable facts.
+- **Carousels:** about 1 a day, at most 2, only where a sequence reads better than one image (steps, checklists, comparisons, "5 mistakes", myth-vs-fact series, scenarios).
+- **Sunday:** Poster A is a carousel, "This week's 5 import tips". It restates the 5 most useful tips from Mon–Sat exactly as first posted, with the same sources, plus a hook slide and a WhatsApp CTA slide. Its caption asks people to save it. The repeat rule does not apply to it.
+- **Videos:** A and B become videos every day. On Instagram and TikTok, the 07:30 slot (A) and the 18:00 slot (B) carry the video (Instagram Reel, TikTok video). Other platforms keep the still or carousel. If a video fails or is rejected, post the still.
+
+**Who gets what:**
+
+| Platform | Posts, in slot order |
+|---|---|
+| Instagram, TikTok | A, C, B, D, E; Instagram Stories: A at 08:00, B at 18:30 |
+| Threads | A, B and one card |
+| X | article link (no image, URL in the text), A, C, B, D |
+| Facebook | article link (link preview only), A, C, B |
+| LinkedIn | article link (link preview only), A, B. When the day has a carousel, it replaces A or B on LinkedIn as a PDF document. |
+
+If LOG.md already records a day's set, reuse those images and captions (newest _vN version), adapted per platform.
+
+**Seasonal timing:**
+- Fixed Kenyan holidays: 1 Jan, 1 May, 1 Jun, 10 Oct, 20 Oct, 12 Dec, 25 Dec, 26 Dec.
+  - On the day, a warm branded greeting card may replace card E.
+  - In the week before, a reminder to sort documents and payments early. Don't claim specific port or KRA closures unless an official source read in that run says so.
+- Moving dates (Good Friday, Easter Monday, Eid al-Fitr, Chinese New Year, Golden Week 1–7 Oct, Diwali): confirm this year's date by web search in the same run, from an official or major source.
+  - Chinese New Year 2027 = 6 Feb 2027 (confirmed in earlier runs). Run "order and ship before the factories close" posts from about 6 weeks before, i.e. from late December. Same idea before Golden Week and Diwali.
+  - No closure lengths or freight-rate claims.
+- At most 1 seasonal post a day, practical. Peak season: use peak-season-shipping-kenya as written.
+- **Next up: Jamhuri Day, 12 Dec 2026** (greeting card on the day, planning reminder in the days before).
+
+## 8. Facts, contact details and links
+- **Facts:**
+  - Clearon's own pages are confirmed factual and are the preferred source. Read the page in the same run and state the fact exactly as written (same figure, date and condition). Link it where the platform allows.
+  - Outside Clearon's pages, only stable, checkable facts: Incoterm definitions, what FCL, LCL, TEU, B/L, demurrage and similar terms mean, container types, how a process works, holiday dates confirmed as above.
+  - No outside statistics, prices, rates, transit times or rankings. Never quote from memory or an earlier run. If unsure, leave it out.
+- **Confirmed claims about Clearon:**
+  - clearing and forwarding for cargo from any country; air and sea freight (FCL/LCL) from China, India, Dubai/UAE, the UK, the USA, Europe (incl. Italy; Switzerland air), South Korea and other origins;
+  - air freight through major cargo airlines and sea freight through major shipping lines;
+  - China FCL/LCL from Shanghai, Qingdao, Nansha and Tianjin; China air via Guangzhou Baiyun and Hong Kong; EXW and FOB;
+  - advice before shipping; itemised costs; clearance at Mombasa and JKIA with final delivery or pickup coordinated ("cleared and delivered" is allowed);
+  - transit to Uganda, Rwanda and the DRC; export clearing; anything else stated on Clearon's website.
+  - Never: years in business, client counts, prices, transit times, sailing days, testimonials, results or statistics.
+  - Never call a carrier a "partner".
+- **Words that need a source** (the caption check flags them): guarantee, cheapest, fastest and similar.
+- **Contact details on every post:**
+  - Phone and WhatsApp +254 115007849 (https://wa.me/254115007849); email info@clearonlogistics.co.ke.
+  - Standard caption line: `📞 +254 115007849 · 💬 WhatsApp: wa.me/254115007849 · ✉️ info@clearonlogistics.co.ke`. On X: `📞/💬 WhatsApp +254 115007849`.
+  - Prefer "Chat with us on WhatsApp" as the main ask, and make each ask specific about what to send.
+  - Image footers: the phone number with a WhatsApp chat-bubble icon, plus the email.
+- **Tracking links:** every clearonlogistics.co.ke link (text, link preview, Story sticker) carries `?utm_source=<linkedin|facebook|x|instagram|tiktok|threads>&utm_medium=social&utm_campaign=autopilot&utm_content=<YYYY-MM-DD>_<a–e|link>`.
+  - Keep the trailing "/" before the "?". No parameters on wa.me links.
+  - Instagram and TikTok captions carry no URL: write "link in bio".
+
+## 9. Design and production standards
+- **Tools:** HTML rendered with Playwright through `tools/render_kit.py`.
+  - Fonts: @fontsource Anton (headlines, uppercase) and Poppins (body). Icons: lucide-static.
+  - Never use Canva, AI images, fake-realistic drawn scenes, grid or blueprint textures, or a blurred poster copy as a background.
+- **Brand:** navy #002244, deep navy #001a35, teal #00b9ab, blue #3079ff, white.
+  - Logo: brand/logo_white.png (on dark) or brand/logo_color.png (on light), about 120 px wide in a top corner, class `logo`. Add a navy corner scrim whenever it sits over a busy photo.
+  - Footer: class `footer`. Body text 20 px or more. 40 px safe margin.
+- **Photos first:**
+  - Use real photos from brand/backgrounds/ as the main visual of Posters A and B and most cards. Text sits on a brand panel, gradient or dark overlay; check contrast (eyebrows and teal headlines over photos failed several times).
+  - Embed photos as data URIs, about 1600 px wide. Never upscale a small photo. `photo_crop()` crops at native resolution.
+  - Don't reuse a photo within 7 days: check LOG.md and the actual images. Same photo, different filename counts too:
+    - container-doors_01 and container-doors_03 are one photo;
+    - container-doors_02 and container-doors-lowangle_01 are one photo;
+    - ship-tugs_01 and ship-tugs-wide_01 are one photo;
+    - port-sea-banner_01 and port-sea-panorama_01 are one photo.
+  - Don't repeat a photo within one day's set either.
+  - The library has only one air photo (air-night-apron_01). For air posts, use a no-photo graphic layout until more are added.
+- **New photos:**
+  - Only from images.unsplash.com or images.pexels.com, under the Unsplash License or Pexels License (never Unsplash+, Getty or any paid image).
+  - Check at full resolution: no recognisable faces, and no other logistics, clearing, forwarding, courier or ground-handling brands (DHL, UPS, FedEx, Kuehne+Nagel, DSV, DB Schenker, Bolloré/AGL, Expeditors, Menzies, Swissport, Siginon…). Crop the brand out or reject the photo.
+  - Shipping lines, airlines, terminals and equipment brands are fine.
+  - Reject anything soft, noisy or under 1600 px on the long side.
+  - Add a line to brand/backgrounds/CREDITS.md (file, source page URL, photographer, licence, notes).
+  - Wanted: a container truck on the road, a cargo plane being loaded, a Mombasa-like port, a warehouse.
+  - If a host is blocked, don't work around it.
+- **Variety:**
+  - A and B differ in layout, photo and central graphic from each other and from the last 7 days.
+  - Cards differ in background, text position and graphic; never two look-alikes in a row. Don't reuse a device from yesterday (e.g. a three-card icon row twice).
+  - Already used: numbered document cards, journey line, split air/sea, iceberg, route arcs, A/B/C poll on a container, three-stage timeline, magnifier over a carton, boarding pass, five-step progress line, balance scale, tear-off calendar, receipt slip, forked route, measuring tape, phone chat mock-up, split-flap board, aerial ship with 2×2 cards, tilted quote-request form, CFS fork, giant number, DRC route fork, white-paper three-card tip, LCL/FCL VS cards, checklist panel, drawn India–Kenya air route.
+  - Keep the feed mostly photo-led; vary colour (light "paper" and teal posts break up the navy).
+- **Single images:**
+  - 1080×1350, baseline JPEG, quality 93, saved with Pillow without an ICC profile.
+  - Name: `posters/YYYY-MM-DD_<a-e>_<short-name>.jpg`.
+  - To change an image already scheduled, save it as `_v2` and update those posts; never overwrite a file a scheduled post uses.
+- **Carousels:**
+  - 3–8 slides of 1080×1350 named `…_01.jpg`, `…_02.jpg`.
+  - Slide 1 is a hook with "Swipe →". Middle slides carry one point each. The last slide is the WhatsApp CTA with the number large and the email.
+  - Same visual system on every slide: counter "2/7", progress line, logo and footer. Keep elements at the same y on every slide.
+  - LinkedIn PDF: `posters/docs/<name>.pdf`, made with Pillow `save_all=True, resolution=150`.
+- **Stories:** `posters/stories/<poster name>_story.jpg`, 1080×1920, quality 93, no ICC profile.
+  - Native 9:16 layout: header at y≥260, footer ending at y≤1670, with about 180 px clear above the footer for the link sticker. Keep any "tap the link" cue above that zone.
+  - Fallback: the poster at 1:1 on a navy gradient or darkened photo.
+  - Story A links to the tracked page; Story B links to wa.me. For a carousel, use the hook slide.
+- **Videos:** with `tools/make_video.py` (the owner-approved template):
+  ```
+  python3 tools/make_video.py --out posters/videos/YYYY-MM-DD_<letter>_<name>.mp4 --seed <YYYYMMDD + letter position (A=+1, B=+2)> --headline "<2–5 words>" --transition <auto|mix|wipe|wipe_up|split|zoom> --mood <auto|piano|pluck|ambient|maritime> --node-modules <path> [--slide-seconds 7] [--backdrop brand/backgrounds/<photo>.jpg] [--motion still|zoom] <slides>
+  ```
+  - Note the THUMBNAIL_OFFSET_MS, COVER_JPG and STYLE lines it prints; push the `_cover.jpg` too.
+  - Carousels: a native 9:16 hook without the carousel UI, plus up to 5 more slides.
+  - Avoid split and zoom transitions on multi-slide videos: they can show an almost blank navy frame. Use wipe or wipe_up.
+  - Avoid backdrops with flat pale sky (port-sea-banner_01, port-sea-panorama_01, terminal-aerial-overcast_01 give a grey band). Use a dark backdrop or none.
+  - Maritime mood suits sea and port topics. Vary styles from day to day.
+  - Fixed rules: branded first frame; each slide readable for at least 6 s; no overlapping text in transitions; WhatsApp end card; under 15 MB; audio true peak below −1 dBTP; a mid-slide frame at 1:1 as sharp as the still.
+  - Keep `--motion still` for text posters. Never bring back blurred fills, grids or lower encoder settings.
+  - Music and sound must be generated in code, or from tracks the owner adds to brand/music/.
+  - You may extend the template (new transitions, animated graphics, sound design) if you test on a sample first, never break existing options, and never lower quality.
+- **Make every asset viewable:** after rendering, look at it yourself (on a contact sheet) and fix crowding, clipping and contrast before the gate.
+
+## 10. Quality gate (nothing is pushed or scheduled until it passes)
+1. **Layout check:** `render()` in render_kit.py runs `tools/qa_dom.js` automatically. Fix until it prints OK.
+   - It misses some overlaps (e.g. a centred cue over a wrapped tag row), so also look at the image.
+2. **File and caption checks:** `python3 tools/build.py check <dates>` runs qa_check.py on images, Stories and videos, and the caption checks on `posts.json`. It must print ALL CHECKS PASSED.
+3. **Review sheets:** `build.py check` also writes them to the work folder (`sheet_<date>_N.jpg`), along with the video frame sheets.
+4. **Design review by one fresh agent** (general-purpose, did not make the content).
+   - Give it:
+     - `tools/QA_RUBRIC.md`, to follow exactly;
+     - the review sheets (`qa_check.py sheet --out …`), full-size paths, video frame sheets and covers;
+     - the captions JSON;
+     - every fact with its source page (scratch text files);
+     - the confirmed claims (§8);
+     - the paths of the previous 7 days' images;
+     - the owner direction (real photos, nothing AI-looking, no grids or blurred fills, videos as sharp as the stills, and the photo content rule; ask it to check every photo).
+   - Tell it to be strict, not to edit files, and to return one PASS or FIX line per asset. Don't tell it your opinion.
+   - Passing means every rubric item scores 4 or 5 and no hard fail applies.
+   - At most 2 fix rounds per asset, sent back to the same agent. After that:
+     - a card is redone from scratch in a simpler format;
+     - a poster, carousel or video falls back to the still or a simpler single image, which must also pass;
+     - otherwise leave the slot for the next run.
+   - Never skip the gate: when time is short, schedule fewer posts.
+   - If agents aren't available, review yourself against the rubric and log "self-reviewed".
+5. **Publish:** `publish.py push` (straight to `main`, no branches, no pull requests; it confirms each `https://raw.githubusercontent.com/Olivia254KE/clearon-social-images/main/<path>` returns 200), then `publish.py schedule`.
+   - Log each asset as "QA: pass", "QA: fixed (…)" or "QA: dropped (…)".
+
+## 11. Platform details
+| Platform | Rules |
+|---|---|
+| LinkedIn | Link posts: `metadata.linkedin.linkAttachment.url`, no assets. Image: one asset with alt text, plus "Guide: <url>" near the end of the text. Carousel: `assets:[{document:{url:<pdf>, title, thumbnailUrl:<slide 1>}}]`. Fuller, professional tone; can open "Swipe through N pages 👉". |
+| Facebook | `metadata.facebook.type:"post"`. Link posts: linkAttachment, no assets. Image or carousel: assets with alt text, plus "📖 <url>" in the text. Friendly tone. |
+| X | Under 280 characters (a URL counts as 23). At most 4 images: for longer carousels, attach slides 1–3 plus the CTA slide. Link posts: URL in the text. |
+| Instagram feed | Image or carousel assets (up to 10), `{type:"post",shouldShareToFeed:true}`. Reel: `{video:{url, metadata:{thumbnailOffset}}}` with `{type:"reel",shouldShareToFeed:true}`. Up to 6 hashtags; "link in bio". |
+| Instagram Story | One 9:16 image, no text, `{type:"story",shouldShareToFeed:false, link:<url>}`. |
+| TikTok | JPG image(s) or a video with thumbnailOffset; `metadata.tiktok.title` under 90 characters; hashtags; "link in bio". |
+| Threads | Image(s) only, never video; `{type:"post"}`; at most 500 characters including the contact line; at most 3 hashtags; the tracked URL is allowed. |
+
+- **Video covers:** every video asset sets thumbnailOffset (the middle of the first slide, as printed by the template). If Buffer rejects it, schedule the still instead.
+- **Rejections:** if a platform rejects a multi-image post, post slide 1 only and say the full version is on Instagram. If it rejects a video, post the still. Record every error and keep scheduling the other channels.
+- **Captions:** the first line hooks; emoji are sparing; there is one specific ask; carousel captions invite swiping and saving.
+
+## 12. Repository (memory and image host)
+- **Repo:** `Olivia254KE/clearon-social-images` (public); commit and push straight to main.
+- **Allowed in the repo, nothing else:**
+  - posters/ (and its videos/, stories/ and docs/ folders), brand/ (logos, backgrounds/ with CREDITS.md, music/ if the owner adds it);
+  - tools/: make_video.py, qa_check.py, qa_dom.js, QA_RUBRIC.md, render_kit.py, autopilot_common.py, plan.py, build.py, publish.py;
+  - LOG.md, INSIGHTS.md, and this file as CLAUDE.md.
+- **LOG.md:** per date, the day's set (file names, formats, photo used, carousel slide count, video names with style and mood, topic, lane, each fact with its source page, QA result), the channels each post was scheduled on, and a "Failures" list.
+  - Reuse earlier images for that day's remaining slots.
+  - Don't repeat a fact, quote, question or scenario used in the last 8 weeks (except in the Sunday recap).
+- **INSIGHTS.md:** rewritten weekly by a separate evaluation task (check it still runs after the move). Follow it unless it conflicts with this file. Its OWNER FEEDBACK section holds standing rules.
+- **Tools:** you may make the checks in `tools/` stricter but never weaker. Test any change on a known-good and a deliberately broken sample before committing.
+
+## 13. Fallbacks
+- **Push fails after one retry:** reuse images in posters/ not posted in the last 3 weeks (their URLs are already live), with fresh captions, after they pass gate checks 2–4. If none qualify, schedule only the no-image link posts.
+- **Connector down:** skip those channels and report it.
+- **Video problems:** post the still.
+- **Short on time:** today's and tomorrow's slots first; carousels and videos become stills.
+- **Buffer API fails** (expired key, error): schedule with `publish.py schedule --via mcp` and the Buffer MCP tools. Open an `[ACTION NEEDED]` issue if a key needs renewing.
+
+## 14. State at handover (4 Dec 2026)
+- **Queues:**
+  - Instagram 10/10, through 4 Dec 18:00;
+  - TikTok 8, X 9, Facebook 8, LinkedIn 6, Threads 6, all through 4 Dec.
+  - **Empty:** TikTok 4 Dec 20:30, and everything from Sat 5 Dec.
+- **Sets:** the 3 Dec and 4 Dec sets are logged (4 Dec E was dropped). The next new set is Sat 5 Dec; Sun 6 Dec is the recap carousel, built from the LOG.md tips of 30 Nov–5 Dec.
+- **Watch:**
+  - runs between 30 Nov and 3 Dec did not happen; check that the new schedule really fires;
+  - in this session, probes of the photo search sites were refused, so no new photos were added.
+
+## 15. End of every run
+Append to LOG.md and print:
+1. The push check result.
+2. The quality gate result: assets reviewed, how many passed first time, what was changed, anything dropped.
+3. Slots filled: platform, day, time, format, topic, lane, and carousel, video or scenario details with the photo used.
+4. New creative tried, and photos added.
+5. Failed posts and how each was fixed.
+6. Any seasonal post.
+7. Empty slots in the next 2 days, and why.
+8. Anything only the owner can fix (connector reconnect, blocked host). Raise this as an `[ACTION NEEDED]` issue too; otherwise stay silent.

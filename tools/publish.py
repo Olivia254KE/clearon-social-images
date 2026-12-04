@@ -1,0 +1,274 @@
+#!/usr/bin/env python3
+"""Push assets, confirm they are live, and schedule every post in one go.
+
+  python3 tools/publish.py captions            # caption checks (qa_check.py) for every post in posts.json
+  python3 tools/publish.py push                # commit + push posters/, then confirm every file's raw URL is 200
+  python3 tools/publish.py schedule [--dry-run] [--via api|mcp]
+  python3 tools/publish.py apitest             # one-off: checks the Buffer API keys by saving a draft per account
+
+posts.json (in the work folder, CLEARON_WORK) is the single source for the run's posts. A list of:
+  {"label": "5 A", "channel": "instagram|tiktok|threads|x|facebook|linkedin",
+   "due": "2026-12-05T07:30",                      # Nairobi time
+   "text": "caption",                              # not needed for Stories
+   "images": [{"path": "posters/..jpg", "alt": "..."}],   # one or more (carousel), in order
+   "video": "posters/videos/..mp4",                # Instagram reel / TikTok video (offset read from videos.json)
+   "story": true,                                  # Instagram Story (one 9:16 image in images)
+   "link": "https://...",                          # FB/LinkedIn link-preview post (no media), or Story sticker
+   "pdf": "posters/docs/..pdf", "pdf_title": "...", "thumb": "posters/.._01.jpg",   # LinkedIn document
+   "title": "TikTok title",
+   "card": true, "fact_source": "https://clearonlogistics.co.ke/<page>/"}   # for the caption check
+
+--via api uses the Buffer public API (env BUFFER_KEY_MAIN for info@clearonlogistics.co.ke,
+BUFFER_KEY_IG for the Instagram/TikTok/Threads account). --via mcp (or no keys) writes mcp_calls.json:
+the exact create_post arguments for Claude to send through the Buffer MCP tools, one call each.
+"""
+import argparse, os, sys, time, json, subprocess, urllib.request, urllib.error
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from autopilot_common import *
+
+POSTS = os.path.join(WORK, 'posts.json')
+VIDEOS = os.path.join(WORK, 'videos.json')
+
+
+def load_posts():
+    posts = load_json(POSTS)
+    if not posts:
+        sys.exit(f'No posts found in {POSTS}')
+    return posts
+
+
+def media_paths(p):
+    paths = [i['path'] for i in p.get('images', [])]
+    for k in ('video', 'pdf', 'thumb'):
+        if p.get(k):
+            paths.append(p[k])
+    if p.get('video'):
+        cov = p['video'][:-4] + '_cover.jpg'
+        if os.path.exists(os.path.join(REPO, cov)):
+            paths.append(cov)
+    return paths
+
+
+# ---------------- captions ----------------
+def cmd_captions(_):
+    caps = []
+    for p in load_posts():
+        c = {'platform': p['channel'], 'label': p.get('label', p['due']), 'card': bool(p.get('card'))}
+        if p.get('story'):
+            c.update(story=True, link=p.get('link'))
+        else:
+            c['text'] = p['text']
+            if p.get('link'):
+                c['link'] = p['link']
+        if p.get('fact_source'):
+            c['fact_source'] = p['fact_source']
+        caps.append(c)
+    path = os.path.join(WORK, 'captions.json')
+    save_json(path, caps)
+    r = run(['python3', 'tools/qa_check.py', 'captions', path], check=False)
+    print('\n'.join(l for l in r.stdout.splitlines() if not l.startswith('PASS')))
+    if r.returncode != 0 or 'ALL CHECKS PASSED' not in r.stdout:
+        sys.exit(1)
+
+
+# ---------------- push ----------------
+ALLOWED = ['posters', 'brand', 'tools', 'LOG.md', 'INSIGHTS.md', 'CLAUDE.md']
+
+
+def cmd_push(a):
+    run('git add ' + ' '.join(x for x in ALLOWED if os.path.exists(os.path.join(REPO, x))))
+    if run('git diff --cached --quiet', check=False).returncode != 0:
+        run(['git', 'commit', '-qm', a.message or f'Autopilot assets {now_eat():%Y-%m-%d %H:%M}'])
+    for attempt in (1, 2):
+        r = run('git push -q origin main', check=False)
+        if r.returncode == 0:
+            break
+        run('git pull -q --rebase origin main', check=False)
+    else:
+        sys.exit('PUSH FAILED twice: use the fallback (reuse older live images).')
+    posts = load_json(POSTS, [])
+    paths = sorted({m for p in posts for m in media_paths(p)})
+    bad = []
+    for _ in range(4):
+        bad = [m for m in paths if http_status(RAW + m) != 200]
+        if not bad:
+            break
+        time.sleep(15)
+    print(f'Pushed. Raw URLs live: {len(paths) - len(bad)}/{len(paths)}')
+    if bad:
+        sys.exit('NOT LIVE: ' + ', '.join(bad))
+
+
+# ---------------- schedule ----------------
+def build_input(p, via):
+    ch = p['channel']
+    due = parse_dt(p['due'])
+    if due < now_eat() + timedelta(minutes=10):
+        raise ValueError(f'{p.get("label")} {ch} {p["due"]}: too soon or in the past')
+    vids = load_json(VIDEOS, {})
+    inp = {'channelId': CHANNELS[ch]['id'], 'schedulingType': 'automatic', 'mode': 'customScheduled',
+           'dueAt': due.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z') if via == 'api'
+           else due.strftime('%Y-%m-%dT%H:%M:%S+03:00'),
+           'text': p.get('text', '')}
+    assets = []
+    for im in p.get('images', []):
+        assets.append({'image': {'url': RAW + im['path'], 'metadata': {'altText': im.get('alt', '')}}})
+    if p.get('video'):
+        off = (vids.get(p['video']) or {}).get('offset')
+        if off is None:
+            raise ValueError(f'No thumbnail offset recorded for {p["video"]} (make it with build.py video)')
+        assets.append({'video': {'url': RAW + p['video'], 'metadata': {'thumbnailOffset': int(off)}}})
+    if p.get('pdf'):
+        assets.append({'document': {'url': RAW + p['pdf'], 'title': p.get('pdf_title', 'Guide'),
+                                    'thumbnailUrl': RAW + p['thumb']}})
+    if assets:
+        inp['assets'] = assets
+    md = {}
+    if ch == 'facebook':
+        md['facebook'] = {'type': 'post'}
+        if p.get('link') and not assets:
+            md['facebook']['linkAttachment'] = {'url': p['link']}
+    elif ch == 'linkedin':
+        if p.get('link') and not assets:
+            md['linkedin'] = {'linkAttachment': {'url': p['link']}}
+    elif ch == 'instagram':
+        if p.get('story'):
+            md['instagram'] = {'type': 'story', 'shouldShareToFeed': False}
+            if p.get('link'):
+                md['instagram']['link'] = p['link']
+        else:
+            md['instagram'] = {'type': 'reel' if p.get('video') else 'post', 'shouldShareToFeed': True}
+    elif ch == 'tiktok':
+        md['tiktok'] = {'title': p.get('title', '')[:89]}
+    elif ch == 'threads':
+        md['threads'] = {'type': 'post'}
+    if md:
+        inp['metadata'] = md
+    if ch in ('instagram', 'tiktok', 'threads') and not assets and not p.get('story'):
+        if ch != 'threads':
+            raise ValueError(f'{p.get("label")} {ch}: needs an image or video')
+    return inp
+
+
+CREATE = '''mutation C($input: CreatePostInput!){createPost(input:$input){
+  ... on PostActionSuccess { post { id status dueAt } }
+  ... on MutationError { message } }}'''
+
+
+def upload_by_url(acct, url):
+    key = os.environ[ACCOUNTS[acct]['env']]
+    body = json.dumps({'url': url, 'metadata': {'name': url.rsplit('/', 1)[-1],
+                                                 'organizationId': ACCOUNTS[acct]['org']}}).encode()
+    req = urllib.request.Request(UPLOAD_URL, data=body, headers={
+        'Authorization': f'Bearer {key}', 'Content-Type': 'application/json', 'Prefer': 'wait=30'})
+    with urllib.request.urlopen(req, timeout=90) as r:
+        return json.loads(r.read())['id']
+
+
+def with_asset_ids(acct, inp):
+    """Fallback when the API wants uploaded asset ids instead of URLs."""
+    new = []
+    for a in inp.get('assets', []):
+        (kind, v), = a.items()
+        aid = upload_by_url(acct, v['url'])
+        item = {'id': aid}
+        if kind == 'video':
+            item['metadata'] = {'thumbnailOffset': v['metadata']['thumbnailOffset']}
+        if kind == 'document':
+            item['title'] = v['title']
+        new.append({kind: item})
+    out = dict(inp)
+    out['assets'] = new
+    return out
+
+
+def create_api(acct, inp):
+    for attempt in range(5):
+        try:
+            d = gql(acct, CREATE, {'input': inp})['createPost']
+        except RuntimeError as e:
+            if attempt == 0 and inp.get('assets') and 'url' in json.dumps(inp['assets']):
+                inp = with_asset_ids(acct, inp)        # schema wants asset ids
+                continue
+            return None, str(e)
+        if 'post' in d:
+            return d['post']['id'], None
+        msg = d.get('message', str(d))
+        if 'processing' in msg.lower():
+            time.sleep(20)
+            continue
+        if attempt == 0 and inp.get('assets') and ('asset' in msg.lower() or 'url' in msg.lower()):
+            inp = with_asset_ids(acct, inp)
+            continue
+        return None, msg
+    return None, 'asset still processing after retries'
+
+
+def cmd_schedule(a):
+    posts = load_posts()
+    via = a.via or ('api' if all(have_api(x) for x in ACCOUNTS) else 'mcp')
+    inputs = []
+    for p in posts:
+        try:
+            inputs.append((p, build_input(p, via)))
+        except ValueError as e:
+            print('SKIP', e)
+    if via == 'mcp':
+        calls = []
+        for p, inp in inputs:
+            args = dict(inp)
+            calls.append({'label': p.get('label'), 'channel': p['channel'],
+                          'tool': ACCOUNTS[CHANNELS[p['channel']]['acct']]['mcp'], 'args': args})
+        path = os.path.join(WORK, 'mcp_calls.json')
+        save_json(path, calls)
+        print(f'{len(calls)} create_post calls written to {path}. Send each one with its "tool" and "args" exactly.')
+        return
+    results = []
+    for p, inp in inputs:
+        acct = CHANNELS[p['channel']]['acct']
+        if a.dry_run:
+            print('DRY', p['channel'], p['due'], json.dumps(inp)[:200])
+            continue
+        pid, err = create_api(acct, inp)
+        results.append({'label': p.get('label'), 'channel': p['channel'], 'due': p['due'], 'id': pid, 'error': err})
+        print(('OK   ' if pid else 'FAIL ') + f"{p['channel']:9} {p['due']} {p.get('label', '')} {pid or err}")
+    if a.dry_run:
+        return
+    save_json(os.path.join(WORK, 'schedule_results.json'), results)
+    lines = [f'\n### Scheduled by publish.py ({now_eat():%Y-%m-%d %H:%M} EAT)']
+    lines += [f"- {r['channel']} {r['due']} {r['label']}: " + (r['id'] or 'ERROR ' + r['error']) for r in results]
+    with open(os.path.join(REPO, 'LOG.md'), 'a') as f:
+        f.write('\n'.join(lines) + '\n')
+    fails = [r for r in results if not r['id']]
+    print(f'Scheduled {len(results) - len(fails)}/{len(results)}; LOG.md updated.')
+    if fails:
+        sys.exit(1)
+
+
+def cmd_apitest(_):
+    """Checks the API keys and post format by saving one DRAFT per account (drafts never publish)."""
+    for acct, ch in (('main', 'x'), ('ig', 'instagram')):
+        if not have_api(acct):
+            print(f'{acct}: no key ({ACCOUNTS[acct]["env"]})'); continue
+        img = 'posters/2026-12-03_c_five-year-audit.jpg'
+        p = {'channel': ch, 'due': (now_eat() + timedelta(days=30)).strftime('%Y-%m-%dT%H:%M'),
+             'text': 'API test draft (safe to delete)', 'images': [{'path': img, 'alt': 'test'}]}
+        inp = build_input(p, 'api')
+        inp['saveToDraft'] = True
+        pid, err = create_api(acct, inp)
+        print(f'{acct}: ' + (f'OK, draft {pid} saved in Buffer (delete it there)' if pid else f'FAILED: {err}'))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest='cmd', required=True)
+    sub.add_parser('captions'); sub.add_parser('apitest')
+    pp = sub.add_parser('push'); pp.add_argument('--message')
+    ps = sub.add_parser('schedule'); ps.add_argument('--dry-run', action='store_true')
+    ps.add_argument('--via', choices=['api', 'mcp'])
+    a = ap.parse_args()
+    {'captions': cmd_captions, 'push': cmd_push, 'schedule': cmd_schedule, 'apitest': cmd_apitest}[a.cmd](a)
+
+
+if __name__ == '__main__':
+    main()

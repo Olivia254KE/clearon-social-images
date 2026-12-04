@@ -1,0 +1,1 @@
+{ "permissions": { "allow": ["mcp__Buffer", "mcp__Buffer_2", "Bash(git:*)", "Bash(python3:*)", "Bash(node:*)", "Bash(npm:*)", "Bash(pip:*)", "Bash(curl:*)", "Bash(ffmpeg:*)", "Bash(gh:*)"] } }

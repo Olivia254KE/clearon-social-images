@@ -116,7 +116,7 @@ The scripts in `tools/` cost almost no tokens. Never do their jobs by hand.
 | Channel | Channel ID | Slots |
 |---|---|---|
 | LinkedIn | 6a643da9e2638b94d7cf91fd | 11:00, 13:00, 17:00 |
-| Facebook | 6a643d7ce2638b94d7cf918e | 10:00, 13:00, 17:00, 20:00 (metadata.facebook.type "post" always) |
+| Facebook | 6a643d7ce2638b94d7cf918e | feed 10:00, 13:00, 17:00, 20:00 (metadata.facebook.type "post"); Stories 08:00 (A) and 18:30 (B) (type "story") |
 | X | 6aa15a02cd8b9c702c37883d | 08:00, 10:30, 12:00, 17:00, 20:00 |
 
 **Buffer 2** (tools `mcp__Buffer_2__*`), organisation 677a36b2d01115824d984204:
@@ -158,7 +158,7 @@ Five pieces, each on a different topic:
 | Instagram, TikTok | A, C, B, D, E; Instagram Stories: A at 08:00, B at 18:30 |
 | Threads | A, B and one card |
 | X | article link (no image, URL in the text), A, C, B, D |
-| Facebook | article link (link preview only), A, C, B |
+| Facebook | article link (link preview only), A, C, B; Facebook Stories: A at 08:00, B at 18:30 (the same 9:16 images as the Instagram Stories) |
 | LinkedIn | article link (link preview only), A, B. When the day has a carousel, it replaces A or B on LinkedIn as a PDF document. |
 
 If LOG.md already records a day's set, reuse those images and captions (newest _vN version), adapted per platform.
@@ -239,6 +239,7 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
   - Native 9:16 layout: header at y≥260, footer ending at y≤1670, with about 180 px clear above the footer for the link sticker. Keep any "tap the link" cue above that zone.
   - Fallback: the poster at 1:1 on a navy gradient or darkened photo.
   - Story A links to the tracked page; Story B links to wa.me. For a carousel, use the hook slide.
+  - The same Story image also goes to Facebook Stories. Facebook Stories get no link sticker through Buffer, so the image itself must carry the ask and the WhatsApp number (the footer already does).
 - **Videos:** with `tools/make_video.py` (the owner-approved template):
   ```
   python3 tools/make_video.py --out posters/videos/YYYY-MM-DD_<letter>_<name>.mp4 --seed <YYYYMMDD + letter position (A=+1, B=+2)> --headline "<2–5 words>" --transition <auto|mix|wipe|wipe_up|split|zoom> --mood <auto|piano|pluck|ambient|maritime> --node-modules <path> [--slide-seconds 7] [--backdrop brand/backgrounds/<photo>.jpg] [--motion still|zoom] <slides>
@@ -287,6 +288,7 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
 | X | Under 280 characters (a URL counts as 23). At most 4 images: for longer carousels, attach slides 1–3 plus the CTA slide. Link posts: URL in the text. |
 | Instagram feed | Image or carousel assets (up to 10), `{type:"post",shouldShareToFeed:true}`. Reel: `{video:{url, metadata:{thumbnailOffset}}}` with `{type:"reel",shouldShareToFeed:true}`. Up to 6 hashtags; "link in bio". |
 | Instagram Story | One 9:16 image, no text, `{type:"story",shouldShareToFeed:false, link:<url>}`. |
+| Facebook Story | The same 9:16 image, no text, `metadata.facebook.type:"story"`, no link (in posts.json: `"story":true`, channel facebook). Proven 4 Dec 2026. |
 | TikTok | JPG image(s) or a video with thumbnailOffset; `metadata.tiktok.title` under 90 characters; hashtags; "link in bio". |
 | Threads | Image(s) only, never video; `{type:"post"}`; at most 500 characters including the contact line; at most 3 hashtags; the tracked URL is allowed. |
 

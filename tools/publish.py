@@ -12,7 +12,7 @@ posts.json (in the work folder, CLEARON_WORK) is the single source for the run's
    "text": "caption",                              # not needed for Stories
    "images": [{"path": "posters/..jpg", "alt": "..."}],   # one or more (carousel), in order
    "video": "posters/videos/..mp4",                # Instagram reel / TikTok video (offset read from videos.json)
-   "story": true,                                  # Instagram Story (one 9:16 image in images)
+   "story": true,                                  # Instagram or Facebook Story (one 9:16 image in images)
    "link": "https://...",                          # FB/LinkedIn link-preview post (no media), or Story sticker
    "pdf": "posters/docs/..pdf", "pdf_title": "...", "thumb": "posters/.._01.jpg",   # LinkedIn document
    "title": "TikTok title",
@@ -125,7 +125,10 @@ def build_input(p, via):
         inp['assets'] = assets
     md = {}
     if ch == 'facebook':
-        md['facebook'] = {'type': 'post'}
+        if p.get('story'):
+            md['facebook'] = {'type': 'story'}   # same 9:16 image as the Instagram Story; no link sticker
+        else:
+            md['facebook'] = {'type': 'post'}
         if p.get('link') and not assets:
             md['facebook']['linkAttachment'] = {'url': p['link']}
     elif ch == 'linkedin':
@@ -142,6 +145,11 @@ def build_input(p, via):
         md['tiktok'] = {'title': p.get('title', '')[:89]}
     elif ch == 'threads':
         md['threads'] = {'type': 'post'}
+    if p.get('story'):
+        if ch not in ('instagram', 'facebook'):
+            raise ValueError(f'{p.get("label")} {ch}: Stories go only to Instagram and Facebook')
+        if len(assets) != 1 or 'image' not in assets[0]:
+            raise ValueError(f'{p.get("label")} {ch}: a Story needs exactly one 9:16 image')
     if md:
         inp['metadata'] = md
     if ch in ('instagram', 'tiktok', 'threads') and not assets and not p.get('story'):

@@ -1,6 +1,8 @@
 {
   "permissions": {
     "allow": [
+      "mcp__898255b5-689a-42f4-835a-992d6d45acde",
+      "mcp__f67c9bef-af07-4458-bc54-36c6b6ab7a5c",
       "mcp__Buffer",
       "mcp__Buffer_2",
       "Bash(git:*)",

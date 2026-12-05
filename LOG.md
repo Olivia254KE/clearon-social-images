@@ -658,3 +658,4 @@ Buffer:
 Failures: none new.
 
 - Owner request (5 Dec, about 08:55): the old "Clearon: social media autopilot v3" scheduled task is turned off. Only the Claude Code tasks stay on: 06:51 main run and 20:51 evening check.
+- 10:10 check: Facebook 6 Dec 20:00 B (6b13b775553e4aa09cf88a0b) and Instagram 6 Dec 18:30 Story B (6b13b774a9e9f3efc00e062a) had already been scheduled at 10:04 EAT by another session, so nothing was added (no duplicates). Instagram 6 Dec 20:30 E is still open; it is checked at 13:10.

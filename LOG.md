@@ -656,3 +656,5 @@ Buffer:
 - Facebook 6 Dec 08:00 Story A; 13:00 A carousel (7); 17:00 C; 18:30 Story B (plus the existing 10:00 link) → 10/10. B 20:00 queued by the 10:10 reminder.
 - LinkedIn 6 Dec 13:00 A PDF document; 17:00 B (plus the existing 11:00 link) → 6
 Failures: none new.
+
+- Owner request (5 Dec, about 08:55): the old "Clearon: social media autopilot v3" scheduled task is turned off. Only the Claude Code tasks stay on: 06:51 main run and 20:51 evening check.

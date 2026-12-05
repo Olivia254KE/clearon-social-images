@@ -673,3 +673,4 @@ Failures: none new.
 6. Seasonal: none new (5 Dec E Jamhuri reminder already queued).
 7. Empty in the next 2 days: all of Mon 7 Dec and Tue 8 Dec. These are left on purpose: the brief builds one day ahead, and the 06:51 run on 6 Dec builds 7 Dec. Week 4 rotation from Mon 7 Dec: kenya-2026-import-compliance-overhaul. Caps right now: IG 10, FB 10 (the 7 Dec morning slots free up as 6 Dec posts go out).
 8. Owner action: none.
+- 13:10 check: Instagram 6 Dec 20:30 E poll (6b13e19f6bd34f6c347fcac3) had already been scheduled at 13:04 EAT by another session, so nothing was added. The 6 Dec set is now complete on every channel.

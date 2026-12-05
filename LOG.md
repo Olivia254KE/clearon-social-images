@@ -624,3 +624,35 @@ Owner actions done this run: `.claude/settings.json` fixed (path, file name, con
 Schedule change: one main run a day at 06:51 EAT (builds tomorrow) plus a 20:51 EAT check that only rebuilds if tomorrow is missing posts. Instagram Stories kept.
 To check next run: LinkedIn 5 Dec 13:00 PDF showed 0 pages (likely still processing); first no-prompt run on the Instagram/TikTok/Threads connector. Empty: 6 Dec onwards (next run).
 - Facebook Stories added (owner request 4 Dec): same 9:16 Story images as Instagram, slots 08:00 (A) and 18:30 (B), `metadata.facebook.type "story"`, no link sticker. First ones: 5 Dec 08:00 Story A (6b12e2c4aff190f1c3393210), 18:30 Story B (6b12e2c8545495889724d9e1). Facebook now 6 on 5 Dec. Scripts updated (autopilot_common SLOTS, publish.py story metadata and a one-image/Instagram-or-Facebook-only guard).
+
+## Assets made in run 2026-12-05 08:27 (v3 scheduled task; 6 Dec Sunday set)
+Note: the 06:51 Claude Code run today scheduled only the three 6 Dec article-link posts (X 08:00, FB 10:00, LinkedIn 11:00: kenya-eu-uk-trade-agreement) and finished in about 5 minutes without building the set or writing LOG.md. This run built the rest. Today (5 Dec) was already full. No failed posts in the last 48 h (the three error posts in Buffer 2 are from 23, 25 and 29 Nov and were handled earlier).
+Photo library: every photo had been used in the last 7 days, so only re-crops were possible. No new photos added: only the image CDNs (images.unsplash.com, images.pexels.com) are allowed, not the search pages, so photo IDs can't be found from here.
+Pages read this run: lcl-shipping-india-to-kenya, exporting-from-kenya-documents-required-guide, shipping-from-italy-to-kenya, customs-clearance-mistakes-kenya, marine-cargo-insurance-kenya-mandatory, clearing-forwarding-services, bonded-warehouse-kenya, ispm-15-wood-packaging-kenya, international-freight-air-sea, sitemap.
+- 6 A SUNDAY RECAP CAROUSEL, 7 slides `posters/2026-12-06_a_week-tips_01..07.jpg`, PDF `posters/docs/2026-12-06_a_week-tips.pdf`. Hook: tight crop of containers-teal-sky_01 (doors) under a navy scrim. Tip slides: navy, white note card with tape strip, icon tile, teal note box, day/lane tag, source line. Last slide: teal-to-navy WhatsApp CTA. Tips restated as first posted:
+  - Mon 30 Nov A CBM (lcl-shipping-india-to-kenya/);
+  - Tue 1 Dec D certificate of origin for exports (exporting-from-kenya-documents-required-guide/);
+  - Wed 2 Dec A "your freight quote isn't the whole bill" (shipping-from-italy-to-kenya/);
+  - Thu 3 Dec E HS code (customs-clearance-mistakes-kenya/);
+  - Sat 5 Dec C local marine insurance (marine-cargo-insurance-kenya-mandatory/).
+  QA: fixed (3 rounds: progress line clear of the logo; hook re-cropped with scrim and white eyebrow; slide 7 contrast).
+- 6 A video `posters/videos/2026-12-06_a_week-tips.mp4` (+ _cover.jpg): native 9:16 hook + slides 2–6. Seed 20261207; wipe; pluck; 6.5 s per slide; 45.6 s; offset 4850. QA: fixed (re-rendered: the first render got the other video's intro headline because the two ran in parallel, so render videos one at a time; then the hook fix).
+- 6 B `posters/2026-12-06_b_full-quote.jpg`: CTA "Before you pay your supplier, get the full quote". A carton conveyor of 4 things to send (product, supplier city, Incoterm, weight/size) flows into the quote breakdown (freight and insurance if applicable; customs taxes; clearing, forwarding and port charges). docs-files_01 top band (7-day boundary). Source: clearing-forwarding-services/. Lane: worldwide/costs. QA: pass.
+- 6 B video `posters/videos/2026-12-06_b_full-quote.mp4` (+ _cover.jpg): seed 20261208; wipe_up; ambient; backdrop docs-files_01; tagline "ITEMISED QUOTES · ANY ORIGIN"; 13.6 s; offset 5100. QA: fixed (end-card tagline).
+- 6 C `posters/2026-12-06_c_term-bonded.jpg`: TERM OF THE DAY, bonded warehouse. Paper layout with a warehouse-racks_01 right strip (racks only, no forklift). Source: bonded-warehouse-kenya/. Lane: compliance/costs. QA: pass.
+- 6 D `posters/2026-12-06_d_pallet-mark.jpg`: DID YOU KNOW, ISPM 15 wood packaging mark. Teal layout, drawn pallet with a generic stamp showing the mark's parts, labelled "illustration". Source: ispm-15-wood-packaging-kenya/. Lane: origin-neutral compliance. QA: fixed (pallet redrawn, stamp enlarged, 4th cell "treatment code").
+- 6 E `posters/2026-12-06_e_poll-slows.jpg`: QUICK POLL "What slows your imports down most?" (A paperwork / B unexpected costs / C waiting on the supplier). Light layout, 3-column tiles. No facts. QA: fixed (the first version copied the 29 Nov blue poll).
+- Stories `posters/stories/2026-12-06_a_week-tips_story.jpg` (IG sticker → LCL guide; image cue "Save it · WhatsApp +254 115007849") and `posters/stories/2026-12-06_b_full-quote_story.jpg` (IG sticker → wa.me; cue carries the number for FB). QA: fixed.
+
+## Scheduled this run (2026-12-05 08:27)
+Push check: OK (main = origin/main; dry-run "Everything up-to-date"). Metricool not used. Claude Docs not read (Sunday recap; rotation as in CLAUDE.md §5).
+Quality gate: 15 new assets (7 slides + PDF, B, C, D, E, 2 stories, 2 videos + covers) + 26 captions. One fresh reviewer agent, 3 rounds. Passed first time: B, C, slides 2–6, A video, captions except 3 small fixes. Fixed: hook, slide 7, D, E, both stories, B video end card. Dropped: none.
+Buffer 2:
+- Instagram 6 Dec 07:30 A REEL (offset 4850); 08:00 Story A (sticker lcl UTM instagram 2026-12-06_a); 10:00 C; 13:00 D; 18:00 B REEL (offset 5100) → 10/10. Story B 18:30 and E 20:30 queued by a reminder in this session for after 10:00 and 13:00 today, when slots free up.
+- TikTok 6 Dec 07:30 A VIDEO; 10:00 C; 13:00 D; 18:00 B VIDEO; 20:30 E → 9
+- Threads 6 Dec 07:30 A carousel (7); 10:00 C; 18:00 B → 5
+Buffer:
+- X 6 Dec 10:30 A (slides 1, 2, 3, 7); 12:00 C; 17:00 B; 20:00 D (plus the existing 08:00 link) → 9
+- Facebook 6 Dec 08:00 Story A; 13:00 A carousel (7); 17:00 C; 18:30 Story B (plus the existing 10:00 link) → 10/10. B 20:00 queued by the 10:10 reminder.
+- LinkedIn 6 Dec 13:00 A PDF document; 17:00 B (plus the existing 11:00 link) → 6
+Failures: none new.

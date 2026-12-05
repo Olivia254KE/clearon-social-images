@@ -659,3 +659,17 @@ Failures: none new.
 
 - Owner request (5 Dec, about 08:55): the old "Clearon: social media autopilot v3" scheduled task is turned off. Only the Claude Code tasks stay on: 06:51 main run and 20:51 evening check.
 - 10:10 check: Facebook 6 Dec 20:00 B (6b13b775553e4aa09cf88a0b) and Instagram 6 Dec 18:30 Story B (6b13b774a9e9f3efc00e062a) had already been scheduled at 10:04 EAT by another session, so nothing was added (no duplicates). Instagram 6 Dec 20:30 E is still open; it is checked at 13:10.
+
+## Run 2026-12-05 09:02 (cloud scheduled task; fill run for 6 Dec)
+1. Push check: OK (main = origin/main; dry-run "Everything up-to-date").
+2. Quality gate: no new assets. Reused the 6 Dec B, E and Story B files, which passed the reviewer on 5 Dec 08:27. `build.py check 2026-12-06`: ALL CHECKS PASSED (13 images, 2 videos; offsets 4850/5100 restored from LOG into the fresh work folder's videos.json). One new caption (Facebook B, adapted from the approved B captions): self-reviewed against the rubric, caption checks pass. No reviewer agent because there were no new designs.
+3. Slots filled (all reuse the 6 Dec set; topic: full itemised quote, worldwide/costs lane, source clearing-forwarding-services/):
+   - Instagram 6 Dec 18:30 Story B `posters/stories/2026-12-06_b_full-quote_story.jpg` (sticker wa.me) (6b13b774a9e9f3efc00e062a), sent after the 5 Dec 10:00 post freed a slot under the cap;
+   - Facebook 6 Dec 20:00 B `posters/2026-12-06_b_full-quote.jpg` (UTM facebook 2026-12-06_b) (6b13b775553e4aa09cf88a0b);
+   - Instagram 6 Dec 20:30 E `posters/2026-12-06_e_poll-slows.jpg` (6b13e19f6bd34f6c347fcac3), sent after the 5 Dec 13:00 post.
+   6 Dec is now complete on every channel: IG 7 (incl. 2 Stories), TikTok 5, Threads 3, X 5, FB 6 (incl. 2 Stories), LinkedIn 3.
+4. New creative / photos: none (fill-only run; photo search pages still unreachable).
+5. Failed posts: none new (Buffer 2 errors from 23, 25 and 29 Nov were already handled).
+6. Seasonal: none new (5 Dec E Jamhuri reminder already queued).
+7. Empty in the next 2 days: all of Mon 7 Dec and Tue 8 Dec. These are left on purpose: the brief builds one day ahead, and the 06:51 run on 6 Dec builds 7 Dec. Week 4 rotation from Mon 7 Dec: kenya-2026-import-compliance-overhaul. Caps right now: IG 10, FB 10 (the 7 Dec morning slots free up as 6 Dec posts go out).
+8. Owner action: none.

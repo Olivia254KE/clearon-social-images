@@ -701,3 +701,14 @@ Buffer:
 - Facebook 7 Dec 08:00 Story A (6b14e2756f7991d6c5101999); 10:00 link overhaul; 13:00 A carousel (6); 17:00 C → 10/10. Pending: 18:30 Story B, 20:00 B.
 - LinkedIn 7 Dec 11:00 link overhaul; 13:00 A PDF document; 17:00 B → 6
 Failures: none new (Buffer 2 errors from 23, 25 and 29 Nov already handled).
+- Cap fills (same session): 08:04 IG 7 Dec 13:00 D (6b14ecdf1c202fc1dc55f20c), 18:00 B REEL (6b14ece01c202fc1dc55f24b), FB 18:30 Story B (6b14ece11835e1e9e919c75d); 10:04 IG 18:30 Story B (sticker wa.me) (6b1508f56f7991d6c51f5348), FB 20:00 B (6b1508f5b4760ec00e549ce2); 13:04 IG 20:30 E (6b153321917a597febaccc08). 7 Dec is now complete on every channel: IG 7 (incl. 2 Stories), TikTok 5, Threads 3, X 5, FB 6 (incl. 2 Stories), LinkedIn 3. All 29 posts accepted by Buffer, no errors.
+
+### Summary (run 2026-12-06 06:51)
+1. Push check: OK (main = origin/main; dry-run "Everything up-to-date"). Assets pushed in a0bc88c; all 17 raw URLs returned 200.
+2. Quality gate: 17 new assets plus 29 captions; one fresh reviewer agent, 3 rounds. Passed first time: slides 2 and 4, B video, all caption groups except Threads C. Changed: A hook recomposed and given a scrim and counter pill; slide 3 copy, slide 5 fill, slide 6 alignment; B, C and E redesigned without photos (B first repeated the 2 Dec layout; C and E reused 30 Nov photos); B headline contrast and logo chip; D spacing; E fact wording and brand colours; Story A cue made Facebook-safe; Threads C A/B labels. Dropped: none. The final slide 1 tweak was self-checked.
+3. Slots filled for Mon 7 Dec, all 29: see "Scheduled this run" above. Carousel A has 6 slides (photo port-dusk-ships_01) and runs as the IG/TikTok Reel, the Threads and FB carousel, X slides 1–3 + 6, and the LinkedIn PDF. B is a teal form poster with a Reel. Lanes: compliance, India, exports, China. No example scenario today.
+4. New creative: pre-shipment check form, split A/B tall tiles with an OR badge, phytosanitary certificate fill-in card, crossed-out catalogue frame. Photos added: none.
+5. Failed posts: none new.
+6. Seasonal: none today. Jamhuri Day (Sat 12 Dec) greeting is due on the day; a planning reminder is still possible 8–11 Dec.
+7. Empty in the next 2 days: all of Tue 8 Dec (left for the 7 Dec 06:51 run, which builds one day ahead; Week 4 Tue = clearing-agent-fcl-vs-lcl-kenya). Mon 7 Dec: none.
+8. Owner action: none. Note for the owner: the photo library is running short of photos not used in the last 7 days (all 37 were used between 30 Nov and 6 Dec). New Unsplash/Pexels photos would help (wanted: container truck, cargo plane loading, warehouse, Mombasa-like port). The searches weren't tried this run.

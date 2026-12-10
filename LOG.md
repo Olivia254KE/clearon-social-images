@@ -863,3 +863,4 @@ Buffer:
 All 23 posts accepted, no errors.
 Failures: none new (no error posts on either account). Older errors were already handled in earlier runs.
 - Cap fills (same session): 08:03 IG 11 Dec 13:00 D (6b1a327edaef79825d7c33b7), IG 18:00 B REEL (6b1a327f563a660e279bef45), FB 18:30 Story B (6b1a327feaf8fcd7aca61e1a). Today's 07:30 IG Reel and 08:00 Stories published without error.
+- Cap fills: 10:02 IG 18:30 Story B (sticker wa.me) (6b1a4e86263843d08b47bd62), FB 20:00 B (6b1a4e87c0e3979f17cef8cd). FB 11 Dec complete. No error posts on either account (checked 10:02).

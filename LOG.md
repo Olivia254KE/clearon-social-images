@@ -862,3 +862,4 @@ Buffer:
 - LinkedIn 11 Dec 11:00 link India (6b1a2680daef79825d798992); 13:00 A PDF document (6b1a262dea9a707d3941c565); 17:00 B (6b1a2644c0e3979f17c4ec41)
 All 23 posts accepted, no errors.
 Failures: none new (no error posts on either account). Older errors were already handled in earlier runs.
+- Cap fills (same session): 08:03 IG 11 Dec 13:00 D (6b1a327edaef79825d7c33b7), IG 18:00 B REEL (6b1a327f563a660e279bef45), FB 18:30 Story B (6b1a327feaf8fcd7aca61e1a). Today's 07:30 IG Reel and 08:00 Stories published without error.

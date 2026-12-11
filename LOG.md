@@ -907,3 +907,4 @@ Buffer:
 Pending until the cap frees (same session): IG 13:00 D, 18:00 B REEL, 18:30 Story B, 20:30 E; FB 18:30 Story B, 20:00 B.
 All 25 posts accepted, no errors. Failures: none new (the error posts in both accounts are from 23 Nov–7 Dec and were handled in earlier runs).
 - Cap fills: 08:06 IG 12 Dec 13:00 D (6b1b84d704d05f6a736f2428), IG 18:00 B REEL (6b1b84d8661563a3c285517d), FB 18:30 Story B (6b1b84d9623bb285404a4c27). Today's 07:30 IG Reel and 08:00 Stories published without error.
+- Cap fills: 10:06 IG 12 Dec 18:30 Story B (sticker wa.me) (6b1ba0f3d26164b7b9f0c089), FB 20:00 B (6b1ba0f38bef3245b3613ef7). FB 12 Dec complete. No error posts on either account (checked 10:06).

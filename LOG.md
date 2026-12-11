@@ -906,3 +906,4 @@ Buffer:
 - LinkedIn 12 Dec 11:00 link (6b1b7780d26164b7b9e5c8f6); 13:00 A PDF document (6b1b77818bef3245b355a417); 17:00 B (6b1b7781623bb2854046f868)
 Pending until the cap frees (same session): IG 13:00 D, 18:00 B REEL, 18:30 Story B, 20:30 E; FB 18:30 Story B, 20:00 B.
 All 25 posts accepted, no errors. Failures: none new (the error posts in both accounts are from 23 Nov–7 Dec and were handled in earlier runs).
+- Cap fills: 08:06 IG 12 Dec 13:00 D (6b1b84d704d05f6a736f2428), IG 18:00 B REEL (6b1b84d8661563a3c285517d), FB 18:30 Story B (6b1b84d9623bb285404a4c27). Today's 07:30 IG Reel and 08:00 Stories published without error.

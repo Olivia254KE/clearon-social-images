@@ -954,3 +954,4 @@ Buffer:
 - LinkedIn 13 Dec 11:00 link (6b1ccbbdbc9ba00e32474adc); 13:00 A PDF document (6b1ccbbe669944ad5fb31120); 17:00 B (6b1ccbbe6424bceeb2f85b44)
 All 23 posts accepted, no errors. Failures: none new (error posts in both accounts are from 23 Nov–7 Dec and were handled in earlier runs).
 - Cap fills: 08:05 IG 13 Dec 13:00 D (6b1cd627bc9ba00e32499866), IG 18:00 B REEL (6b1cd628f30f22d706a8badd), FB 18:30 Story B (6b1cd628eb81417f37ede5d5). FB 20:00 B refused by the 10/10 cap (no post created), retried after 10:00. Today's 07:30 IG Reel and 08:00 Stories published without error.
+- Cap fills: 10:05 IG 13 Dec 18:30 Story B (sticker wa.me) (6b1cf235e4127730e147c126), FB 20:00 B (6b1cf235bc9ba00e3250477e). FB 13 Dec complete. IG 20:30 E pending until after 13:00.

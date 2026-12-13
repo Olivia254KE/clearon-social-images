@@ -996,3 +996,4 @@ Buffer:
 - Facebook 14 Dec 08:00 Story A (6b1e1ab54e5641fbcc9d65fa); 10:00 link (6b1e1ab72efac0defcf5992e); 13:00 A (6b1e1ab72efac0defcf59932); 17:00 C (6b1e1ab8cc218f1d978200d9) → 10/10. Pending: 18:30 Story B, 20:00 B.
 - LinkedIn 14 Dec 11:00 link (6b1e1ab95764005428559d28); 13:00 A (6b1e1ab9bee0e9daaebb3e2f); 17:00 D PDF document (6b1e1ababee0e9daaebb3e31)
 All 23 posts accepted, no errors. Failures: none new (no error posts on either account for 11–14 Dec, checked 07:00).
+- Cap fills: 08:05 IG 14 Dec 13:00 D carousel (6) (6b1e2795cc218f1d97855532), IG 18:00 B REEL (6b1e2796cc218f1d97855536), FB 18:30 Story B (6b1e2796cc218f1d97855625). Today's 07:30 IG Reel and 08:00 IG Story published without error. Pending: IG 18:30 Story B (after 10:00), IG 20:30 E (after 13:00), FB 20:00 B (after 10:00).

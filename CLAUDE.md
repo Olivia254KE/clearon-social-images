@@ -104,7 +104,7 @@ The scripts in `tools/` cost almost no tokens. Never do their jobs by hand.
   - Compliance and costs: advance-cargo-declaration-kenya, certificate-of-origin-kenya-imports, marine-cargo-insurance-kenya-mandatory, how-to-calculate-landed-cost-in-kenya, reading-a-clearing-agent-quote, customs-clearance-mistakes-kenya, peak-season-shipping-kenya
   - Process and gateways: clearing-agent-fcl-vs-lcl-kenya, air-freight-vs-sea-freight-kenya, incoterms-explained-kenya-import, clearing-agent-at-mombasa-port, clearing-agent-at-jkia
 - **Already used** (avoid repeating facts within 8 weeks; LOG.md has the full list):
-  - CFS nomination rule, 5-year KRA audit, HS code check (customs-clearance-mistakes);
+  - 5-year KRA audit, HS code check (customs-clearance-mistakes). The old "CFS nomination rule" is withdrawn: see §8;
   - peak season ways 1–4 (peak-season);
   - India urgent-parts air example; Dubai LCL/FCL definitions; Switzerland special cargo;
   - 45 kg / 1 CBM minimums (UK); chargeable weight;
@@ -186,6 +186,7 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
   - transit to Uganda, Rwanda and the DRC; export clearing; anything else stated on Clearon's website.
   - Never: years in business, client counts, prices, transit times, sailing days, testimonials, results or statistics.
   - Never call a carrier a "partner".
+- **CFS nomination (owner, 12 and 13 Dec 2026):** the KPA/KRA directive to clear domestic containers at nominated CFSs (announced for 10 Dec 2025) was SUSPENDED; containers are still cleared at the port in Mombasa. Never say CFS nomination is required, mandatory or automatic, and never reuse the 3 Dec or 9 Dec 2026 CFS posts or their facts. Shipping-line notices online that call it in force do not override the owner.
 - **Words that need a source** (the caption check flags them): guarantee, cheapest, fastest and similar.
 - **Contact details on every post:**
   - Phone and WhatsApp +254 115007849 (https://wa.me/254115007849); email info@clearonlogistics.co.ke.

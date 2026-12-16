@@ -25,41 +25,41 @@
 - Everything must look premium on a phone: crisp text, nothing smeared, blurry or low-resolution.
 
 # Posting insights (written weekly by the performance review)
+Last review: week of 7-13 Dec 2026 (fourth review). Anything not listed as a change means "keep current mix".
 
-Last review: week of 30 Nov - 6 Dec 2026 (third review). Anything not listed as a change means "keep current mix".
-Data caveat: runs were missed on 30 Nov - 3 Dec and the newest posts were not yet measured, so most signals stay on "watch".
+## Change
+- Lanes (two weeks under target): bring China and India back to about half of each week. Do it by tying sector,
+  compliance and cost topics to a specific product from China or India where a Clearon page supports it (e.g. "tyres
+  from India", "furniture from China"), rather than origin-neutral rule posts. Keep at least two other-origin posts
+  a week and a transit or export post every fortnight.
+- Term of the day: below average two weeks running. Use it at most once a week.
+- Stories (Instagram and Facebook): near-zero views and no interactions two weeks running. Keep them while there is
+  room, but they are the first thing to skip when the Instagram 10-post cap or the run's time is tight. Never add more.
 
 ## Keep doing
-- Keep the current format mix and slots (Poster A, Poster B, cards, carousels, article links, Stories). No format is dropped.
-- Keep at least one direct question every day: question of the day has been near the top three weeks running.
-- Lead every post with something concrete: a product, a number the reader can use, a named port, or a real problem
-  (urgent part, landed cost). Concrete hooks beat rule-heavy or abstract ones on every platform.
-- Keep transit (Uganda, Rwanda, DRC) and other-origin cards (Dubai, UK, Italy, Switzerland, South Korea): they travelled
-  furthest last week. Interactive formats on these lanes (fill in the blank, "where is your container going?") did well.
-- LinkedIn: keep the daily article-link post. Link and text posts reach more people there than image posts, three weeks running.
-- X: keep the 08:00 article-link post with the tracked URL in the text. It is the most reliable source of link clicks so far.
-- Threads: stay at three posts a day (A, B, one card); reach is still very low. Do not add slots on any platform.
+- TikTok: keep the A and B videos in the 07:30 and 18:00 slots; videos earn the most interactions there, while image
+  posts reach more people, so keep both. Put the hook (product, question or number) on the first frame and first second.
+- Lead with a named product and one clear rule or decision (NEMA chemicals, phones and routers, Q1 stock from China):
+  these were the best posts this week. Concrete beats abstract process points.
+- Keep at least one direct question a day, and keep fill in the blank in rotation (it rarely gets nothing).
+- Keep the national-holiday greeting cards on the day (Jamhuri Day reached furthest this week).
+- LinkedIn: keep the daily article-link post. X: keep the 08:00 article link with the tracked URL in the text.
+- Threads: stay at three posts a day (A, B, one card). Do not add slots on any platform.
+- Photo-led and photo-free card layouts perform alike: keep following the owner's photo rule; no change.
 - Keep contact details on every post, JPG images only, confirmed claims about Clearon only, no invented statistics,
   no Canva, no AI images, and stay within 10 scheduled posts per channel.
 
-## Change
-- Lanes: last week swung too far from China and India. Move back to about half China/India, and take the space from
-  origin-neutral compliance and costs posts, not from transit or other-origin posts. Still at least two non-China/India
-  posts a week and a transit or export post every fortnight.
-- Videos (TikTok and Reels): put the hook (the question, the product or the number) in the very first second and on the
-  first frame. TikTok viewers leave videos quickly, and TikTok image posts out-reached videos two weeks running.
-
 ## Watch (not enough evidence yet; no change)
-- Term of the day, quick polls and the Sunday recap have been weak, but this week they ran only on the last, unmeasured day.
-  Keep them in rotation; if they stay at the bottom next week, the review may suggest using them less often.
-- Did you know slipped this week. Keep it, but give it a concrete hook.
-- Photo-led versus older illustration designs: mixed by platform; cannot judge yet. Keep following the owner's photo rule.
-- Facebook interactions rose with photo-led posts; LinkedIn interactions fell. Watch whether either holds.
-- Instagram and Facebook Story metrics came back empty. Keep the Stories, but do not add more.
+- Volume: Instagram, X and Facebook reach per post fell this week as post counts rose. If it repeats next week, the
+  review may suggest fewer posts there.
+- LinkedIn PDF carousels got nothing this week. If that repeats, prefer the single A/B image on LinkedIn.
+- Did you know is below average overall but reaches well on TikTok: give it a concrete product hook.
+- Link clicks were zero this week on every platform that reports them. Keep tracked links early in the caption.
+- Sunday recap, polls and myth vs fact swing week to week: keep them in rotation.
 
 ## Habits
 - Put tracked (UTM) links in the main caption text: first comments need a paid plan on both Buffer accounts.
 - Keep Threads captions under 500 characters.
 - Make every call to action specific about what to send (documents, product, origin) and how to reach us.
 - If Instagram or Threads rejects an image, re-encode it as a baseline JPG without an ICC profile and retry once.
-- If a run is missed, the next run should fill today's and tomorrow's empty slots first.
+- If a TikTok video fails with a media-processing delay, the next run schedules the still in the next free slot.

@@ -1117,3 +1117,5 @@ Buffer:
 - LinkedIn 17 Dec 11:00 link (6b220f6c11a78920f86548c3); 13:00 A (6b220f6d15fab30c3c553cf1); 17:00 D PDF document (6b220f6d3bd148c2c9a95f05)
 All 23 posts accepted, no errors.
 Failures: no new error posts (checked 06:55). Existing errors (14 Dec FB Story A, Threads A, IG A Reel, IG Story A; 15 Dec IG Story A) were handled in earlier runs. None deleted.
+- Cap fills 08:01: IG 17 Dec 13:00 D carousel (7) (6b221b3715fab30c3c586d3c), FB 18:30 Story B (6b221b373bd148c2c9ac7eb4). Today's 07:30 and 08:00 posts sent without error.
+- Cap fills 10:01–10:06: IG 17 Dec 18:00 B REEL (6b22373639263067904a649b), IG 18:30 Story B (sticker wa.me) (6b22386a39263067904b2400), FB 20:00 B (6b22386b15fab30c3c61ca34). FB 17 Dec complete. IG 20:30 E pending until after 13:00. Today's 10:00 posts sent without error.

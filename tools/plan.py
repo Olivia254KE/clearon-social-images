@@ -117,11 +117,14 @@ def main():
             for hhmm, what in slots:
                 h, m = map(int, hhmm.split(':'))
                 t = datetime(day.year, day.month, day.day, h, m, tzinfo=EAT)
-                if t < earliest or count >= MAX_PER_CHANNEL:
+                if t < earliest:
                     continue
                 if any(abs((x - t).total_seconds()) <= FILLED_WINDOW_MIN * 60 for x in mine):
                     continue
-                plan['empty'].append({'channel': ch, 'due': t.strftime('%Y-%m-%dT%H:%M'), 'what': what})
+                e = {'channel': ch, 'due': t.strftime('%Y-%m-%dT%H:%M'), 'what': what}
+                if count >= MAX_PER_CHANNEL:
+                    e['over_cap'] = True   # still built: publish.py schedule saves it to held.json
+                plan['empty'].append(e)
                 count += 1
     plan['empty'].sort(key=lambda e: (e['due'], e['channel']))
     if a.evening:
@@ -132,7 +135,8 @@ def main():
     print('Scheduled now:', ', '.join(f'{k} {v}' for k, v in plan['counts'].items()))
     by_day = {}
     for e in plan['empty']:
-        by_day.setdefault(e['due'][:10], []).append(f"{e['channel']} {e['due'][11:]} {e['what']}")
+        by_day.setdefault(e['due'][:10], []).append(f"{e['channel']} {e['due'][11:]} {e['what']}"
+                                                  + (' (over cap: will be held)' if e.get('over_cap') else ''))
     for d, items in by_day.items():
         print(f'EMPTY {d}: ' + '; '.join(items))
     if errors:

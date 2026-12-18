@@ -35,9 +35,10 @@ The scripts in `tools/` cost almost no tokens. Never do their jobs by hand.
 | `log_tools.py digest` | One line per asset of the last 8 weeks (date, letter, name, format and headline, source pages) plus the last 7 days' device notes, from LOG.md and LOG_ARCHIVE.md. Use it for every repeat check and for the Sunday recap instead of reading LOG.md. |
 | `log_tools.py archive` | Moves LOG.md sections older than 14 days to LOG_ARCHIVE.md (nothing deleted). Run at the start of each main run. |
 | `build.py recent <date>` | One small labelled contact sheet per earlier day (last 7 days), for the reviewer's no-repeat check. |
+| `captions.py build <dates>` | Builds `posts.json` from `masters.json` and `plan.json` (see below). `captions.py show` prints every built caption. |
 | `publish.py apitest` | One-off check of the API keys (saves a draft per account). |
 
-**`posts.json`** (in the work folder) is the one file Claude writes for scheduling. It is a list of:
+**`masters.json`** (in the work folder) is what Claude writes for scheduling: one entry per asset with every sentence written once (`long` for Instagram/Facebook/LinkedIn, `short` for TikTok/Threads, `x`, the card `question`, `hashtags`, images with alt text, video, Story, PDF). `captions.py build <dates>` turns it into **`posts.json`**: it adds the tracked links, "link in bio", contact lines and per-platform hashtags, and places each asset in the empty slots `plan.py` found, following §7 (videos on the A/B video slots, Stories, the LinkedIn PDF, X's 4-image limit). `captions.py`'s help text shows the format. To word one platform differently, add `"override": {"<platform>": "<full caption>"}`; for anything unusual (a failed-post retry), add entries to `posts.json` directly:
 ```
 {"label":"5 A","channel":"instagram|tiktok|threads|x|facebook|linkedin","due":"2026-12-05T07:30",
  "text":"…","images":[{"path":"posters/…jpg","alt":"…"}],"video":"posters/videos/…mp4","story":true,
@@ -70,21 +71,14 @@ The scripts in `tools/` cost almost no tokens. Never do their jobs by hand.
 3. **Content:** pick the themes (§5), lanes and formats for the days with empty slots; soonest first. If time is short, cover today and tomorrow first.
 4. **Facts:** read the Clearon pages you need; check the digest for repeats.
 5. **Assets:** design with `render_kit.py`, make videos with `build.py video`, look at each asset (§8, §9).
-6. **Captions:** write `posts.json`.
+6. **Captions:** write `masters.json` (one entry per asset: long, short and X texts, question, hashtags, images, video, Story, PDF), run `python3 tools/captions.py build <dates>`, then read the built captions with `captions.py show` and fix any that read badly with an `override`.
 7. **Checks:** `build.py check <dates>` until ALL CHECKS PASSED, then the design review (§10).
 8. **Publish:** `publish.py push`, then `publish.py schedule`, then add the per-asset LOG.md lines and the summary (§15), and commit and push LOG.md, LOG_ARCHIVE.md and `held.json` (or its removal).
 
 ## 5. Content plan, themes and lanes
 - **Source of truth:** the Claude Docs content plan "Clearon Logistics — Weekly Social Media Content Plan" (slug 52c63717-de65-4365-a3a0-16c7b179a21e).
-- **Week 4 (8–14 Dec), focus: sectors and planning Q1 imports.** Each entry is a page on clearonlogistics.co.ke:
-  - Mon: kenya-2026-import-compliance-overhaul
-  - Tue: clearing-agent-fcl-vs-lcl-kenya
-  - Wed: cost-of-choosing-clearing-agent-on-price-alone
-  - Thu: importing-chemicals-into-kenya-nema, importing-telecommunications-equipment-into-kenya
-  - Fri: "Planning Q1 imports?" with shipping-from-china-to-kenya, shipping-from-india-to-kenya and the quote checklist
-  - Video: owner's year-end message, how-long-does-shipping-from-china-to-kenya-take
-  - Extra: live "Importer Clinic: planning Q1 and Chinese New Year"
-- **After Week 4:** don't stop. Keep cycling through the lanes (China, India, worldwide origins, transit and exports, compliance, costs and process, sectors), using page URLs not used in the last 4 weeks. The site's sitemap is https://clearonlogistics.co.ke/sitemap_index.xml (it includes the clearing-agent-for-… sector guides and export guides).
+- **Dated rotation:** Weeks 1–4 are done. Two plan items were never posted because they need the owner: an owner's year-end message video and a live "Importer Clinic: planning Q1 and Chinese New Year". Skip them unless the owner supplies material.
+- **Lane cycling:** keep cycling through the lanes (China, India, worldwide origins, transit and exports, compliance, costs and process, sectors), using page URLs not used in the last 4 weeks. The site's sitemap is https://clearonlogistics.co.ke/sitemap_index.xml (it includes the clearing-agent-for-… sector guides and export guides).
 - **Lane balance:** China and India together are about half of all content. Rotate the rest through Dubai/UAE, the UK, the USA, Europe (Italy; Switzerland air), South Korea, other origins, transit to Uganda/Rwanda/DRC, exports from Kenya, sector clearing and origin-neutral compliance.
   - At least 2 non-China/India posts a week, including a transit or export post every fortnight.
   - Don't run the transit lane three days in a row.
@@ -97,12 +91,7 @@ The scripts in `tools/` cost almost no tokens. Never do their jobs by hand.
   - China guides: china-to-kenya-freight-guide-fcl-lcl-air, exw-vs-fob-china-to-kenya, lcl-shipping-china-to-kenya, air-freight-china-to-kenya-guangzhou-hong-kong, supplier-documents-checklist-china-to-kenya, 40ft-container-china-to-kenya-landed-cost, pre-shipment-inspection-china-to-kenya, china-cargo-arrival-mombasa-to-delivery
   - Compliance and costs: advance-cargo-declaration-kenya, certificate-of-origin-kenya-imports, marine-cargo-insurance-kenya-mandatory, how-to-calculate-landed-cost-in-kenya, reading-a-clearing-agent-quote, customs-clearance-mistakes-kenya, peak-season-shipping-kenya
   - Process and gateways: clearing-agent-fcl-vs-lcl-kenya, air-freight-vs-sea-freight-kenya, incoterms-explained-kenya-import, clearing-agent-at-mombasa-port, clearing-agent-at-jkia
-- **Already used** (avoid repeating facts within 8 weeks; `log_tools.py digest` has the full list):
-  - 5-year KRA audit, HS code check (customs-clearance-mistakes). The old "CFS nomination rule" is withdrawn: see §8;
-  - peak season ways 1–4 (peak-season);
-  - India urgent-parts air example; Dubai LCL/FCL definitions; Switzerland special cargo;
-  - 45 kg / 1 CBM minimums (UK); chargeable weight;
-  - certificate of origin for exports; Italy quote fields; the USA chain; Rwanda/Uganda/DRC transit routes.
+- **Already used:** don't repeat a fact within 8 weeks; `log_tools.py digest` lists every asset with its source page. The old "CFS nomination rule" is withdrawn (§8).
 
 ## 6. Accounts, channels and slots (Africa/Nairobi)
 **Buffer** (tools `mcp__Buffer__*`), organisation 6950cc33552e44be216a8b21:
@@ -165,7 +154,7 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
   - Chinese New Year 2027 = 6 Feb 2027 (confirmed in earlier runs). Run "order and ship before the factories close" posts from about 6 weeks before, i.e. from late December. Same idea before Golden Week and Diwali.
   - No closure lengths or freight-rate claims.
 - At most 1 seasonal post a day, practical. Peak season: use peak-season-shipping-kenya as written.
-- **Next up: Jamhuri Day, 12 Dec 2026** (greeting card on the day, planning reminder in the days before).
+- **Next up:** Christmas Day 25 Dec and Boxing Day 26 Dec, then New Year's Day 1 Jan 2027 (greeting cards on the day; a documents-and-payments-early reminder in the days before). Chinese New Year posts are already running (§7 above).
 
 ## 8. Facts, contact details and links
 - **Facts:**
@@ -295,7 +284,7 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
 - **Repo:** `Olivia254KE/clearon-social-images` (public); commit and push straight to main.
 - **Allowed in the repo, nothing else:**
   - posters/ (and its videos/, stories/ and docs/ folders), brand/ (logos, backgrounds/ with CREDITS.md, music/ if the owner adds it);
-  - tools/: make_video.py, qa_check.py, qa_dom.js, QA_RUBRIC.md, render_kit.py, autopilot_common.py, plan.py, build.py, publish.py, log_tools.py;
+  - tools/: make_video.py, qa_check.py, qa_dom.js, QA_RUBRIC.md, render_kit.py, autopilot_common.py, plan.py, build.py, publish.py, log_tools.py, captions.py;
   - LOG.md, LOG_ARCHIVE.md (sections over 14 days old), held.json (posts waiting for room under the cap), docs/SETUP.md, INSIGHTS.md, and this file as CLAUDE.md.
 - **LOG.md:** per date, the day's set (file names, formats, photo used, carousel slide count, video names with style and mood, topic, lane, each fact with its source page, QA result), the channels each post was scheduled on, and a "Failures" list.
   - Reuse earlier images for that day's remaining slots.
@@ -311,7 +300,7 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
 - **Buffer API fails** (expired key, error): schedule with `publish.py schedule --via mcp` and the Buffer MCP tools. Open an `[ACTION NEEDED]` issue if a key needs renewing.
 
 ## 14. State at handover
-Moved to `docs/SETUP.md` (history only).
+See `docs/SETUP.md`.
 
 ## 15. End of every run
 Append to LOG.md and print, briefly (the per-asset lines and the "Scheduled this run" list already hold the detail; point to them rather than repeating them):

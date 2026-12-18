@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Build posts.json from one master entry per asset, so Claude writes each message once, not once per platform.
+
+  python3 tools/captions.py build 2026-12-19 [more dates]   # reads <work>/masters.json and <work>/plan.json
+  python3 tools/captions.py show                            # print every built caption, for reading over
+
+Claude still writes every sentence: a long text (Instagram, Facebook, LinkedIn), a short text (TikTok, Threads),
+an X text, and the question for cards. The script only does the mechanical part the same way every time: tracked
+links, "link in bio", the contact line, hashtags per platform, alt text, the slot each asset goes to (CLAUDE.md §7,
+from plan.py's empty slots), videos on the A/B video slots, Stories, the LinkedIn PDF and X's 4-image limit.
+Any platform text can be replaced word for word with "override": {"<platform>": "<full caption>"}.
+
+masters.json: a list of
+  {"date": "2026-12-19", "letter": "a|b|c|d|e|link", "page": "importing-footwear-from-china-to-kenya",
+   "long": "...", "short": "... (Threads too: keep it under about 250 characters)", "x": "... (under about 200)",
+   "linkedin": "... (optional, default: long)",
+   "question": "... ? (cards: required)", "hashtags": ["ChinaToKenya", "Footwear"],
+   "images": [{"path": "posters/...jpg", "alt": "..."}],            # carousel: every slide, in order
+   "video": "posters/videos/...mp4", "title": "TikTok title (optional)",
+   "pdf": "posters/docs/...pdf", "pdf_title": "...",                 # carousel: LinkedIn document
+   "linkedin_slot": "b",                                             # a C/D/E carousel replaces A or B on LinkedIn
+   "story": {"path": "posters/stories/...jpg", "alt": "..."},        # A and B
+   "x_slides": [1, 2, 6, 7]}                                         # optional, carousel slides for X
+Texts carry no contact line, URL or "link in bio": the script adds them.
+"""
+import os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from autopilot_common import *
+
+MASTERS = os.path.join(WORK, 'masters.json')
+POSTS = os.path.join(WORK, 'posts.json')
+CONTACT_SHORT = '📞/💬 WhatsApp +254 115007849 · ✉️ info@clearonlogistics.co.ke'
+TAGS = {'instagram': 6, 'tiktok': 4, 'threads': 2, 'linkedin': 0, 'facebook': 0, 'x': 0}
+
+
+def tags(m, ch):
+    n = TAGS[ch]
+    return ' '.join('#' + t.lstrip('#') for t in (m.get('hashtags') or [])[:n])
+
+
+def join(*parts):
+    return '\n\n'.join(p.strip() for p in parts if p and p.strip())
+
+
+def page_url(m, ch):
+    if not m.get('page'):
+        return None
+    return utm(SITE + m['page'].strip('/') + '/', ch, m['date'], m['letter'])
+
+
+def caption(m, ch):
+    over = (m.get('override') or {}).get(ch)
+    if over:
+        return over
+    q, url, card = m.get('question', ''), page_url(m, ch), m['letter'] in ('c', 'd', 'e')
+    if ch == 'instagram':
+        return join(m['long'] + (' Guide: link in bio.' if url else ''), CONTACT, q, tags(m, ch))
+    if ch == 'tiktok':
+        return join(m['short'] + (' Guide: link in bio.' if url else ''), CONTACT, q, tags(m, ch))
+    if ch == 'threads':
+        return join(m['short'], url, CONTACT_SHORT, q, tags(m, ch))
+    if ch == 'facebook':
+        link_post = m['letter'] == 'link'
+        return join(m['long'], None if link_post else (url and '📖 ' + url), CONTACT, q)
+    if ch == 'linkedin':
+        link_post = m['letter'] == 'link'
+        return join(m.get('linkedin') or m['long'], None if link_post else (url and 'Guide: ' + url), CONTACT,
+                    q if card else '')
+    if ch == 'x':
+        return '\n'.join(p for p in (m['x'], url, CONTACT_X) if p)
+    raise ValueError(ch)
+
+
+def pick(slot_what, ch, by_letter, day_masters):
+    """(master, kind) for a slot; kind is feed, video, story or link. None if the day has no such asset."""
+    w = slot_what.split()
+    if w[0] == 'Story':
+        m = by_letter.get(w[1].lower())
+        return (m, 'story') if m and m.get('story') else None
+    if w[0] == 'link':
+        m = by_letter.get('link')
+        return (m, 'link') if m else None
+    letter = w[0].lower()
+    if ch == 'linkedin':
+        # a carousel of the day goes to LinkedIn as a PDF, in its own slot (A/B) or the one it replaces (default B)
+        for cm in day_masters:
+            if cm.get('pdf') and (cm['letter'] == letter or cm.get('linkedin_slot', 'b') == letter
+                                  and cm['letter'] not in 'ab'):
+                return cm, 'pdf'
+    m = by_letter.get(letter)
+    if not m:
+        return None
+    return (m, 'video') if len(w) > 1 and w[1] == 'video' and m.get('video') else (m, 'feed')
+
+
+def tiktok_title(text, limit=89):
+    """First sentence of the short text, cut at a word boundary under TikTok's title limit."""
+    line = text.strip().split('\n')[0]
+    first = re.split(r'(?<=[.?!])\s', line)[0]
+    if len(first) < 40:                         # "Did you know?" alone says nothing: take more of the line
+        first = line
+    if len(first) <= limit:
+        return first
+    return first[:limit].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+
+
+def build_post(m, kind, ch, due):
+    p = {'label': f"{int(m['date'][8:]):d} {m['letter'].upper() if m['letter'] != 'link' else 'link'}",
+         'channel': ch, 'due': due}
+    if m.get('page'):
+        p['fact_source'] = SITE + m['page'].strip('/') + '/'
+    if kind == 'story':
+        p['story'] = True
+        p['label'] += ' Story'
+        p['images'] = [m['story']]
+        if ch == 'instagram':
+            p['link'] = page_url(m, ch) if m['letter'] == 'a' else WA
+        return p
+    p['text'] = caption(m, ch)
+    if m['letter'] in ('c', 'd', 'e'):
+        p['card'] = True
+    if kind == 'link':
+        if ch in ('facebook', 'linkedin'):
+            p['link'] = page_url(m, ch)
+        return p
+    if kind == 'pdf':
+        p.update(pdf=m['pdf'], pdf_title=m.get('pdf_title', ''), thumb=m['images'][0]['path'])
+        p['text'] = 'Swipe through %d pages 👉 ' % len(m['images']) + p['text']
+        return p
+    if kind == 'video':
+        p['video'] = m['video']
+    else:
+        imgs = m['images']
+        if ch == 'x' and len(imgs) > 4:
+            idx = m.get('x_slides') or [1, 2, 3, len(imgs)]
+            imgs = [imgs[i - 1] for i in idx]
+        p['images'] = imgs[:10]
+    if ch == 'tiktok':
+        p['title'] = m.get('title') or tiktok_title(m['short'])
+    return p
+
+
+def cmd_build(dates):
+    masters = load_json(MASTERS)
+    if not masters:
+        sys.exit(f'No masters in {MASTERS}')
+    plan = load_json(os.path.join(WORK, 'plan.json'))
+    if not plan:
+        sys.exit('No plan.json: run plan.py first.')
+    built, missing = [], []
+    for e in plan['empty']:
+        d = e['due'][:10]
+        if d not in dates:
+            continue
+        day = [m for m in masters if m['date'] == d]
+        by_letter = {m['letter']: m for m in day}
+        got = pick(e['what'], e['channel'], by_letter, day)
+        if not got:
+            missing.append(f"{e['channel']} {e['due']} {e['what']}")
+            continue
+        built.append(build_post(got[0], got[1], e['channel'], e['due']))
+    old = [p for p in (load_json(POSTS, []) or []) if p['due'][:10] not in dates]
+    save_json(POSTS, old + built)
+    print(f'{len(built)} posts built for {", ".join(dates)} ({len(old)} other posts kept) -> {POSTS}')
+    if missing:
+        print('No asset for (left empty): ' + '; '.join(missing))
+
+
+def cmd_show(_):
+    for p in load_json(POSTS, []):
+        print(f"--- {p['channel']} {p['due']} {p['label']}")
+        print(p.get('text') or f"[story] link={p.get('link')}")
+
+
+if __name__ == '__main__':
+    if len(sys.argv) < 2 or sys.argv[1] not in ('build', 'show'):
+        sys.exit(__doc__)
+    {'build': cmd_build, 'show': cmd_show}[sys.argv[1]](sys.argv[2:])

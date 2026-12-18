@@ -1,0 +1,40 @@
+[
+ {
+  "label": "19 Story A",
+  "channel": "instagram",
+  "due": "2026-12-19T08:00",
+  "story": true,
+  "images": [
+   {
+    "path": "posters/stories/2026-12-19_a_shoe-brands_story.jpg",
+    "alt": "Branded shoes from China? Declare the brand. Tap the link for all 7 footwear checks. WhatsApp +254 115007849."
+   }
+  ],
+  "link": "https://clearonlogistics.co.ke/importing-footwear-from-china-to-kenya/?utm_source=instagram&utm_medium=social&utm_campaign=autopilot&utm_content=2026-12-19_a"
+ },
+ {
+  "label": "19 Story B",
+  "channel": "instagram",
+  "due": "2026-12-19T18:30",
+  "story": true,
+  "images": [
+   {
+    "path": "posters/stories/2026-12-19_b_steel-lines_story.jpg",
+    "alt": "Steel from India: 'MS pipes' is not a description. Send us your supplier's draft invoice. WhatsApp +254 115007849."
+   }
+  ],
+  "link": "https://wa.me/254115007849"
+ },
+ {
+  "label": "19 Story B",
+  "channel": "facebook",
+  "due": "2026-12-19T18:30",
+  "story": true,
+  "images": [
+   {
+    "path": "posters/stories/2026-12-19_b_steel-lines_story.jpg",
+    "alt": "Steel from India: 'MS pipes' is not a description. Send us your supplier's draft invoice. WhatsApp +254 115007849."
+   }
+  ]
+ }
+]

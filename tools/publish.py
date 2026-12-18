@@ -219,13 +219,14 @@ def create_api(acct, inp):
 
 
 def split_by_room(posts):
-    """Posts that fit under each channel's 10-post cap (plan.json counts, soonest first), and the rest."""
+    """Posts that fit under each channel's 10-post cap (plan.json counts), and the rest. Feed posts get the room
+    first, soonest first; Stories come last (INSIGHTS: they are the first thing to skip when the cap is tight)."""
     plan = load_json(os.path.join(WORK, 'plan.json'))
     if not plan or (now_eat() - parse_dt(plan['generated'])).total_seconds() > 3 * 3600:
         sys.exit('plan.json is missing or over 3 h old: run plan.py first (the cap check needs fresh counts).')
     room = {ch: MAX_PER_CHANNEL - n for ch, n in plan['counts'].items()}
     fit, held = [], []
-    for p in sorted(posts, key=lambda p: p['due']):
+    for p in sorted(posts, key=lambda p: (bool(p.get('story')), p['due'])):
         if room.get(p['channel'], 0) > 0:
             room[p['channel']] -= 1
             fit.append(p)

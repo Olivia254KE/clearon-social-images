@@ -622,3 +622,9 @@ Failures: no new error posts. All existing error posts (newest 15 Dec IG Story A
 6. Seasonal: 19 D, the Chinese New Year (6 Feb 2027) "get 4 dates from every supplier" carousel. Next: greeting cards on 25 and 26 Dec.
 7. Empty in the next 2 days: Sat 19 Dec IG 08:00 Story A, 18:00 B Reel, 18:30 Story B, 20:30 E, and FB 08:00 Story A, 18:30 Story B. These are blocked by the 10-post caps until today's posts publish, so the 20:51 evening check should fill them from the assets above. Sun 20 Dec (recap carousel) is left for the 19 Dec main run.
 8. Owner action: none new. Still open: the photo search hosts are unreachable (issue #1).
+
+### Scheduled by publish.py (2026-12-18 09:11 EAT)
+- instagram 2026-12-19T18:00 19 B reel: 6b24ce96b91efb231718f571
+- instagram 2026-12-19T20:30 19 E: 6b24ce9653ff05cb29067dac
+- facebook 2026-12-19T08:00 19 Story A (MCP): 6b24cea4081fd37b14a77def
+Held posts from the 18 Dec main run: 3 of 6 scheduled now (IG 18:00 B Reel and 20:30 E via the Buffer API, the first real API posts; FB 08:00 Story A via MCP). IG Story A 08:00, IG Story B 18:30 and FB Story B 18:30 are in held.json for the 20:51 evening check (no room under the 10-post cap until today's posts publish). Captions reused from the reviewed 19 Dec set.

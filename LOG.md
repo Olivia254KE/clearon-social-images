@@ -628,3 +628,8 @@ Failures: no new error posts. All existing error posts (newest 15 Dec IG Story A
 - instagram 2026-12-19T20:30 19 E: 6b24ce9653ff05cb29067dac
 - facebook 2026-12-19T08:00 19 Story A (MCP): 6b24cea4081fd37b14a77def
 Held posts from the 18 Dec main run: 3 of 6 scheduled now (IG 18:00 B Reel and 20:30 E via the Buffer API, the first real API posts; FB 08:00 Story A via MCP). IG Story A 08:00, IG Story B 18:30 and FB Story B 18:30 are in held.json for the 20:51 evening check (no room under the 10-post cap until today's posts publish). Captions reused from the reviewed 19 Dec set.
+
+### Scheduled by publish.py (2026-12-18 20:52 EAT)
+- instagram 2026-12-19T08:00 19 Story A: 6b2572dc81f4f96425dc7aa2
+- instagram 2026-12-19T18:30 19 Story B: 6b2572dde7c97fdf6b25bdc2
+- Evening check 18 Dec: scheduled 3 held 19 Dec Stories (IG A, IG B, FB B); nothing still held.

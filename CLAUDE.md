@@ -196,14 +196,19 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
     - ship-tugs_01 and ship-tugs-wide_01 are one photo;
     - port-sea-banner_01 and port-sea-panorama_01 are one photo.
   - Don't repeat a photo within one day's set either.
-  - The library has only one air photo (air-night-apron_01). For air posts, use a no-photo graphic layout until more are added.
+  - Air photos: air-night-apron_01, air-cargo-hold-view_01, plane-klm-runway_01, plane-jal-cargo-sky_01. 61 photos were imported on 18 Dec 2026 from the article library (see CREDITS.md), including sector and export subjects (textiles, tyres, fruit, nuts, steel, generators, gym kit, handicrafts) for the sector and export lanes.
 - **New photos:**
-  - Only from images.unsplash.com or images.pexels.com, under the Unsplash License or Pexels License (never Unsplash+, Getty or any paid image).
+  - Look in the library first; search only when nothing there fits and wasn't used in the last 7 days.
+  - How to search (owner approval 18 Dec 2026; the Pexels API key is invalid and Pexels has paused new keys, so don't use the API):
+    - read the public search pages with the web-fetch agent: https://unsplash.com/s/photos/<topic> and https://www.pexels.com/search/<topic>/. Skip Unsplash+, Getty, iStock and sponsored results. Download the chosen file from images.unsplash.com or images.pexels.com;
+    - or Wikimedia Commons through its API (commons.wikimedia.org/w/api.php, `prop=imageinfo&iiprop=url|size|extmetadata`): only Public domain or CC0 files, never CC BY or CC BY-SA;
+    - if a site refuses automated access or a host is blocked, don't work around it: use another source or the library.
+  - Licences: Unsplash License, Pexels License, or Public domain/CC0 (never Unsplash+, Getty or any paid image).
   - Check at full resolution: no recognisable faces, and no other logistics, clearing, forwarding, courier or ground-handling brands (DHL, UPS, FedEx, Kuehne+Nagel, DSV, DB Schenker, Bolloré/AGL, Expeditors, Menzies, Swissport, Siginon…). Crop the brand out or reject the photo.
   - Shipping lines, airlines, terminals and equipment brands are fine.
   - Reject anything soft, noisy or under 1600 px on the long side.
-  - Add a line to brand/backgrounds/CREDITS.md (file, source page URL, photographer, licence, notes).
-  - Wanted: a container truck on the road, a cargo plane being loaded, a Mombasa-like port, a warehouse.
+  - Name it `<subject>_NN.jpg`, save as JPEG without an ICC profile at native resolution, and add a line to brand/backgrounds/CREDITS.md (file, source page URL, photographer, licence, notes).
+  - Wanted: a container truck on the road, a cargo plane being loaded, a Mombasa-like port, an East African road or border scene for transit posts.
   - If a host is blocked, don't work around it.
 - **Variety:**
   - A and B differ in layout, photo and central graphic from each other and from the last 7 days.

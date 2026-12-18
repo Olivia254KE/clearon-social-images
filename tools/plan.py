@@ -3,9 +3,10 @@
 
   python3 tools/plan.py [--days 3] [--scheduled FILE]
 
-With BUFFER_KEY_MAIN and BUFFER_KEY_IG set, it reads the queues and failed posts straight from Buffer.
-Without keys, pass --scheduled FILE: a JSON list of {"channel": "<name or channel id>", "dueAt": "<ISO time>"}
-(save it from the Buffer MCP list_posts results).
+Accounts with a working Buffer API key (env BUFFER_KEY_MAIN / BUFFER_KEY_IG, or a network secret for
+api.buffer.com) are read straight from Buffer, failed posts included. For any other account pass --scheduled FILE:
+a JSON list of {"channel": "<name or channel id>", "dueAt": "<ISO time>"} saved from the Buffer MCP list_posts
+(only that account's channels are taken from the file).
 Writes <work>/plan.json and prints a short summary.
 """
 import argparse, glob, os, re, sys
@@ -13,11 +14,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from autopilot_common import *
 
 
-def scheduled_from_api():
+def scheduled_from_api(accts):
     out, errors = [], []
-    for acct in ACCOUNTS:
-        if not have_api(acct):
-            return None, None
+    for acct in accts:
         for p in list_posts(acct, ['scheduled']):
             out.append({'channel': ID2CH.get(p['channelId'], p['channelId']), 'dueAt': p['dueAt']})
         start = (now_eat() - timedelta(hours=48)).astimezone(timezone.utc).isoformat().replace('+00:00', 'Z')
@@ -89,13 +88,19 @@ def main():
                     help='20:51 check: print "Evening check: tomorrow full" or what is missing, and stop')
     a = ap.parse_args()
 
-    errors = None
-    if a.scheduled:
-        sched = load_json(a.scheduled, [])
-    else:
-        sched, errors = scheduled_from_api()
-        if sched is None:
-            sys.exit('No Buffer API keys set: pass --scheduled FILE (see the help text).')
+    # accounts whose API key works are read from the API; the rest come from --scheduled FILE (MCP list_posts)
+    api_accts = [x for x in ACCOUNTS if have_api(x)]
+    mcp_accts = [x for x in ACCOUNTS if x not in api_accts]
+    sched, errors = scheduled_from_api(api_accts)
+    if mcp_accts:
+        if not a.scheduled:
+            sys.exit('No working Buffer API key for: ' + ', '.join(mcp_accts) + '. Save their queues from the MCP '
+                     'list_posts as {"channel","dueAt"} JSON and pass --scheduled FILE.')
+        mine = {ch for ch, c in CHANNELS.items() if c['acct'] in mcp_accts}
+        extra = [s for s in load_json(a.scheduled, []) if ID2CH.get(s['channel'], s['channel']) in mine]
+        sched += extra
+        errors = errors if api_accts else None
+    print('Queues: ' + ', '.join([f'{x} via API' for x in api_accts] + [f'{x} via --scheduled' for x in mcp_accts]))
     for s in sched:
         s['channel'] = ID2CH.get(s['channel'], s['channel'])
         s['t'] = parse_dt(s['dueAt'])
@@ -136,6 +141,8 @@ def main():
             print(f"  {e['channel']} {e['dueAt']} {e['id']}: {e['error']} | {e['text']}")
     elif errors is None:
         print('Failed posts: not checked (no API keys) - check them with the Buffer MCP.')
+    if errors is not None and mcp_accts:
+        print('Failed posts for ' + ', '.join(mcp_accts) + ': not checked here - check them with the Buffer MCP.')
     print('Photos free to use (not in last 7 days):', ', '.join(plan['photos_free']))
     print('Pages used in last 28 days:', ', '.join(sorted(plan['pages_used_28d'])))
     print('Plan written to', os.path.join(WORK, 'plan.json'))

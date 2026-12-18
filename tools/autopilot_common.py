@@ -97,14 +97,28 @@ API = 'https://api.buffer.com'
 UPLOAD_URL = 'https://uploads.buffer.com/uploads/url'
 
 
+_API_OK = {}
+
+
 def have_api(acct):
-    return bool(os.environ.get(ACCOUNTS[acct]['env']))
+    """True when this account's Buffer API key works: an env key (BUFFER_KEY_MAIN / BUFFER_KEY_IG), or a key the
+    cloud environment's proxy adds to api.buffer.com requests (then one small probe query decides). The proxy holds
+    one key per host, so at most one account can go through it; the other uses the Buffer MCP connector."""
+    if acct not in _API_OK:
+        ok = False
+        try:
+            gql(acct, 'query Q($input:PostsInput!){posts(first:1,input:$input){edges{node{id}}}}',
+                {'input': {'organizationId': ACCOUNTS[acct]['org'], 'filter': {'status': ['scheduled']}}})
+            ok = True
+        except Exception:
+            ok = False
+        _API_OK[acct] = ok
+    return _API_OK[acct]
 
 
 def gql(acct, query, variables=None):
-    key = os.environ.get(ACCOUNTS[acct]['env'])
-    if not key:
-        raise RuntimeError(f'{ACCOUNTS[acct]["env"]} not set')
+    # no env key: send a placeholder; a network secret saved for api.buffer.com replaces it in the proxy
+    key = os.environ.get(ACCOUNTS[acct]['env']) or 'proxy-injected'
     body = json.dumps({'query': query, 'variables': variables or {}}).encode()
     req = urllib.request.Request(API, data=body, headers={
         'Authorization': f'Bearer {key}', 'Content-Type': 'application/json'})

@@ -170,7 +170,7 @@ CREATE = '''mutation C($input: CreatePostInput!){createPost(input:$input){
 
 
 def upload_by_url(acct, url):
-    key = os.environ[ACCOUNTS[acct]['env']]
+    key = os.environ.get(ACCOUNTS[acct]['env']) or 'proxy-injected'
     body = json.dumps({'url': url, 'metadata': {'name': url.rsplit('/', 1)[-1],
                                                  'organizationId': ACCOUNTS[acct]['org']}}).encode()
     req = urllib.request.Request(UPLOAD_URL, data=body, headers={
@@ -267,22 +267,26 @@ def cmd_schedule(a):
         if held:
             print(f'HELD {len(held)} (channel at 10 posts; saved to held.json, commit it): '
                   + '; '.join(f"{h['channel']} {h['due']} {h.get('label', '')}" for h in held))
-    via = a.via or ('api' if all(have_api(x) for x in ACCOUNTS) else 'mcp')
+    # per account: the API where its key works, otherwise the Buffer MCP connector (or --via for everything)
+    via_of = {acct: a.via or ('api' if have_api(acct) else 'mcp') for acct in ACCOUNTS}
+    print('Route: ' + ', '.join(f'{acct} via {v}' for acct, v in via_of.items()))
     inputs = []
     for p in posts:
         try:
-            inputs.append((p, build_input(p, via)))
+            inputs.append((p, build_input(p, via_of[CHANNELS[p['channel']]['acct']])))
         except ValueError as e:
             print('SKIP', e)
-    if via == 'mcp':
+    mcp_inputs = [(p, inp) for p, inp in inputs if via_of[CHANNELS[p['channel']]['acct']] == 'mcp']
+    inputs = [(p, inp) for p, inp in inputs if via_of[CHANNELS[p['channel']]['acct']] == 'api']
+    if mcp_inputs:
         calls = []
-        for p, inp in inputs:
-            args = dict(inp)
+        for p, inp in mcp_inputs:
             calls.append({'label': p.get('label'), 'channel': p['channel'],
-                          'tool': ACCOUNTS[CHANNELS[p['channel']]['acct']]['mcp'], 'args': args})
+                          'tool': ACCOUNTS[CHANNELS[p['channel']]['acct']]['mcp'], 'args': dict(inp)})
         path = os.path.join(WORK, 'mcp_calls.json')
         save_json(path, calls)
         print(f'{len(calls)} create_post calls written to {path}. Send each one with its "tool" and "args" exactly.')
+    if not inputs:
         return
     results = []
     for p, inp in inputs:

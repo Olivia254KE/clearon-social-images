@@ -55,7 +55,7 @@ The scripts in `tools/` cost almost no tokens. Never do their jobs by hand.
 6. Don't read LOG.md or LOG_ARCHIVE.md whole. Use `log_tools.py digest` and `plan.py`; grep LOG.md for one specific thing when needed.
 7. Without Buffer API keys, call `list_posts` only as `plan.py --scheduled` needs, and keep only channel and dueAt from it.
 
-**API note:** the API path was built from Buffer's documentation but has not yet made a real post. Run `apitest` first. If the API rejects a field, fix it in `publish.py` (Buffer's API explorer: https://developers.buffer.com/explorer.html) or use `--via mcp`, whose format is proven.
+**API note (18 Dec 2026):** the Instagram/TikTok/Threads account (`ig`) has a Buffer API key, saved as a network secret for api.buffer.com, so no environment variable is needed: the scripts detect it with one probe query. `apitest` saved and read back a correct Instagram draft through it (image by URL, alt text, post type). The cloud proxy holds one key per host, so the LinkedIn/Facebook/X account (`main`) stays on the Buffer MCP connector: `plan.py` reads `ig` from the API and `main` from `--scheduled FILE`, and `publish.py schedule` sends `ig` posts through the API and writes only the `main` posts to `mcp_calls.json`. Reels, Stories, carousels and TikTok videos have not yet gone through the API: if it rejects a field, fix it in `publish.py` (https://developers.buffer.com/explorer.html) or use `--via mcp` for that run, and log it.
 
 ## 4. Run order
 1. **Repo:**

@@ -27,17 +27,39 @@ def scheduled_from_api():
     return out, errors
 
 
+def log_lines():
+    """LOG_ARCHIVE.md (older sections) then LOG.md, as one list of lines."""
+    out = []
+    for name in ('LOG_ARCHIVE.md', 'LOG.md'):
+        path = os.path.join(REPO, name)
+        if os.path.exists(path):
+            out += open(path).read().splitlines()
+    return out
+
+
 def recent_usage(days_photo=7, days_page=28):
-    log = open(os.path.join(REPO, 'LOG.md')).read().splitlines()
+    log = log_lines()
     photos = {os.path.basename(p)[:-4] for p in glob.glob(os.path.join(REPO, 'brand/backgrounds/*.jpg'))}
     today = now_eat().date()
     used_photos, used_pages = {}, {}
-    last = []
+    # each section (from one heading to the next) is dated by the newest date anywhere in it, because
+    # undated prose ("Photos (…)", reviewer notes) often sits above the asset lines that carry the set's date
+    find = lambda l: [datetime.strptime(d, '%Y-%m-%d').date() for d in re.findall(r'20\d\d-\d\d-\d\d', l)]
+    sec_of, sec_max, sec = [], {}, -1
     for line in log:
-        dates = [datetime.strptime(d, '%Y-%m-%d').date() for d in re.findall(r'20\d\d-\d\d-\d\d', line)]
+        if line.startswith('#'):
+            sec += 1
+        sec_of.append(sec)
+        ds = find(line) + ([sec_max[sec]] if sec_max.get(sec) else [])
+        sec_max[sec] = max(ds) if ds else None
+    last = []
+    for line, sec in zip(log, sec_of):
+        dates = find(line)
         if not dates and line.startswith((' ', '\t')):
             dates = last          # indented sub-bullet: belongs to the asset above
         last = dates or last
+        if not dates and sec_max.get(sec):
+            dates = [sec_max[sec]]
         if not dates:
             continue
         age = (today - max(dates)).days
@@ -63,6 +85,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--days', type=int, default=3)
     ap.add_argument('--scheduled')
+    ap.add_argument('--evening', action='store_true',
+                    help='20:51 check: print "Evening check: tomorrow full" or what is missing, and stop')
     a = ap.parse_args()
 
     errors = None
@@ -95,6 +119,8 @@ def main():
                 plan['empty'].append({'channel': ch, 'due': t.strftime('%Y-%m-%dT%H:%M'), 'what': what})
                 count += 1
     plan['empty'].sort(key=lambda e: (e['due'], e['channel']))
+    if a.evening:
+        return evening(sched, plan, now)
     plan['photos_used_7d'], plan['photos_free'], plan['pages_used_28d'] = recent_usage()
     save_json(os.path.join(WORK, 'plan.json'), plan)
 
@@ -113,6 +139,25 @@ def main():
     print('Photos free to use (not in last 7 days):', ', '.join(plan['photos_free']))
     print('Pages used in last 28 days:', ', '.join(sorted(plan['pages_used_28d'])))
     print('Plan written to', os.path.join(WORK, 'plan.json'))
+
+
+def evening(sched, plan, now):
+    """Tomorrow is full when every channel has at least one post tomorrow and no held post is waiting."""
+    tomorrow = (now + timedelta(days=1)).date()
+    missing = [ch for ch in SLOTS if not any(s['channel'] == ch and s['t'].date() == tomorrow for s in sched)]
+    held = [h for h in load_json(HELD, []) if parse_dt(h['due']) > now]
+    save_json(os.path.join(WORK, 'plan.json'), plan)
+    if not missing and not held:
+        print('Evening check: tomorrow full')
+        return
+    print('Evening check: work needed.')
+    if missing:
+        print('  No posts tomorrow on: ' + ', '.join(missing) + ' (run the full brief for tomorrow)')
+    if held:
+        print(f'  {len(held)} held posts waiting (publish.py schedule --held): '
+              + '; '.join(f"{h['channel']} {h['due']} {h.get('label', '')}" for h in held))
+    room = {ch: MAX_PER_CHANNEL - n for ch, n in plan['counts'].items()}
+    print('  Room now: ' + ', '.join(f'{k} {v}' for k, v in room.items()))
 
 
 if __name__ == '__main__':

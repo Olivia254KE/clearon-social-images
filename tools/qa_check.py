@@ -144,6 +144,9 @@ def check_caption(i, c):
     tags = re.findall(r'#\w+', t)
     if len(tags) > HASHTAGS[pf]: fail(n, f'{len(tags)} hashtags, max {HASHTAGS[pf]}')
     if '115007849' not in t: fail(n, 'missing phone/WhatsApp number')
+    if 'whatsapp' not in t.lower(): fail(n, 'the WhatsApp ask is not named (write "WhatsApp" next to the number)')
+    for k, alt in enumerate(c.get('alts') or []):
+        if len(alt.strip()) < 25: fail(n, f'image {k + 1}: alt text missing or too short ({len(alt.strip())} chars, min 25)')
     if pf not in ('x',) and 'info@clearonlogistics.co.ke' not in t and pf != 'tiktok':
         fail(n, 'missing email')
     for u in re.findall(r'https?://(?:www\.)?clearonlogistics\.co\.ke/\S*', t) + ([c['link']] if c.get('link') else []):

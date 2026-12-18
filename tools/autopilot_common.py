@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 REPO = os.environ.get('CLEARON_REPO', os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 WORK = os.environ.get('CLEARON_WORK', os.path.join(os.path.dirname(REPO), 'clearon-work'))
 os.makedirs(WORK, exist_ok=True)
+HELD = os.path.join(REPO, 'held.json')   # posts built but not yet scheduled (channel cap); kept in the repo
 RAW = 'https://raw.githubusercontent.com/Olivia254KE/clearon-social-images/main/'
 EAT = timezone(timedelta(hours=3))
 SITE = 'https://clearonlogistics.co.ke/'

@@ -10,27 +10,14 @@ Clearon Logistics is a Kenyan clearing and forwarding company. It sells air and 
 Run once a day at **06:51 Africa/Nairobi** (main run), plus a light **20:51 Africa/Nairobi** check (see below). Each main run keeps every Buffer channel filled with designed posts, cards, carousels, videos and Stories. Everything is fully automatic: never ask the owner a question, never wait for approval, and never leave a step for the owner to do. If something fails, use the fallbacks and keep going. Fewer, better posts are preferred to full slots with weak content.
 
 - **Main run (06:51):** build and schedule tomorrow's full set, plus any of today's slots that are still at least 2 hours away. Don't build further ahead: Instagram carries 7 a day (with 2 Stories) against Buffer's 10-per-channel cap, so one day ahead keeps room for retries.
-- **Evening check (20:51):** read both Buffer queues only. If tomorrow already has its posts on every channel (Instagram, TikTok, Threads, X, Facebook, LinkedIn), stop: build nothing, write nothing, push nothing, and end with one line "Evening check: tomorrow full". If tomorrow is missing posts (the morning run failed or was partial), run this brief in full for tomorrow's empty slots only, then log it as a catch-up run.
+- **Evening check (20:51):** do only this until it says more work is needed. Run `git fetch origin main && git checkout -B main origin/main`, then `python3 tools/plan.py --evening` (without API keys, pass `--scheduled FILE` holding only `{"channel","dueAt"}` per post from `list_posts`; don't keep the full post bodies).
+  - "Evening check: tomorrow full": stop. Build nothing, write nothing, push nothing, and end with that one line.
+  - Held posts waiting: `python3 tools/publish.py schedule --held` (with `--via mcp`, send the calls in `mcp_calls.json`), commit `held.json` and a one-line LOG.md note, push, and stop. No rebuilding, no review: these assets already passed the gate.
+  - A channel has no posts tomorrow (the morning run failed or was partial): run this brief in full for tomorrow's empty slots only, then log it as a catch-up run.
+- **Don't wait in the session for the cap to free up.** When a channel is at 10 posts, `publish.py schedule` saves the extra posts to `held.json`; the evening check schedules them.
 
 ## 2. Running it in Claude Code
-- **Schedule:** Claude Code has no built-in recurring timer. Use one of these:
-  - cron on an always-on machine: `51 3 * * *` in UTC = 06:51 EAT (main run) and `51 17 * * *` = 20:51 EAT (evening check), running `cd <repo> && claude -p "Run the Clearon autopilot per CLAUDE.md" --permission-mode acceptEdits`;
-  - a GitHub Actions schedule using `anthropics/claude-code-action`.
-- **Environment variables** (keep them secret, never commit them):
-  - `BUFFER_KEY_MAIN`: Buffer API key for info@clearonlogistics.co.ke (LinkedIn, Facebook, X);
-  - `BUFFER_KEY_IG`: Buffer API key for olivia.grace.studynotes@gmail.com (Instagram, TikTok, Threads);
-  - `CLEARON_NODE_MODULES`: folder with the npm packages;
-  - `CLEARON_WORK`: scratch folder, default `../clearon-work`.
-  - Keys are made in Buffer at Settings → API → Personal Access → "+ New Key" (one per account; the free plan allows 1). Choose the 1-year expiry and renew it before it lapses.
-  - Test both keys once with `python3 tools/publish.py apitest`: it saves one draft per account, which never publishes. Delete the drafts afterwards.
-- **MCP servers** (`claude mcp add …`): Buffer and Buffer 2 are a fallback if the API keys are missing or failing; Claude Docs is optional (use §5 if it isn't there).
-- **Permissions** (`.claude/settings.json`):
-  - allow `Bash(git:*)`, `Bash(python3:*)`, `Bash(node:*)`, `Bash(npm:*)`, `Bash(curl:*)`, `Bash(ffmpeg:*)`, and the Buffer MCP tools;
-  - allow web fetch for clearonlogistics.co.ke, images.unsplash.com and images.pexels.com.
-- **One-time setup:**
-  - `npm i @fontsource/anton @fontsource/poppins lucide-static` in a folder next to the repo, then set `CLEARON_NODE_MODULES` to it;
-  - `pip install playwright pillow beautifulsoup4 && playwright install chromium`;
-  - ffmpeg with x264 and AAC support.
+- **Setup** (schedule, Buffer API keys, MCP servers, permissions, one-time installs): `docs/SETUP.md`. Read it only when setting something up or when it is broken.
 - **Notifications:** headless Claude Code has no phone push. End every run by appending the summary (§15) to LOG.md. If something needs the owner, also open a GitHub issue in the repository titled `[ACTION NEEDED] …`, or send an email if you add an email MCP. That issue or email is the alert.
 
 ## 3. Scripts do the routine work; Claude does the judgement
@@ -43,7 +30,11 @@ The scripts in `tools/` cost almost no tokens. Never do their jobs by hand.
 | `build.py video <make_video args>` | Makes a video and records its thumbnail offset, cover and style in `videos.json`. |
 | `build.py check <dates>` | Makes or refreshes carousel PDFs, runs the file checks on images, Stories and videos, makes the review sheets, and runs the caption checks on `posts.json`. Prints ALL CHECKS PASSED. |
 | `publish.py push` | Commits and pushes to main (retries once), then confirms every image and video link in `posts.json` returns 200. |
-| `publish.py schedule` | Schedules every post in `posts.json` through the Buffer API and appends the results to LOG.md. `--dry-run` previews. Without keys (or with `--via mcp`) it writes `mcp_calls.json`: the exact create_post arguments for Claude to send through the Buffer MCP tools, unchanged. |
+| `publish.py schedule` | Schedules the posts in `posts.json` that fit under each channel's 10-post cap (needs a `plan.json` under 3 h old) through the Buffer API and appends the results to LOG.md; saves the rest to `held.json` in the repo. `--held` schedules what `held.json` holds (evening check). `--dry-run` previews. Without keys (or with `--via mcp`) it writes `mcp_calls.json`: the exact create_post arguments for Claude to send through the Buffer MCP tools, unchanged. |
+| `plan.py --evening` | The 20:51 check: prints "Evening check: tomorrow full", or the channels with no posts tomorrow and the held posts waiting. |
+| `log_tools.py digest` | One line per asset of the last 8 weeks (date, letter, name, format and headline, source pages) plus the last 7 days' device notes, from LOG.md and LOG_ARCHIVE.md. Use it for every repeat check and for the Sunday recap instead of reading LOG.md. |
+| `log_tools.py archive` | Moves LOG.md sections older than 14 days to LOG_ARCHIVE.md (nothing deleted). Run at the start of each main run. |
+| `build.py recent <date>` | One small labelled contact sheet per earlier day (last 7 days), for the reviewer's no-repeat check. |
 | `publish.py apitest` | One-off check of the API keys (saves a draft per account). |
 
 **`posts.json`** (in the work folder) is the one file Claude writes for scheduling. It is a list of:
@@ -60,7 +51,9 @@ The scripts in `tools/` cost almost no tokens. Never do their jobs by hand.
 2. Check images on contact sheets; open a full-size crop only where something looks wrong.
 3. Run one reviewer agent for the whole run and send fixes back to the same agent.
 4. Read the content plan doc only when the dated rotation changes (it is about 135k characters). The rotation is copied in §5.
-5. Keep LOG.md entries to one line per asset.
+5. Keep LOG.md entries to one line per asset, at most about 300 characters: file, format, headline, the fact, source page, photo, QA result.
+6. Don't read LOG.md or LOG_ARCHIVE.md whole. Use `log_tools.py digest` and `plan.py`; grep LOG.md for one specific thing when needed.
+7. Without Buffer API keys, call `list_posts` only as `plan.py --scheduled` needs, and keep only channel and dueAt from it.
 
 **API note:** the API path was built from Buffer's documentation but has not yet made a real post. Run `apitest` first. If the API rejects a field, fix it in `publish.py` (Buffer's API explorer: https://developers.buffer.com/explorer.html) or use `--via mcp`, whose format is proven.
 
@@ -68,17 +61,18 @@ The scripts in `tools/` cost almost no tokens. Never do their jobs by hand.
 1. **Repo:**
    - `git fetch origin main && git checkout -B main origin/main` (the clone is often left on a detached HEAD);
    - `git push --dry-run origin main`; its result goes in the first line of the summary;
-   - read the end of LOG.md and INSIGHTS.md.
+   - `python3 tools/log_tools.py archive`, then `python3 tools/log_tools.py digest > <work>/digest.txt` and read it;
+   - read INSIGHTS.md and the last run's "### Summary" in LOG.md (grep for it; not the whole file).
 2. **Plan:** `python3 tools/plan.py`.
    - Failed posts: skip any failure LOG.md already records as handled. For the rest, fix the cause and add a corrected copy to `posts.json` for the next matching empty slot (today if possible).
    - Common causes: a PNG image, an embedded ICC profile, a caption over the limit, a media rejection (re-save the file under a new name).
    - Retry each failure at most once and never delete the failed post. Log it under "Failures".
 3. **Content:** pick the themes (§5), lanes and formats for the days with empty slots; soonest first. If time is short, cover today and tomorrow first.
-4. **Facts:** read the Clearon pages you need; check LOG.md for repeats.
+4. **Facts:** read the Clearon pages you need; check the digest for repeats.
 5. **Assets:** design with `render_kit.py`, make videos with `build.py video`, look at each asset (§8, §9).
 6. **Captions:** write `posts.json`.
 7. **Checks:** `build.py check <dates>` until ALL CHECKS PASSED, then the design review (§10).
-8. **Publish:** `publish.py push`, then `publish.py schedule`, then add the per-asset LOG.md lines and the summary (§15), and commit and push LOG.md.
+8. **Publish:** `publish.py push`, then `publish.py schedule`, then add the per-asset LOG.md lines and the summary (§15), and commit and push LOG.md, LOG_ARCHIVE.md and `held.json` (or its removal).
 
 ## 5. Content plan, themes and lanes
 - **Source of truth:** the Claude Docs content plan "Clearon Logistics — Weekly Social Media Content Plan" (slug 52c63717-de65-4365-a3a0-16c7b179a21e).
@@ -103,7 +97,7 @@ The scripts in `tools/` cost almost no tokens. Never do their jobs by hand.
   - China guides: china-to-kenya-freight-guide-fcl-lcl-air, exw-vs-fob-china-to-kenya, lcl-shipping-china-to-kenya, air-freight-china-to-kenya-guangzhou-hong-kong, supplier-documents-checklist-china-to-kenya, 40ft-container-china-to-kenya-landed-cost, pre-shipment-inspection-china-to-kenya, china-cargo-arrival-mombasa-to-delivery
   - Compliance and costs: advance-cargo-declaration-kenya, certificate-of-origin-kenya-imports, marine-cargo-insurance-kenya-mandatory, how-to-calculate-landed-cost-in-kenya, reading-a-clearing-agent-quote, customs-clearance-mistakes-kenya, peak-season-shipping-kenya
   - Process and gateways: clearing-agent-fcl-vs-lcl-kenya, air-freight-vs-sea-freight-kenya, incoterms-explained-kenya-import, clearing-agent-at-mombasa-port, clearing-agent-at-jkia
-- **Already used** (avoid repeating facts within 8 weeks; LOG.md has the full list):
+- **Already used** (avoid repeating facts within 8 weeks; `log_tools.py digest` has the full list):
   - 5-year KRA audit, HS code check (customs-clearance-mistakes). The old "CFS nomination rule" is withdrawn: see §8;
   - peak season ways 1–4 (peak-season);
   - India urgent-parts air example; Dubai LCL/FCL definitions; Switzerland special cargo;
@@ -268,7 +262,7 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
      - the captions JSON;
      - every fact with its source page (scratch text files);
      - the confirmed claims (§8);
-     - the paths of the previous 7 days' images;
+     - the previous 7 days' contact sheets from `build.py recent <date>` (not the full-size images; it may open one full-size file only to settle a suspected repeat);
      - the owner direction (real photos, nothing AI-looking, no grids or blurred fills, videos as sharp as the stills, and the photo content rule; ask it to check every photo).
    - Tell it to be strict, not to edit files, and to return one PASS or FIX line per asset. Don't tell it your opinion.
    - Passing means every rubric item scores 4 or 5 and no hard fail applies.
@@ -301,8 +295,8 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
 - **Repo:** `Olivia254KE/clearon-social-images` (public); commit and push straight to main.
 - **Allowed in the repo, nothing else:**
   - posters/ (and its videos/, stories/ and docs/ folders), brand/ (logos, backgrounds/ with CREDITS.md, music/ if the owner adds it);
-  - tools/: make_video.py, qa_check.py, qa_dom.js, QA_RUBRIC.md, render_kit.py, autopilot_common.py, plan.py, build.py, publish.py;
-  - LOG.md, INSIGHTS.md, and this file as CLAUDE.md.
+  - tools/: make_video.py, qa_check.py, qa_dom.js, QA_RUBRIC.md, render_kit.py, autopilot_common.py, plan.py, build.py, publish.py, log_tools.py;
+  - LOG.md, LOG_ARCHIVE.md (sections over 14 days old), held.json (posts waiting for room under the cap), docs/SETUP.md, INSIGHTS.md, and this file as CLAUDE.md.
 - **LOG.md:** per date, the day's set (file names, formats, photo used, carousel slide count, video names with style and mood, topic, lane, each fact with its source page, QA result), the channels each post was scheduled on, and a "Failures" list.
   - Reuse earlier images for that day's remaining slots.
   - Don't repeat a fact, quote, question or scenario used in the last 8 weeks (except in the Sunday recap).
@@ -316,21 +310,14 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
 - **Short on time:** today's and tomorrow's slots first; carousels and videos become stills.
 - **Buffer API fails** (expired key, error): schedule with `publish.py schedule --via mcp` and the Buffer MCP tools. Open an `[ACTION NEEDED]` issue if a key needs renewing.
 
-## 14. State at handover (4 Dec 2026)
-- **Queues:**
-  - Instagram 10/10, through 4 Dec 18:00;
-  - TikTok 8, X 9, Facebook 8, LinkedIn 6, Threads 6, all through 4 Dec.
-  - **Empty:** TikTok 4 Dec 20:30, and everything from Sat 5 Dec.
-- **Sets:** the 3 Dec and 4 Dec sets are logged (4 Dec E was dropped). The next new set is Sat 5 Dec; Sun 6 Dec is the recap carousel, built from the LOG.md tips of 30 Nov–5 Dec.
-- **Watch:**
-  - runs between 30 Nov and 3 Dec did not happen; check that the new schedule really fires;
-  - in this session, probes of the photo search sites were refused, so no new photos were added.
+## 14. State at handover
+Moved to `docs/SETUP.md` (history only).
 
 ## 15. End of every run
-Append to LOG.md and print:
+Append to LOG.md and print, briefly (the per-asset lines and the "Scheduled this run" list already hold the detail; point to them rather than repeating them):
 1. The push check result.
 2. The quality gate result: assets reviewed, how many passed first time, what was changed, anything dropped.
-3. Slots filled: platform, day, time, format, topic, lane, and carousel, video or scenario details with the photo used.
+3. Slots filled: a count per platform and day, plus held posts. Don't repeat the post list or the asset descriptions.
 4. New creative tried, and photos added.
 5. Failed posts and how each was fixed.
 6. Any seasonal post.

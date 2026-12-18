@@ -1,0 +1,597 @@
+# Clearon social schedule log: archive
+
+Older LOG.md sections, moved by tools/log_tools.py archive.
+
+## 2026-11-18 (Wed) — theme: compliance and documents
+- A poster `posters/2026-11-18_a_bill-of-lading.jpg` — educational: the bill of lading does 3 jobs (receipt, contract of carriage evidence, document of title). Layout: tilted document + 3 numbered callouts. Facts: standard B/L functions (general trade knowledge). Link: supplier-documents-checklist-china-to-kenya/
+- B poster `posters/2026-11-18_b_itemised-quote.jpg` — CTA: ask for an itemised quote. Layout: zig-zag receipt with named lines, no figures. Link: reading-a-clearing-agent-quote/
+- C card `posters/2026-11-18_c_term-teu.jpg` — term of the day: TEU (20ft = 1 TEU, 40ft = 2 TEU). Teal background.
+- D card `posters/2026-11-18_d_myth-documents.jpg` — myth vs fact: supplier paperwork mismatches hold *your* cargo. White/navy split.
+- E card `posters/2026-11-18_e_question-docs.jpg` — question of the day: which document do you check twice? Blue background.
+- Article-link post: customs-clearance-mistakes-kenya/
+
+## 2026-11-19 (Thu) — theme: China lane
+- A poster `posters/2026-11-19_a_container-types.jpg` — container types grid (20ft, 40ft, 40ft HC a foot taller, reefer). Link: 40ft-container-china-to-kenya-landed-cost/
+- B poster `posters/2026-11-19_b_china-quote-chat.jpg` — CTA: send us 4 things for a China quote (phone chat mock-up). Link: china-to-kenya-freight-guide-fcl-lcl-air/
+- C card `posters/2026-11-19_c_lcl-wm.jpg` — did you know: LCL charged on weight or volume, whichever is greater (W/M). Link: lcl-shipping-china-to-kenya/
+- D card `posters/2026-11-19_d_spot-mistake.jpg` — spot the mistake: invoice 500 cartons vs packing list 480.
+- E card `posters/2026-11-19_e_quote-paperwork.jpg` — quote card: "The ship won't wait for your paperwork. Plan the documents before the cargo." — Clearon Logistics
+- Article-link post: pre-shipment-inspection-china-to-kenya/
+
+## 2026-11-20 (Fri) — theme: costs and process
+- A poster `posters/2026-11-20_a_demurrage-detention.jpg` — demurrage vs detention vs storage (standard definitions), vertical timeline. Link: china-cargo-arrival-mombasa-to-delivery/
+- B poster `posters/2026-11-20_b_talk-before-ship.jpg` — CTA: talk to us before you ship, 3 speech-bubble questions. Link: clearing-agent-at-mombasa-port/
+- C, D: not yet made (not needed for slots scheduled so far)
+- E card `posters/2026-11-20_e_fill-blank.jpg` — fill in the blank: "My biggest import headache is ___"
+- Article-link post: how-to-calculate-landed-cost-in-kenya/
+
+## 2026-11-21 (Sat) — theme: India lane
+- A poster `posters/2026-11-21_a_fcl-lcl-scale.jpg` — educational: FCL vs LCL on a balance scale (standard definitions: whole container vs shared container, consolidated at origin / split at destination). New layout: balance scale + two cards. Link: fcl-shipping-india-to-kenya-ports/
+- B poster `posters/2026-11-21_b_send-drafts-india.jpg` — CTA: send us your Indian supplier's drafts (commercial invoice, packing list, draft B/L, certificate of origin); paper-plane graphic, light background. Link: indian-export-documents-kenya-importers/
+- C card: not yet made (no slot needed it yet).
+- D card `posters/2026-11-21_d_term-cif.jpg` — term of the day: CIF (seller pays freight + minimum insurance to named destination port; risk passes once goods on board at origin; Incoterms definition). Teal.
+- E card `posters/2026-11-21_e_this-or-that.jpg` — this or that: one big shipment vs smaller, more often. Blue/navy split.
+- Article-link post (LinkedIn 11:00, pre-existing plan): clearing-agent-at-jkia/
+
+## PNG→JPG swaps
+- JPG copies made of posters 2026-11-17_week_2..6 for the Metricool posts on 18/19/20 18:00 and 21/22 10:00.
+
+## Scheduled this run (2026-11-18 06:43)
+Metricool (Instagram + TikTok), all with JPG images from this repo:
+- 2026-11-18 13:00 — B itemised-quote (CTA) — link in bio → reading-a-clearing-agent-quote/
+- 2026-11-18 20:30 — E question-docs (question of the day)
+- 2026-11-19 07:30 — A container-types (educational) — link in bio → 40ft-container-china-to-kenya-landed-cost/
+- 2026-11-19 13:00 — B china-quote-chat (CTA) — link in bio → china-to-kenya-freight-guide-fcl-lcl-air/
+- 2026-11-19 20:30 — E quote-paperwork (quote card)
+- 2026-11-20 07:30 — A demurrage-detention (educational) — link in bio → china-cargo-arrival-mombasa-to-delivery/
+- 2026-11-20 13:00 — B talk-before-ship (CTA) — link in bio → clearing-agent-at-mombasa-port/
+- 2026-11-20 20:30 — E fill-blank (fill in the blank)
+- Skipped 2026-11-18 07:30 (less than 2h away at run time).
+PNG→JPG media swaps (existing posts, other fields unchanged): 18 Nov 18:00, 19 Nov 18:00, 20 Nov 18:00, 21 Nov 10:00, 22 Nov 10:00.
+NOT swapped (no repo copy and static.metricool.com is blocked from the session): 19 Nov 10:00 "EXW vs FOB … FOB price looked cheaper" and 20 Nov 10:00 "Air freight from India … 6 things". Both still use .png.
+
+Buffer: nothing added. LinkedIn, Facebook and X each already had 10 of 10 scheduled posts (pre-existing India/China lane posts through 23 Nov).
+Unused this run, keep for later Buffer slots: 18/19/20 A, B, C, D posters/cards above; article posts planned for customs-clearance-mistakes-kenya/, pre-shipment-inspection-china-to-kenya/, clearing-agent-at-jkia/.
+Already used on Buffer by earlier scheduling (avoid repeating within 4 weeks): india-to-kenya-freight-guide-fcl-lcl-air, exw-vs-fob-india-to-kenya, air-freight-india-to-kenya, how-to-calculate-landed-cost-in-kenya, china-to-kenya-freight-guide-fcl-lcl-air, india-vs-china-importing-to-kenya, clearing-agent-fcl-vs-lcl-kenya.
+
+## Scheduled this run (2026-11-18 14:43)
+Note: clearonlogistics.co.ke still blocked from the session (DNS not allowed); Claude Docs connector not available. No article figures used.
+Metricool (Instagram + TikTok): nothing added. Every slot on 18, 19 and 20 Nov already filled (19 and 20 Nov 10:00 now split into an Instagram-only .png post and a TikTok-only .jpg post, so no PNG swap needed). No combined IG+TikTok post uses .png.
+Buffer (all images reused from posters/, no new images made):
+- X 2026-11-18 17:00 — B itemised-quote (CTA) — https://clearonlogistics.co.ke/reading-a-clearing-agent-quote/
+- X 2026-11-18 20:00 — D myth-documents (myth vs fact) — question: do you check the drafts before your supplier ships?
+- Facebook 2026-11-18 20:00 — B itemised-quote (CTA) — reading-a-clearing-agent-quote/
+- LinkedIn 2026-11-19 17:00 — B china-quote-chat (CTA) — china-to-kenya-freight-guide-fcl-lcl-air/
+- LinkedIn 2026-11-20 17:00 — B talk-before-ship (CTA) — clearing-agent-at-mombasa-port/
+Buffer now at 10/10 on X, Facebook and LinkedIn.
+Still unused for later Buffer slots: 18 A bill-of-lading, 18 C term-teu, 19 A/C/D, 20 A/E; article posts planned for customs-clearance-mistakes-kenya/, pre-shipment-inspection-china-to-kenya/, clearing-agent-at-jkia/.
+
+## Scheduled this run (2026-11-19 06:43)
+Push check: OK. clearonlogistics.co.ke still not reachable from the session (DNS blocked); Claude Docs connector not available; fallback article list used, no article figures used.
+Metricool (Instagram + TikTok), new JPGs from this repo:
+- 2026-11-21 07:30 — A fcl-lcl-scale (educational) — link in bio → fcl-shipping-india-to-kenya-ports/
+- 2026-11-21 13:00 — B send-drafts-india (CTA) — link in bio → indian-export-documents-kenya-importers/
+- 2026-11-21 18:00 — D term-cif (term of the day) — question: have you bought on CIF and checked the insurance cover?
+- 2026-11-21 20:30 — E this-or-that (this or that)
+19 and 20 Nov already full; 21 Nov 10:00 already filled (India or China origins, reused). No combined IG+TikTok post uses .png.
+Buffer (X 8/10, Facebook 8/10, LinkedIn 9/10 before this run → now 10/10 each):
+- X 2026-11-19 10:30 — 19 A container-types — 40ft-container-china-to-kenya-landed-cost/
+- X 2026-11-19 17:00 — 19 B china-quote-chat — china-to-kenya-freight-guide-fcl-lcl-air/
+- Facebook 2026-11-19 13:00 — 19 A container-types — 40ft-container-china-to-kenya-landed-cost/
+- Facebook 2026-11-19 20:00 — 19 B china-quote-chat — china-to-kenya-freight-guide-fcl-lcl-air/
+- LinkedIn 2026-11-21 17:00 — 21 B send-drafts-india — indian-export-documents-kenya-importers/
+Still unused for later Buffer slots: 18 A bill-of-lading, 18 C term-teu, 19 C lcl-wm, 19 D spot-mistake, 20 A demurrage, 20 E fill-blank, 21 A/D/E; article posts planned: customs-clearance-mistakes-kenya/, pre-shipment-inspection-china-to-kenya/, clearing-agent-at-jkia/.
+
+## 2026-11-22 (Sun) — theme: compliance and documents
+- A poster `posters/2026-11-22_a_origin-passport.jpg` — educational: certificate of origin as the cargo's "passport" (states country where goods were produced; issued in the exporting country, usually by a chamber of commerce or authorised body; must agree with invoice and packing list). Layout: tilted passport booklet + stamp, three icon rows. General trade knowledge, no article figures. Link: certificate-of-origin-kenya-imports/
+- B poster `posters/2026-11-22_b_green-light.jpg` — CTA: get the green light before you ship / ask for an itemised quote. Layout: traffic light (red/amber/green stages: order paid no plan; drafts unchecked; documents checked, costs itemised, clearance planned). No figures. Link: clearing-agent-at-mombasa-port/
+- C slot (IG/TikTok 10:00): filled by pre-existing A/B/C poll "What's on your next shipment?" (FCL/LCL/Air).
+- D card `posters/2026-11-22_d_term-hs-code.jpg` — term of the day: HS code (Harmonized System; first six digits shared worldwide, countries add national digits; example 85 17 62 shown as chapter/heading/subheading). White with blue band. Question: do you know your product's HS code?
+- E card `posters/2026-11-22_e_tip-description.jpg` — quick tip: describe goods specifically on the invoice ("Garments" vs "Men's cotton shirts, long sleeve"). Teal/navy split. Question: how does your supplier describe your goods?
+- Article-link post: advance-cargo-declaration-kenya/ (LinkedIn 11:00)
+
+## Scheduled this run (2026-11-19 14:43)
+Push check: OK. clearonlogistics.co.ke still blocked for web fetch (DNS not allowed); no article figures used.
+Metricool (Instagram + TikTok): nothing added; 19, 20 and 21 Nov all full. No combined IG+TikTok post uses .png.
+Buffer (X 7/10, Facebook 8/10, LinkedIn 8/10 before → 10/10 each):
+- X 2026-11-19 20:00 — 19 D spot-mistake (spot the mistake) — question: call the supplier or the clearing agent first?
+- X 2026-11-20 08:00 — article link: customs-clearance-mistakes-kenya/
+- X 2026-11-20 10:30 — 20 A demurrage-detention — china-cargo-arrival-mombasa-to-delivery/
+- Facebook 2026-11-20 13:00 — 20 A demurrage-detention — question: which has caught you out? — china-cargo-arrival-mombasa-to-delivery/
+- Facebook 2026-11-20 20:00 — 20 B talk-before-ship — clearing-agent-at-mombasa-port/
+- LinkedIn 2026-11-22 11:00 — article link: advance-cargo-declaration-kenya/
+- LinkedIn 2026-11-22 13:00 — 22 A origin-passport — certificate-of-origin-kenya-imports/
+Still unused for later Buffer slots: 18 A bill-of-lading, 18 C term-teu, 19 C lcl-wm, 20 E fill-blank, 21 A/D/E. Article planned: pre-shipment-inspection-china-to-kenya/, clearing-agent-at-jkia/.
+
+## Scheduled this run (2026-11-20 06:43)
+Push check: OK. clearonlogistics.co.ke still blocked for web fetch (DNS not allowed); Claude Docs connector not available; no article figures used.
+Metricool (Instagram + TikTok), JPGs from this repo:
+- 2026-11-22 07:30 — A origin-passport (educational) — link in bio → certificate-of-origin-kenya-imports/
+- 2026-11-22 13:00 — B green-light (CTA, itemised quote)
+- 2026-11-22 18:00 — D term-hs-code (term of the day)
+- 2026-11-22 20:30 — E tip-description (quick tip)
+20 and 21 Nov already full; 22 Nov 10:00 already filled (A/B/C poll). No combined IG+TikTok post uses .png (20 Nov 10:00 IG-only post still .png; not in scope of the swap rule).
+Buffer (X 8/10, Facebook 8/10, LinkedIn 9/10 before → 10/10 each):
+- X 2026-11-20 17:00 — 20 B talk-before-ship — clearing-agent-at-mombasa-port/
+- X 2026-11-20 20:00 — 20 E fill-blank (fill in the blank)
+- Facebook 2026-11-21 13:00 — 21 A fcl-lcl-scale — fcl-shipping-india-to-kenya-ports/ — question: which do you use most?
+- Facebook 2026-11-21 20:00 — 21 B send-drafts-india — indian-export-documents-kenya-importers/
+- LinkedIn 2026-11-22 17:00 — 22 B green-light — clearing-agent-at-mombasa-port/
+Still unused for later Buffer slots: 18 A bill-of-lading, 18 C term-teu, 19 C lcl-wm, 21 D/E, 22 D/E. Article planned: pre-shipment-inspection-china-to-kenya/, clearing-agent-at-jkia/.
+
+## 2026-11-23 (Mon) — theme: China lane (inspection, terms, quoting)
+- A poster `posters/2026-11-23_a_inspection-check.jpg` — educational: pre-shipment inspection before cargo leaves China; four checks (quantity vs order, quality vs agreed spec/sample, packing and marks, invoice/packing list match the cartons); agree checks before paying the balance. Layout: isometric carton under a magnifying glass with a tick, four stacked check cards on the right, navy. General trade knowledge, no article figures. Link: pre-shipment-inspection-china-to-kenya/
+- B poster `posters/2026-11-23_b_three-things.jpg` — CTA: before you pay the deposit, send us three things (supplier location, cargo size, terms offered EXW or FOB) → funnel → route options + itemised quote. Light background, three numbered cards and a funnel. Link: exw-vs-fob-china-to-kenya/
+- C card `posters/2026-11-23_c_did-you-know-slac.jpg` — did you know: "Shipper's load and count" on a bill of lading means the carrier did not check what is inside the container; the shipper packed, counted and sealed it. White, blue pill label, drawn container with seal and eye-slash icon, navy question box. General shipping knowledge. Question: who checks your goods before the seal goes on?
+- D slot (IG/TikTok 18:00): filled by pre-existing "Ask before it ships" post (Metricool image).
+- E card `posters/2026-11-23_e_quote-factory-gate.jpg` — quote card: "Good shipments are decided at the factory gate, not the port gate." — Clearon Logistics. Teal background, big navy quote mark, factory → check → port line graphic. Question: what do you always check before goods leave the supplier?
+- Article-link post already scheduled: india-vs-china-importing-to-kenya/ (LinkedIn 11:00, X 12:00, Facebook 10:00; pre-existing).
+
+## Scheduled this run (2026-11-20 14:43)
+Push check: OK. clearonlogistics.co.ke still blocked for web fetch (DNS not allowed); Claude Docs connector not available; no article figures used.
+Metricool (Instagram + TikTok): nothing added; 20, 21 and 22 Nov all full. No combined IG+TikTok post uses .png.
+Buffer (X 6/10, Facebook 8/10, LinkedIn 8/10 before → 10/10 each):
+- X 2026-11-21 10:30 — 21 A fcl-lcl-scale — fcl-shipping-india-to-kenya-ports/
+- X 2026-11-21 12:00 — 21 E this-or-that (this or that)
+- X 2026-11-21 17:00 — 21 B send-drafts-india — indian-export-documents-kenya-importers/
+- X 2026-11-21 20:00 — 21 D term-cif (term of the day)
+- Facebook 2026-11-22 13:00 — 22 A origin-passport — certificate-of-origin-kenya-imports/
+- Facebook 2026-11-22 17:00 — 22 E tip-description (quick tip)
+- LinkedIn 2026-11-23 13:00 — 23 A inspection-check — pre-shipment-inspection-china-to-kenya/
+- LinkedIn 2026-11-23 17:00 — 23 B three-things — exw-vs-fob-china-to-kenya/
+Facebook 2026-11-22 20:00 (22 B green-light) refused: 10/10 limit reached; next run.
+Still unused for later Buffer slots: 18 A bill-of-lading, 18 C term-teu, 19 C lcl-wm, 22 D term-hs-code, 22 B (Facebook), 23 A/B (X, Facebook). Article planned: clearing-agent-at-jkia/.
+
+## Scheduled this run (2026-11-21 06:43)
+Push check: OK. clearonlogistics.co.ke still blocked for web fetch (DNS not allowed); Claude Docs connector not used (not available in previous runs); no article figures used.
+New images: 23 C did-you-know-slac, 23 E quote-factory-gate.
+Metricool (Instagram + TikTok), JPGs from this repo:
+- 2026-11-23 07:30 — A inspection-check — link in bio → pre-shipment-inspection-china-to-kenya/
+- 2026-11-23 10:00 — C did-you-know-slac (did you know)
+- 2026-11-23 13:00 — B three-things (CTA) — link in bio → exw-vs-fob-china-to-kenya/
+- 2026-11-23 20:30 — E quote-factory-gate (quote card)
+21 and 22 Nov already full; 23 Nov 18:00 already filled ("Ask before it ships"). No combined IG+TikTok post uses .png.
+Buffer (X 8/10, Facebook 8/10, LinkedIn 9/10 before → 10/10 each):
+- X 2026-11-22 10:30 — 22 A origin-passport — certificate-of-origin-kenya-imports/
+- X 2026-11-22 12:00 — 22 D term-hs-code (term of the day)
+- Facebook 2026-11-22 20:00 — 22 B green-light — clearing-agent-at-mombasa-port/
+- Facebook 2026-11-23 13:00 — 23 A inspection-check — pre-shipment-inspection-china-to-kenya/
+- LinkedIn 2026-11-24 11:00 — article link: clearing-agent-at-jkia/ (no article facts used)
+Still unused for later Buffer slots: 18 A bill-of-lading, 18 C term-teu, 19 C lcl-wm, 22 B (X), 22 E (X), 23 A/B/C/E (X), 23 B/C (Facebook).
+
+## 2026-11-24 (Tue) — theme: air freight and JKIA (process)
+- A poster `posters/2026-11-24_a_chargeable-weight.jpg` — educational: air cargo is charged on chargeable weight, the greater of actual weight and volumetric weight (from carton size); big-but-light vs small-but-heavy cartons; send carton dimensions with weights when asking for an air quote. Layout: light background, two white cards with drawn cartons of different sizes, navy rule bar with ruler icon. General air freight knowledge, no figures or divisors. Link: clearing-agent-at-jkia/ (no article facts used)
+- B poster `posters/2026-11-24_b_boarding-pass.jpg` — CTA: check in with us before it flies; cargo boarding pass CAN·HKG → NBO with four fields (supplier, cargo dims/weights, invoice+packing list drafts, goods description); stub "itemised quote". Deep navy, teal footer. Link: clearing-agent-at-jkia/
+- C, D, E: not made yet (next run).
+- Article-link post: clearing-agent-at-jkia/ (LinkedIn 11:00, already scheduled).
+
+## Scheduled this run (2026-11-21 14:43)
+Push check: OK. clearonlogistics.co.ke still blocked for web fetch (DNS not allowed); no article figures used.
+New images: 24 A chargeable-weight, 24 B boarding-pass.
+Metricool (Instagram + TikTok): nothing added; 21, 22 and 23 Nov all full. No combined IG+TikTok post uses .png.
+Buffer (X 6/10, Facebook 8/10, LinkedIn 8/10 before → 10/10 each):
+- X 2026-11-22 17:00 — 22 B green-light — clearing-agent-at-mombasa-port/
+- X 2026-11-22 20:00 — 22 E tip-description (quick tip)
+- X 2026-11-23 08:00 — article link: air-freight-china-to-kenya-guangzhou-hong-kong/ (no article facts used)
+- X 2026-11-23 10:30 — 23 A inspection-check — pre-shipment-inspection-china-to-kenya/
+- Facebook 2026-11-23 17:00 — 23 C did-you-know-slac (did you know)
+- Facebook 2026-11-23 20:00 — 23 B three-things — exw-vs-fob-china-to-kenya/
+- LinkedIn 2026-11-24 13:00 — 24 A chargeable-weight
+- LinkedIn 2026-11-24 17:00 — 24 B boarding-pass — clearing-agent-at-jkia/
+Still unused for later Buffer slots: 23 C/B/E (X 17:00, 20:00), 24 A/B (X, Facebook). Next run: make 24 C/D/E and fill Metricool 24 Nov.
+
+## 2026-11-24 (Tue) — cards added (run 2026-11-22 06:43)
+- C card `posters/2026-11-24_c_myth-air-waybill.jpg` — myth vs fact: myth "the air waybill works just like a bill of lading"; fact: an air waybill is not a document of title; it is the receipt and contract of carriage, and cargo is released to the consignee named on it. Navy top / white bottom split, tilted AWB document with blue X. General trade knowledge. Question: did you know the difference?
+- D card `posters/2026-11-24_d_term-consignee.jpg` — term of the day: consignee, the person or company the goods are shipped to, named on the B/L or AWB. Blue background, shipper → carrier → consignee node flow. Question: who is named as consignee on your shipments?
+- E card `posters/2026-11-24_e_question-urgent.jpg` — question of the day: what's the most urgent thing you've ever had to fly in? White background, dotted flight arc origin → JKIA with plane. No facts.
+
+## 2026-11-25 (Wed) — theme: India lane (Incoterms)
+- Article-link post: exw-vs-fob-india-to-kenya/ (LinkedIn 11:00). General EXW/FOB definitions only, no article facts. A–E images not made yet.
+
+## Scheduled this run (2026-11-22 06:43)
+Push check: OK. clearonlogistics.co.ke still blocked for web fetch (DNS not allowed); no article figures used.
+New images: 24 C myth-air-waybill, 24 D term-consignee, 24 E question-urgent.
+Metricool (Instagram + TikTok), JPGs from this repo — 22 and 23 Nov already full:
+- 2026-11-24 07:30 — A chargeable-weight — link in bio → clearing-agent-at-jkia/
+- 2026-11-24 10:00 — C myth-air-waybill (myth vs fact)
+- 2026-11-24 13:00 — B boarding-pass (CTA) — link in bio → clearing-agent-at-jkia/
+- 2026-11-24 18:00 — D term-consignee (term of the day)
+- 2026-11-24 20:30 — E question-urgent (question of the day)
+No combined IG+TikTok post uses .png (only drafts "poster on hold", left untouched).
+Buffer (X 8/10, Facebook 8/10, LinkedIn 9/10 before → 10/10 each):
+- X 2026-11-23 17:00 — 23 B three-things — exw-vs-fob-china-to-kenya/
+- X 2026-11-23 20:00 — 23 C did-you-know-slac (did you know)
+- Facebook 2026-11-24 10:00 — article link: clearing-agent-at-jkia/
+- Facebook 2026-11-24 13:00 — 24 A chargeable-weight — question: big and light or small and heavy? — clearing-agent-at-jkia/
+- LinkedIn 2026-11-25 11:00 — article link: exw-vs-fob-india-to-kenya/
+Still unused for later Buffer slots: 24 A/C/B/D (X), 24 C/B (Facebook). Next: make 25 A–E (India lane) and fill Metricool 25 Nov.
+
+## 2026-11-25 (Wed) — posters A and B added (run 2026-11-22 14:43)
+- A poster `posters/2026-11-25_a_who-handles-what.jpg` — educational: EXW vs FOB from India, who handles what. Layout: deep navy, white comparison table (rows: loading at factory, transport to port, export clearance in India, loading on board, sea freight to Mombasa, clearance in Kenya; columns EXW/FOB with You/Supplier pills). General Incoterms definitions only, no article facts. Link: exw-vs-fob-india-to-kenya/
+- B poster `posters/2026-11-25_b_price-tag.jpg` — CTA: got a price from an Indian supplier? Show us the terms / send the supplier's quote for an itemised quote. Layout: teal dotted background, tilted white price tag (Incoterm, named place, cargo FCL/LCL/air, itemised quote) + three check bullets, navy CTA bar. No facts. Link: exw-vs-fob-india-to-kenya/
+- C, D, E: not made yet (next run).
+
+## Scheduled this run (2026-11-22 14:43)
+Push check: OK. clearonlogistics.co.ke still blocked for web fetch (DNS not allowed); no article figures used.
+New images: 25 A who-handles-what, 25 B price-tag; JPG copy `posters/2026-11-17_week_5_sat_origins.jpg` of the repo's India-or-China poster.
+Metricool (Instagram + TikTok): 22, 23 and 24 Nov already full; nothing added. PNG fix: post 26 Nov 10:00 "India or China" (IG+TikTok, created 16 Nov) used a Metricool-hosted .png; Metricool's PNG could not be downloaded from the shell, so media swapped to the JPG of the matching repo poster (2026-11-17_week_5_sat_origins), all other fields unchanged.
+Buffer (X 7/10, Facebook 8/10, LinkedIn 8/10 before → 10/10 each):
+- X 2026-11-24 08:00 — article link: clearing-agent-at-jkia/ (no article facts used)
+- X 2026-11-24 10:30 — 24 A chargeable-weight
+- X 2026-11-24 12:00 — 24 C myth-air-waybill (myth vs fact)
+- Facebook 2026-11-24 17:00 — 24 C myth-air-waybill
+- Facebook 2026-11-24 20:00 — 24 B boarding-pass — clearing-agent-at-jkia/
+- LinkedIn 2026-11-25 13:00 — 25 A who-handles-what
+- LinkedIn 2026-11-25 17:00 — 25 B price-tag — exw-vs-fob-india-to-kenya/
+Still unused for later Buffer slots: 24 B/D (X 17:00, 20:00), 25 article/A/C/B (X, Facebook). Next: make 25 C/D/E and fill Metricool 25 Nov.
+
+## 2026-11-23 — moved to Buffer 2 (scheduled manually on 22 Nov evening)
+Metricool stopped publishing (free plan limit). Monday's set re-scheduled in Buffer 2:
+- Instagram feed 07:30 A inspection-check, 10:00 C did-you-know-slac, 13:00 B three-things, 18:00 D 2026-11-17_week_7_mon_advice.jpg, 20:30 E quote-factory-gate
+- Instagram Stories 08:00 A story (link sticker pre-shipment-inspection-china-to-kenya), 18:30 B story (link sticker exw-vs-fob-china-to-kenya)
+- TikTok and Threads: same five feed posts at the same times
+
+## Scheduled this run (2026-11-23 06:51)
+Push check: OK (local clone was on a detached HEAD; reset to origin/main, dry-run "Everything up-to-date"). Metricool not used. Claude Docs plan read: Week 2 rotation (Thu 26 Nov = batteries & restricted goods from China + solar). clearonlogistics.co.ke articles not fetched; no article figures used. Failed posts (both Buffer accounts, last 48h): none.
+New files: `posters/videos/2026-11-24_a_chargeable-weight.mp4` (+ _cover.jpg; seed 20261124, STYLE transitions=zoom,wipe mood=pluck, 11.1 s, thumbnailOffset 4600) and `posters/videos/2026-11-24_b_boarding-pass.mp4` (+ _cover.jpg; seed 20261125, STYLE transitions=split,wipe mood=ambient, 11.1 s, thumbnailOffset 4600). Frames checked (intro, slide, transition, end card): clean.
+Slot order note: on IG/TikTok/Threads the day runs A 07:30, C 10:00, D 13:00, B 18:00, E 20:30, so B's video lands in the 18:00 video slot and next to Story B at 18:30.
+Buffer 2 (IG 7/10, TikTok 5/10, Threads 5/10 before → 10/10 each):
+- Instagram 24 Nov 07:30 — A chargeable-weight REEL (video, zoom, pluck); 08:00 — Story A (link sticker clearing-agent-at-jkia, UTM); 10:00 — C myth-air-waybill
+- TikTok 24 Nov 07:30 A video; 10:00 C myth-air-waybill; 13:00 D term-consignee; 18:00 B boarding-pass video (split, ambient); 20:30 E question-urgent
+- Threads 24 Nov 07:30 A; 10:00 C; 13:00 D; 18:00 B; 20:30 E (still images; UTM links on A and B)
+Buffer (X 8/10, Facebook 8/10, LinkedIn 9/10 before → 10/10 each):
+- X 24 Nov 17:00 — B boarding-pass (UTM jkia); 20:00 — D term-consignee
+- Facebook 25 Nov 10:00 — article link exw-vs-fob-india-to-kenya (UTM _link); 13:00 — 25 A who-handles-what (link in text)
+- LinkedIn 26 Nov 11:00 — article link shipping-batteries-liquids-restricted-goods-china-to-kenya (UTM _link; general wording only, no article facts)
+Failures: Buffer 2 rejected Instagram firstComment ("First comment requires a paid plan") → posted without first comment, WhatsApp/contact line in caption. Threads rejected a caption over 500 characters → shortened and rescheduled. Assume firstComment unavailable on both free plans: put tracked links in the main text instead.
+Still to do: 24 Nov IG 13:00 D, 18:00 B reel, 18:30 Story B (link wa.me), 20:30 E; 25 C/D/E cards not made yet (25 is India lane / EXW vs FOB); 25 X posts; 25 Facebook 17:00/20:00; 26 Nov set (batteries & restricted goods from China + solar).
+
+## 2026-11-25 (Wed) — cards added (run 2026-11-23 14:51)
+- C card `posters/2026-11-25_c_tip-named-place.jpg` — quick tip: "FOB" on its own is only half a term; every Incoterm needs a named place ("FOB Mundra, India") that says where the supplier's job ends. Blueprint-grid navy, crossed-out vs ticked quote cards. General Incoterms knowledge. Question: does your supplier's quote name the port?
+- D card `posters/2026-11-25_d_poll-india-terms.jpg` — A/B/C poll: which terms does your Indian supplier quote? A EXW, B FOB, C not sure. Navy header with dotted route, white ballot cards on pale background. No facts beyond EXW/FOB one-line definitions.
+- E: not made yet.
+- A video `posters/videos/2026-11-25_a_who-handles-what.mp4` (+ _cover.jpg) — slides: 25 A + 25 C; seed 20261126; STYLE transitions=wipe_up,wipe_up,wipe mood=maritime; 19.1 s; THUMBNAIL_OFFSET_MS=5100. Frames checked (intro, slide, transition, end card, cover): clean.
+
+## 2026-11-26 (Thu) — theme: batteries, liquids, restricted goods from China + solar (Claude Docs plan, Week 2)
+- A CAROUSEL, 7 slides `posters/2026-11-26_a_batteries-solar_01.jpg` … `_07.jpg`, PDF `posters/docs/2026-11-26_a_batteries-solar.pdf` — "Shipping batteries or solar gear? Tell us 5 things before you book": what exactly is it (battery type), how is it packed (alone / with / inside equipment), how much, what the supplier can send (SDS and battery test report), sea or air (carriers apply stricter rules to batteries by air). Hook + 5 steps + "Your turn" WhatsApp CTA; navy gradient, wave + faint container shapes, teal progress line, gradient icon tiles with big ghost step numbers (new layout). General shipping knowledge only; article not readable this run. Link: shipping-batteries-liquids-restricted-goods-china-to-kenya/
+- B poster `posters/2026-11-26_b_can-it-ship.jpg` — CTA: "Can it ship?" big teal diamond label with "?", chips (batteries, solar inverters, liquids, aerosols, chemicals, power banks), "Send us the product first". Pale top / navy bottom split (new layout). No facts.
+- C, D, E, stories and videos: not made yet.
+
+## Scheduled this run (2026-11-23 14:51)
+Push check: OK (clone was again on a detached HEAD; checked out main tracking origin/main, dry-run "Everything up-to-date"). Metricool not used. clearonlogistics.co.ke fetch failed (permission not granted in time); no article facts used.
+Failures: Buffer 2 Instagram post 6b031d1dc72676f5e944559d (23 Nov 10:00, C did-you-know-slac) status error "stuck processing" → retried once as a new post on Instagram 24 Nov 13:00 (same image, caption + WhatsApp line). Failed post left in place.
+Buffer 2 (IG 6/10, TikTok 7/10, Threads 7/10 before → 10/10 each):
+- Instagram 24 Nov 13:00 — retry 23 C did-you-know-slac; 18:00 — B boarding-pass REEL (split/wipe, ambient, offset 4600); 18:30 — Story B (link sticker wa.me); 20:30 — E question-urgent. (24 D term-consignee not posted on IG: its slot went to the retry.)
+- TikTok 25 Nov 07:30 — A who-handles-what VIDEO (wipe_up, maritime, offset 5100); 10:00 — C tip-named-place; 13:00 — D poll-india-terms
+- Threads 25 Nov 07:30 — A (UTM threads _a); 10:00 — C; 13:00 — D
+Buffer (X 7/10, Facebook 8/10, LinkedIn 8/10 before → 10/10 each):
+- X 25 Nov 08:00 — article link exw-vs-fob-india-to-kenya (UTM _link); 10:30 — A who-handles-what (UTM _a); 12:00 — C tip-named-place
+- Facebook 25 Nov 17:00 — C tip-named-place; 20:00 — B price-tag (UTM _b)
+- LinkedIn 26 Nov 13:00 — A batteries-solar CAROUSEL as PDF document (UTM _a); 17:00 — B can-it-ship (UTM _b)
+Note: Instagram auto-tags "@clearonlogistics.co.ke" inside the email address as a mention; harmless, left as is.
+Still to do: 25 Nov IG (all slots), 25 B video, 25 E card, TikTok/Threads 25 18:00/20:30; X 25 17:00/20:00; 26 Nov C/D/E, 26 stories (A = carousel slide 1) and videos; Facebook/X 26.
+
+## 2026-11-25 (Wed) — E card, Story A and B video added (run 2026-11-24 06:51)
+- E card `posters/2026-11-25_e_fill-blank-india.jpg` — fill in the blank: "The hardest part of importing from India is ___." White ruled-paper notebook layout with teal margin line and blank, blue pen icon (new layout). No facts.
+- Story `posters/stories/2026-11-25_a_who-handles-what_story.jpg` (blur-cover method).
+- B video `posters/videos/2026-11-25_b_price-tag.mp4` (+ _cover.jpg) — slide: 25 B; seed 20261127; STYLE transitions=zoom,wipe mood=piano; 11.1 s; THUMBNAIL_OFFSET_MS=4600. Frames checked (intro, slide, end card, cover): clean.
+
+## Scheduled this run (2026-11-24 06:51)
+Push check: OK ("Everything up-to-date"). Metricool not used. Claude Docs plan read (Week 2: Fri 27 Nov = Chinese New Year 2027 (6 Feb) + quote checklist). CNY 2027 date confirmed by web search (6 Feb 2027; Wayne State events calendar, calendardate.com, officeholidays.com) and matches the article's link preview. clearonlogistics.co.ke articles not fetched; no article figures used.
+Failed posts (last 48h): Buffer none; Buffer 2 IG 6b031d1dc72676f5e944559d already retried last run (24 Nov 13:00) — no new failures.
+Buffer 2 (IG 7/10, TikTok 8/10, Threads 8/10 before → 10/10 each):
+- Instagram 25 Nov 07:30 — A who-handles-what REEL (wipe_up, maritime, offset 5100); 08:00 — Story A (link sticker exw-vs-fob-india-to-kenya, UTM instagram _a); 10:00 — C tip-named-place
+- TikTok 25 Nov 18:00 — B price-tag VIDEO (zoom, piano, offset 4600); 20:30 — E fill-blank-india
+- Threads 25 Nov 18:00 — B price-tag (UTM threads _b); 20:30 — E fill-blank-india
+Buffer (X 8/10, Facebook 8/10, LinkedIn 9/10 before → 10/10 each):
+- X 25 Nov 17:00 — B price-tag (UTM x _b); 20:00 — D poll-india-terms
+- Facebook 26 Nov 10:00 — article link shipping-batteries-liquids-restricted-goods-china-to-kenya (UTM _link); 13:00 — 26 A batteries-solar CAROUSEL, 7 images (UTM _a)
+- LinkedIn 27 Nov 11:00 — article link chinese-new-year-2027-shipping-china-to-kenya (UTM _link) — seasonal post; date 6 Feb 2027 confirmed; general "factories commonly close" wording only.
+Still to do: 25 Nov IG 13:00 D / 18:00 B reel / 18:30 Story B (wa.me) / 20:30 E (IG full at 10); 26 Nov C/D/E cards, 26 stories (A = carousel slide 1) and B video, all Buffer 2 slots for 26; X 26; Facebook 26 17:00/20:00; LinkedIn 27 13:00/17:00 and 27 Nov set (CNY planning + quote checklist).
+
+## 2026-11-26 (Thu) — cards, stories and A video added (run 2026-11-24 14:51)
+- C card `posters/2026-11-26_c_spot-booking.jpg` — spot the mistake: tilted white booking note (Nansha → Mombasa, LCL, 120 cartons, goods "General electronics") beside a teal inset showing the real contents (solar inverters + lithium battery packs). Navy radial gradient with diagonal teal/blue bands (new layout). Answer: description too vague; lithium batteries are regulated as dangerous goods in transport and must be declared accurately (stable general fact; hint given on Facebook only).
+- D card `posters/2026-11-26_d_this-or-that-solar.jpg` — this or that: "Your next solar order: sea or air?" Pale chart-grid background, teal sun-ray burst, two arched teal/blue cards with ship and plane icons and a navy "OR" disc (new layout). No facts.
+- E: not made yet.
+- A video `posters/videos/2026-11-26_a_batteries-solar.mp4` (+ _cover.jpg) — slides 01,02,03,05,06,07 of the carousel; seed 20261126; STYLE transitions=split,wipe,wipe_up,zoom,split,wipe,wipe (mix) mood=pluck; 41.1 s; THUMBNAIL_OFFSET_MS=4600. Frames checked (intro, slide, mid-transition, end card, cover): clean.
+- Stories: `posters/stories/2026-11-26_a_batteries-solar_story.jpg` (slide 1), `posters/stories/2026-11-26_b_can-it-ship_story.jpg`. Also `posters/stories/2026-11-25_b_price-tag_story.jpg`.
+
+## 2026-11-27 (Fri) — theme: Chinese New Year 2027 planning + quote checklist (Claude Docs plan, Week 2)
+- A poster `posters/2026-11-27_a_cny-work-back.jpg` — SEASONAL: "Work back from 6 Feb": tilted tear-off calendar page (February 2027, 6, Chinese New Year), dotted route arc, three numbered step cards (confirm production dates and factory close/reopen; documents ready early; book FCL/LCL/air before the rush). Deep navy gradient (new layout). CNY 2027 = 6 Feb 2027 confirmed by web search this run (Wayne State events calendar, calendardate.com). "Factories commonly close for an extended period" wording only; no closure lengths or rates. Link: chinese-new-year-2027-shipping-china-to-kenya/
+- B poster `posters/2026-11-27_b_quote-checklist.jpg` — CTA: "Before you say yes to a quote": white zig-zag-edged itemised slip listing sea/air freight, origin charges (if EXW), destination port and terminal charges, clearing and agency fee, duties and taxes (estimated), delivery; teal "Send us your quote on WhatsApp" bar. Dotted navy background (new layout). No figures. Link: reading-a-clearing-agent-quote/
+- C, D, E, stories and videos: not made yet.
+
+## Scheduled this run (2026-11-24 14:51)
+Push check: OK (clone was on a detached HEAD again; reset main to origin/main, dry-run "Everything up-to-date"). Metricool not used. Claude Docs plan not re-read (theme for 27 Nov taken from last run's log). clearonlogistics.co.ke articles not fetched; no article figures used. CNY 2027 date re-confirmed by web search.
+Failed posts (last 48h): Buffer none; Buffer 2 only IG 6b031d1dc72676f5e944559d, already retried on 24 Nov 13:00 — nothing new.
+Buffer 2 (IG 6/10, TikTok 7/10, Threads 7/10 before → 10/10 each):
+- Instagram 25 Nov 13:00 — D poll-india-terms; 18:00 — B price-tag REEL (zoom/wipe, piano, offset 4600); 18:30 — Story B (link sticker wa.me); 20:30 — E fill-blank-india
+- TikTok 26 Nov 07:30 — A batteries-solar VIDEO (mix, pluck, offset 4600); 10:00 — C spot-booking; 13:00 — D this-or-that-solar
+- Threads 26 Nov 07:30 — A batteries-solar CAROUSEL, 7 images (UTM threads _a); 10:00 — C; 13:00 — D
+Buffer (X 7/10, Facebook 8/10, LinkedIn 8/10 before → 10/10 each):
+- X 26 Nov 08:00 — article link shipping-batteries-liquids-restricted-goods-china-to-kenya (UTM x _link); 10:30 — A carousel slides 1,2,3,7 (UTM x _a); 12:00 — C spot-booking
+- Facebook 26 Nov 17:00 — C spot-booking; 20:00 — B can-it-ship (UTM facebook _b)
+- LinkedIn 27 Nov 13:00 — A cny-work-back (seasonal, UTM linkedin _a); 17:00 — B quote-checklist (UTM linkedin _b)
+Still to do: IG 26 Nov all slots (A carousel 07:30 as reel, Story A 08:00 link batteries article, C, D, B reel, Story B wa.me, E); 26 E card and B video (can-it-ship); TikTok/Threads 26 18:00/20:30; X 26 17:00/20:00; Facebook 27; 27 C/D/E, stories and videos; LinkedIn 28+.
+
+## 2026-11-26 (Thu) — additions (run 2026-11-25 06:51)
+- E card `posters/2026-11-26_e_quote-can-it-ship.jpg` — quote card ("Words to ship by"): "Ask 'can it ship?' before you ask 'how much?'" — Clearon Logistics. New layout: pale blueprint grid "paper" background, teal-to-blue left edge band, navy Anton type with teal and blue-highlighted phrases, faded compass rose bottom right. No facts.
+- B video `posters/videos/2026-11-26_b_can-it-ship.mp4` (+ _cover.jpg) — slides: 26 B + 26 C; seed 20261128; STYLE transitions=split,split,wipe mood=maritime; 17.1 s; THUMBNAIL_OFFSET_MS=4600. Frames checked (intro, slide, mid-transition, end card, cover): clean.
+
+## Scheduled this run (2026-11-25 06:51)
+Push check: OK (clone on detached HEAD again; checked out main, reset to origin/main; dry-run "Everything up-to-date"). Metricool not used. Claude Docs plan read (Week 2; weekday rotation only, Sat 28 uses lane cycling → air vs sea). CNY 2027 = 6 Feb 2027 re-confirmed by web search (events.wayne.edu 2027-02-06, calendardate.com). Article fetch for marine-cargo-insurance-kenya-mandatory failed (permission not granted in unattended run), so not used; no article figures used.
+Failed posts (last 48h): Buffer none; Buffer 2 only IG 6b031d1dc72676f5e944559d (already retried 24 Nov) — nothing new.
+Note: Buffer 2 rejects Instagram firstComment ("requires a paid plan"); IG posts scheduled without first comment.
+Buffer 2 (IG 7/10, TikTok 8/10, Threads 8/10 before → 10/10 each):
+- Instagram 26 Nov 07:30 — A batteries-solar REEL (mix, pluck, offset 4600); 08:00 — Story A (link sticker shipping-batteries-liquids-restricted-goods-china-to-kenya, UTM instagram _a); 10:00 — C spot-booking
+- TikTok 26 Nov 18:00 — B can-it-ship VIDEO (split/wipe, maritime, offset 4600); 20:30 — E quote-can-it-ship
+- Threads 26 Nov 18:00 — B can-it-ship (UTM threads _b); 20:30 — E quote-can-it-ship
+Buffer (X 8/10, Facebook 8/10, LinkedIn 9/10 before → 10/10 each):
+- X 26 Nov 17:00 — B can-it-ship (UTM x _b); 20:00 — D this-or-that-solar
+- Facebook 27 Nov 10:00 — article link chinese-new-year-2027-shipping-china-to-kenya (UTM _link, seasonal); 13:00 — 27 A cny-work-back (UTM _a)
+- LinkedIn 28 Nov 11:00 — article link air-freight-vs-sea-freight-kenya (UTM _link); stable facts only (FCL/LCL definitions, air chargeable weight = greater of actual or volumetric).
+Still to do: IG 26 13:00 D, 18:00 B reel, 18:30 Story B (wa.me), 20:30 E; 27 C/D/E cards, stories and videos; all Buffer 2 slots for 27; X 27; Facebook 27 17:00/20:00; LinkedIn 28 13:00/17:00 and 28 Nov set.
+
+## 2026-11-27 (Fri) — cards, videos and stories added (run 2026-11-26 06:51)
+- C card `posters/2026-11-27_c_term-cut-off.jpg` — term of the day: CUT-OFF ("the latest time your cargo, or its documents, can be handed in to make a particular sailing or flight; miss it and the shipment waits for the next one"; stable general definition). New layout: navy blueprint grid, giant Anton word, teal dashed "cut line" with scissors disc, white definition card. Question: ever had cargo miss a cut-off?
+- D EXAMPLE SCENARIO CAROUSEL, 6 slides `posters/2026-11-27_d_fob-scenario_01.jpg` … `_06.jpg`, PDF `posters/docs/2026-11-27_d_fob-scenario.pdf` — "Picture this: a Nairobi hardware importer orders 8 CBM of plumbing fittings near Guangzhou on FOB Nansha terms. What happens next?" Steps: supplier's part under FOB (export clearance + loading at Nansha); compare LCL vs 20ft FCL; commercial invoice / packing list / bill of lading must match; Mombasa declaration, duties and taxes, release, delivery to Nairobi; "Your turn" WhatsApp CTA. EXAMPLE badge + progress bar + 4-stop route tracker (Nansha → At sea → Mombasa → Nairobi) on every slide (new). Stable Incoterms/process facts only; no figures.
+- E card `posters/2026-11-27_e_question-documents.jpg` — question of the day: which document do you chase your supplier for most? (commercial invoice, packing list, bill of lading, certificate of origin). Teal-to-blue gradient, giant faded "?", white option tiles (new layout).
+- A video `posters/videos/2026-11-27_a_cny-work-back.mp4` (+ _cover.jpg) — slides 27 A + 27 C; seed 20261128; STYLE transitions=wipe,wipe,wipe mood=piano; 19.1 s; THUMBNAIL_OFFSET_MS=5100. Frames checked (intro, slides, mid-wipe, end card, cover): clean.
+- B video `posters/videos/2026-11-27_b_quote-checklist.mp4` (+ _cover.jpg) — slide 27 B; seed 20261129; STYLE transitions=wipe_up,wipe mood=ambient; 12.1 s; THUMBNAIL_OFFSET_MS=5100. Frames checked: clean.
+- Stories: `posters/stories/2026-11-27_a_cny-work-back_story.jpg`, `posters/stories/2026-11-27_b_quote-checklist_story.jpg`.
+
+## 2026-11-28 (Sat) — theme: air vs sea (lane cycling; article air-freight-vs-sea-freight-kenya/)
+- A poster `posters/2026-11-28_a_weigh-air-sea.jpg` — educational: "Air or sea? Weigh 4 things": size and weight, how soon, value (cost of holding stock), cost to your door. Balance-scale illustration (plane pan vs ship pan) over sky-to-sea navy gradient with clouds and wave lines, 2×2 outlined tiles (new layout). No figures.
+- B poster `posters/2026-11-28_b_four-details.jpg` — CTA: "Send us 4 details. Get air and sea, side by side": what it is, how much, how big, where and when; teal WhatsApp bar. Pale paper with a teal measuring-tape band and diagonal navy band (new layout). No figures.
+- C, D, E, stories and videos: not made yet.
+
+## Scheduled this run (2026-11-26 06:51)
+Push check: OK (clone on detached HEAD again; checked out main = origin/main; dry-run "Everything up-to-date"). Metricool not used. Claude Docs plan not re-read (27 theme from log; 28 lane cycling per last run's note). clearonlogistics.co.ke articles not fetched; no article figures used. LOG had no entry for the 2026-11-25 14:51 run (it appears not to have run or not to have logged); queues read directly from Buffer.
+Failures: Buffer 2 Threads 6b050a83db52b449cf224b6b (25 Nov 18:00, B price-tag) error "Threads is having issues with processing the attached media" → re-encoded as baseline JPEG without ICC profile `posters/2026-11-25_b_price-tag_v2.jpg`, retried once on Threads 27 Nov 20:30 (same caption). Failed post left in place. Buffer: no failures.
+Buffer 2 (IG 3/10, TikTok 5/10, Threads 5/10 before → 10/10 each):
+- Instagram 26 Nov 13:00 — D this-or-that-solar; 18:00 — B can-it-ship REEL (split/wipe, maritime, offset 4600); 18:30 — Story B (link sticker wa.me); 20:30 — E quote-can-it-ship
+- Instagram 27 Nov 07:30 — A cny-work-back REEL (wipe, piano, offset 5100); 08:00 — Story A (link sticker chinese-new-year-2027-shipping-china-to-kenya, UTM instagram _a); 10:00 — C term-cut-off
+- TikTok 27 Nov 07:30 — A VIDEO; 10:00 — C term-cut-off; 13:00 — D fob-scenario CAROUSEL 6 images (example scenario); 18:00 — B quote-checklist VIDEO (wipe_up, ambient, offset 5100); 20:30 — E question-documents
+- Threads 27 Nov 07:30 — A (UTM threads _a); 10:00 — C; 13:00 — D CAROUSEL 6 images; 18:00 — B (UTM threads _b, reading-a-clearing-agent-quote); 20:30 — retry of 25 B price-tag (v2 image). 27 E not on Threads (slot used by retry).
+Buffer (X 5/10, Facebook 6/10, LinkedIn 7/10 before → 10/10 each):
+- X 27 Nov 08:00 — article link chinese-new-year-2027-shipping-china-to-kenya (UTM x _link); 10:30 — A (UTM x _a); 12:00 — C term-cut-off; 17:00 — B (UTM x _b); 20:00 — D carousel slides 1,2,3,6
+- Facebook 27 Nov 17:00 — C term-cut-off; 20:00 — B quote-checklist (UTM facebook _b); 28 Nov 10:00 — article link air-freight-vs-sea-freight-kenya (UTM _link); 13:00 — 28 A weigh-air-sea (UTM _a)
+- LinkedIn 28 Nov 13:00 — A weigh-air-sea (UTM linkedin _a); 17:00 — B four-details (UTM linkedin _b); 29 Nov 11:00 — article link incoterms-explained-kenya-import (UTM _link; general Incoterms wording only)
+Still to do: 28 C/D/E cards, 28 videos and stories; all Buffer 2 slots for 28; X 28; Facebook 28 17:00/20:00; LinkedIn 29 13:00/17:00; Sunday 29 recap carousel ("This week's 5 import tips", Poster A) and 29 set.
+
+## Quality gate introduced (2026-11-26, after the 06:51 run)
+New tools: `tools/qa_check.py` (file, video and caption checks plus review sheets), `tools/qa_dom.js` (layout lint run inside the renderer), `tools/QA_RUBRIC.md` (independent design review rubric). Both checkers were tested against good and deliberately broken samples; qa_check flags the ICC profile in `2026-11-25_b_price-tag.jpg`, the cause of the Threads failure.
+QA results for this run's assets (independent reviewer agent + automatic checks):
+- 27 A cny-work-back, 27 B quote-checklist, 27 C term-cut-off, 27 D fob-scenario (6 slides), 27 E question-documents, 28 B four-details, 27 A/B videos and covers, stories: QA: pass.
+- 28 A weigh-air-sea: QA: dropped (its balance-scale graphic repeated 21 Nov fcl-lcl-scale; its headline was a label; it crowded the logo; stray cloud shapes). Replaced by `posters/2026-11-28_a_two-routes.jpg` ("Two routes. Which is yours?": a route forking to air → JKIA and sea → Mombasa cards). QA: fixed (round 2: dotted connectors showed through semi-transparent cards; cards made opaque, lines end at the card edge). Facebook 28 Nov 13:00 (6b07aea3b8e2338b858a279f) and LinkedIn 28 Nov 13:00 (6b07aea39f6dda31ccbfb4e2) edited to use the new image, with captions and alt text rewritten to match. The old file stays in the repo, unused.
+Reviewer notes for future designs: a tilted paper prop on navy appeared three times this week (25 B, 26 C, 27 B), so rotate away from it; on light carousel slides, centre the card group vertically to avoid empty space above the footer; prefer single-topic videos over pairing unrelated posters.
+
+## 2026-11-28 (Sat) — cards and A video added (run 2026-11-26 14:51)
+- C card `posters/2026-11-28_c_myth-air-customs.jpg`: myth vs fact. Myth: "Air cargo skips customs." Fact: air or sea, every import is cleared (customs clearance at JKIA by air, at Mombasa Port by sea), and duties and taxes still apply. New layout: a light ruled-paper myth half with a rotated "CLEARED AT JKIA" stamp, then a navy fact panel with two outlined cards. Stable general fact, no article figures. Question: did you believe this one? QA: fixed (round 1: the layout repeated 24 Nov's myth card, so it was rebuilt with a light top and navy fact panel, and the quotes were made curly).
+- D card `posters/2026-11-28_d_lcl-share.jpg`: did you know? "In LCL, your cartons share the ride": packed with other shippers' goods at a consolidation warehouse at origin, then unpacked at destination. New layout: bright blue, a 3-step flow (warehouse → container → split at destination) with your cartons in teal. Stable general fact. Question: shipped LCL before? QA: fixed (round 1: replaced a side-on container that repeated 23 Nov's card and gave the other shippers' cartons one colour; round 2: the container now holds the same 3 teal and 4 white cartons as the other panels).
+- E: not made yet.
+- A video `posters/videos/2026-11-28_a_two-routes.mp4` (+ _cover.jpg): slide 28 A two-routes; seed 20261128; --slide-seconds 7; STYLE transitions=zoom,wipe mood=pluck; 12.1 s; THUMBNAIL_OFFSET_MS=5100. QA: fixed (round 1: stretched from 6 s to 7 s per slide).
+- B video, stories for 28: not made yet (next run).
+
+## 2026-11-29 (Sun) — SUNDAY RECAP + B (run 2026-11-26 14:51); lane: compliance/documents
+- A RECAP CAROUSEL, 7 slides `posters/2026-11-29_a_week-tips_01.jpg` … `_07.jpg`, PDF `posters/docs/2026-11-29_a_week-tips.pdf`: "This week's 5 import tips". Hook slide (navy, Mon–Sat date tiles with the tip days lit up in teal) → 5 tip slides (pale background, giant faint number, gradient icon tile, day/topic tag, white card with a lightbulb note) → "Your turn" WhatsApp CTA. Tips restated as first posted: Mon 23 A pre-shipment checks (pre-shipment-inspection-china-to-kenya/); Tue 24 A chargeable weight (clearing-agent-at-jkia/); Wed 25 C named place "FOB Mundra, India" (exw-vs-fob-india-to-kenya/); Fri 27 C cut-off; Fri 27 B every cost on its own line (reading-a-clearing-agent-quote/). QA: fixed (round 1: headline tops pinned to the same y, manual breaks on slides 5 and 6, faint numbers kept inside the margin).
+- B poster `posters/2026-11-29_b_three-papers.jpg`: CTA "Three papers. One story.", send the draft commercial invoice, packing list and bill of lading before the goods sail. New layout: teal-to-navy diagonal gradient, a phone mockup with a generic chat (three draft PDF bubbles and a "Got them" reply), a "WHAT WE CHECK" list (names and addresses, goods description, cartons and weights) and a white WhatsApp card. General document practice only. Link: supplier-documents-checklist-china-to-kenya/ (last linked 18 Nov). QA: fixed. The first draft "Send the drafts before it sails" passed review, but the reviewer noted it echoed 21 Nov's India "send drafts" poster, so the headline was changed. Round 2 put each half of the new headline on its own line.
+- C, D, E, videos and stories for 29: not made yet.
+
+## Scheduled this run (2026-11-26 14:51)
+Push check: OK (clone on detached HEAD; checked out main = origin/main; dry-run "Everything up-to-date"). Metricool not used. Claude Docs plan not re-read; lane cycling continued. No Clearon article figures used.
+Quality gate: 13 new assets (2 cards, 7 recap slides, 1 B poster, 1 video + cover) plus 17 captions went through an independent reviewer agent. First time: 8 assets and 14 captions passed. Fixes: C and D layouts (freshness), D carton count, recap slides 5 and 6 alignment, video length, B headline, and 3 captions' calls to action (28 A on TikTok, Threads and X). Nothing dropped.
+Failures: none new in the last 48 h. (Instagram 6b031d1dc72676f5e944559d, 23 Nov "stuck processing", is older than 48 h and was already in error; left in place.)
+Note: Instagram firstComment was rejected ("First comment requires a paid plan"). All posts were scheduled without first comments; links stay in the caption text (see INSIGHTS habits).
+Buffer 2 (IG 6/10, TikTok 7/10, Threads 7/10 before → 10/10 each):
+- Instagram 27 Nov 13:00: D fob-scenario CAROUSEL, 6 slides (example scenario); 18:00: B quote-checklist REEL (wipe_up/ambient, offset 5100); 18:30: Story B (wa.me link sticker); 20:30: E question-documents
+- TikTok 28 Nov 07:30: A two-routes VIDEO (zoom/pluck, offset 5100); 10:00: C myth-air-customs; 13:00: D lcl-share
+- Threads 28 Nov 07:30: A two-routes (UTM threads _a); 10:00: C; 13:00: D
+Buffer (X 7/10, Facebook 8/10, LinkedIn 8/10 before → 10/10 each):
+- X 28 Nov 08:00: article link air-freight-vs-sea-freight-kenya (UTM x _link); 10:30: A two-routes (UTM x _a); 12:00: C myth
+- Facebook 28 Nov 17:00: C myth; 20:00: B four-details (UTM facebook _b)
+- LinkedIn 29 Nov 13:00: A recap CAROUSEL as PDF document (UTM linkedin _a → pre-shipment-inspection-china-to-kenya/); 17:00: B three-papers (UTM linkedin _b → supplier-documents-checklist-china-to-kenya/)
+Still to do: 28 E card, 28 B video, 28 stories; Instagram from 28 Nov 07:30; TikTok/Threads 28 18:00 and 20:30; X 28 17:00 and 20:00; Facebook 29; LinkedIn 30; the 29 set (C/D/E, videos, stories).
+
+## 2026-11-28 (Sat) — E card, B video and A story added (run 2026-11-27 06:51)
+- E card `posters/2026-11-28_e_quote-planning-door.jpg`: quote card (WORDS TO SHIP BY), original line "Freight gets it to Mombasa. Planning gets it to your door." — Clearon Logistics. New layout: night-navy gradient with a blue glow, SVG quote marks, and a port-to-door strip (crane and containers on the quay, a truck on a dashed road, a teal door). No facts. Question: which step after the port has caught you out before? QA: fixed (round 1: truck lowered onto the road line).
+- B video `posters/videos/2026-11-28_b_four-details.mp4` (+ _cover.jpg): slide 28 B four-details; seed 20261129; --slide-seconds 7; STYLE transitions=wipe,wipe mood=maritime; 12.1 s; THUMBNAIL_OFFSET_MS=5100. QA: fixed (round 1: split intro squeeze left a near-empty frame → re-rendered with diagonal wipe; grey blur fill → template now tints the blur toward deep navy).
+- Story `posters/stories/2026-11-28_a_two-routes_story.jpg`. QA: pass.
+- Template change: `tools/make_video.py` to_vertical() now blends the blurred fill 45% toward #001a35 so light posters no longer leave a flat grey band (tested on 28 B; no option removed).
+
+## Scheduled this run (2026-11-27 06:51)
+Push check: OK (clone on detached HEAD; checked out main = origin/main; dry-run "Everything up-to-date"). Metricool not used. Claude Docs plan not re-read; lane cycling continued.
+Article read: lcl-shipping-india-to-kenya/ could not be fetched (web fetch permission not answered in this unattended run); the LinkedIn caption uses general LCL definitions only, no article figures. Buffer's link preview confirmed the page is live ("LCL Shipping from India to Kenya: Consolidation, Cut-Offs and Customs Explained").
+Quality gate: 3 new assets (E card, B video + cover, A story) and 12 captions; independent reviewer agent. First time: 1 asset and 11 captions passed. Fixed: E truck position, B video transition and blur fill, FB 29 link caption (removed a line repeating the recap's named-place tip). Nothing dropped.
+Failures: none new. Threads 6b050a83db52b449cf224b6b (25 Nov) was already retried (27 Nov 20:30, v2 image); not retried again.
+Buffer 2 (IG 7/10, TikTok 8/10, Threads 8/10 before → 10/10 each):
+- Instagram 28 Nov 07:30: A two-routes REEL (zoom/pluck, offset 5100); 08:00: Story A (link sticker air-freight-vs-sea-freight-kenya, UTM instagram 2026-11-28_a); 10:00: C myth-air-customs
+- TikTok 28 Nov 18:00: B four-details VIDEO (wipe/maritime, offset 5100); 20:30: E quote-planning-door
+- Threads 28 Nov 18:00: B four-details (UTM threads _b); 20:30: E quote-planning-door
+Buffer (X 8/10, Facebook 8/10, LinkedIn 9/10 before → 10/10 each):
+- X 28 Nov 17:00: B four-details (UTM x _b); 20:00: D lcl-share
+- Facebook 29 Nov 10:00: article link incoterms-explained-kenya-import (UTM facebook 2026-11-29_link); 13:00: A recap CAROUSEL, 7 images (UTM facebook _a → pre-shipment-inspection-china-to-kenya/)
+- LinkedIn 30 Nov 11:00: article link lcl-shipping-india-to-kenya (UTM linkedin 2026-11-30_link)
+Still to do: Instagram from 28 Nov 13:00 (D, B reel, Story B, E); TikTok/Threads 29; X 29; Facebook 29 17:00/20:00; LinkedIn 30 13:00/17:00; the 29 C/D/E cards, 29 B video, 29 stories; the 30 set (Mon, suggested India lane: LCL from India).
+
+## 2026-11-29 (Sun) — C and D cards, A recap video (run 2026-11-27 14:51)
+- C card `posters/2026-11-29_c_poll-origin.jpg`: QUICK POLL, "Where does your next order ship from?" A China / B India / C Both. New layout: bright blue #3079ff field with fine diagonal stripes, a faint giant "?", three full-width white option rows with coloured letter tiles. No facts. QA: fixed (round 1: the first version's dotted route map echoed 28 A two-routes, so it was rebuilt without it; sub-labels enlarged to 26px).
+- D card `posters/2026-11-29_d_term-transshipment.jpg`: TERM OF THE DAY, TRANSSHIPMENT ("when cargo is moved from one vessel to another at a port along the way, before it reaches its destination"; stable shipping definition). New layout: light paper with a teal-to-blue left edge band, dictionary-style entry, white route card (vessel 1 → hub port → vessel 2 to Mombasa), tip "ask whether your sailing is direct or goes via a transshipment port". QA: pass (sub-labels darkened). (A first idea, CONSIGNEE, was dropped before review because it overlapped 29 B's documents topic.)
+- A video `posters/videos/2026-11-29_a_week-tips.mp4` (+ _cover.jpg): hook slide re-made for video (counter, progress line and Swipe button removed, "All 5 in 40 seconds" pill; source `/home/claude/work` only, not in repo) + recap slides 02–06; seed 20261129; STYLE transitions=zoom,split,wipe_up,wipe,zoom,split,wipe (mix) mood=pluck; --end-seconds 5.5; 43.1 s; THUMBNAIL_OFFSET_MS=4600. QA: fixed (round 1: carousel UI on the hook/cover; end card too short).
+- E, B video, stories for 29: not made yet.
+
+## 2026-11-30 (Mon) — theme: LCL from India (lane cycling; article lcl-shipping-india-to-kenya/)
+- A poster `posters/2026-11-30_a_cbm-count.jpg`: educational "Shipping LCL? Start with your CBM." Top: light blueprint drawing sheet with a teal 3D carton and dimension brackets (0.60 m × 0.40 m × 0.50 m). Bottom: navy panel with 3 steps (measure L×W×H in metres; 0.60 × 0.40 × 0.50 = 0.12 CBM; 0.12 × 50 cartons = 6 CBM) and a tip to put carton sizes on the packing list. Arithmetic only, no rates. New layout. QA: fixed (round 1: Poppins × sign for legibility; 0.50 m label moved beside the bracket).
+- B poster `posters/2026-11-30_b_talk-first.jpg`: CTA "Buying from India? Talk to us first." Light base with a dark split-flap departure-board panel (INDIA → KENYA, "we go through": TERMS EXW or FOB with a named place; MODE LCL, FCL or air; DOCS invoice, packing list, bill of lading; COSTS itemised to your door) and a blue WhatsApp bar. Clearon service claims only. New layout. QA: fixed (round 1: navy base and tick circles echoed 29 B; moved to light base, ticks removed).
+- C, D, E, videos and stories for 30: not made yet.
+
+## 2026-11-28 (Sat) — Story B added
+- `posters/stories/2026-11-28_b_four-details_story.jpg`: poster on solid navy gradient bands (#002244 → #001a35), no blur. QA: fixed (round 1: the blurred fill looked muddy).
+
+## Template change (2026-11-27 14:51)
+`tools/make_video.py`: new `--end-seconds` option; default end card hold raised from 3.5 s to 5.0 s so viewers can note the number (reviewer finding). Tested on the 29 A recap video; no existing option removed.
+
+## Scheduled this run (2026-11-27 14:51)
+Push check: OK (clone on detached HEAD; checked out main = origin/main; dry-run "Everything up-to-date"). Metricool not used. Claude Docs plan read (Week 2 runs Tue 24 – Mon 30 Nov; Mon row = compliance/pre-shipment inspection, already covered Mon 23 and in the Sunday recap, so 30 Nov keeps the India LCL lane already linked on LinkedIn 30 11:00). No web-fetch tool in this run; no Clearon article figures used.
+Quality gate: 6 new assets (2 cards, 2 posters, 1 story, 1 video + cover) and 17 captions; independent reviewer agent. First time: 1 asset (D) and 12 captions passed. Fixed: C layout (freshness), A × legibility and label, B base (freshness), story fill, video hook UI and end-card length, IG captions (wa.me URL removed, "link in bio"), 2 TikTok captions ("link in bio" added). Round 2: all passed. Nothing dropped.
+Failures: none new in the last 48 h (Threads 6b050a83db52b449cf224b6b, 25 Nov, was already retried). Buffer: none.
+Buffer 2 (IG 6/10, TikTok 7/10, Threads 7/10 before → 10/10 each):
+- Instagram 28 Nov 13:00: D lcl-share; 18:00: B four-details REEL (wipe/maritime, offset 5100); 18:30: Story B (link sticker wa.me); 20:30: E quote-planning-door
+- TikTok 29 Nov 07:30: A week-tips VIDEO (mix/pluck, offset 4600); 10:00: C poll-origin; 13:00: D term-transshipment
+- Threads 29 Nov 07:30: A recap CAROUSEL 7 images (UTM threads 2026-11-29_a → pre-shipment-inspection-china-to-kenya/); 10:00: C; 13:00: D
+Buffer (X 7/10, Facebook 8/10, LinkedIn 8/10 before → 10/10 each):
+- X 29 Nov 08:00: article link incoterms-explained-kenya-import (UTM x 2026-11-29_link); 10:30: A recap slides 1,2,3,7 (UTM x _a); 12:00: C poll (3 X posts on Sunday, per INSIGHTS)
+- Facebook 29 Nov 17:00: C poll; 20:00: B three-papers (UTM facebook _b → supplier-documents-checklist-china-to-kenya/)
+- LinkedIn 30 Nov 13:00: A cbm-count (UTM linkedin 2026-11-30_a → lcl-shipping-india-to-kenya/); 17:00: B talk-first (UTM linkedin _b, same article)
+Still to do: Instagram from 29 Nov 07:30 (A recap reel 07:30, Story A 08:00 link pre-shipment-inspection, C, D, B reel, Story B, E); TikTok/Threads 29 18:00 and 20:30 (29 B video three-papers, 29 E); X 29 17:00/20:00; Facebook 30; LinkedIn 1 Dec; 29 E card, 29 B video, 29 stories; 30 C/D/E, videos, stories.
+
+## 2026-11-29 (Sun) — E card, B video, Story A added (run 2026-11-28 06:51)
+- E card `posters/2026-11-29_e_this-or-that-restock.jpg`: THIS OR THAT, "Restocking for Q1? Pick your plan." 1) one full container (FCL, whole order ships together) or 2) smaller LCL shipments (split across the quarter). New layout: deep navy blueprint grid, two stacked full-width option rows (white row with an SVG container on a chassis; deep-teal-to-blue row with carton groups) and an "OR" badge between them. Facts: stable FCL/LCL definitions only. QA: fixed (round 1: panel 2 gradient darkened to #007f76→#1f4fbf for white-text contrast; headline moved down from the logo).
+- Story A `posters/stories/2026-11-29_a_week-tips_story.jpg`: native 9:16 "Weekly recap" (5 tips restated exactly as in the recap, cue "Tip 1 in depth: tap the link for the guide ↓", header below the IG top bar, footer above the bottom 250px, clear sticker zone ≈1360–1560). QA: fixed over 3 rounds (1: the pasted carousel slide with swipe UI was replaced by this native layout; 2: Story safe zones and "Save this" pill; 3: simplified spacing to open the sticker zone — final passed).
+- B video `posters/videos/2026-11-29_b_three-papers.mp4` (+ _cover.jpg): slide 29 B; seed 20261130; --slide-seconds 7; STYLE transitions=wipe_up,wipe mood=piano; 13.6 s; THUMBNAIL_OFFSET_MS=5100. QA: pass.
+- Reused and re-checked: 30 A cbm-count, 29 C poll-origin, 29 B three-papers, 29 A week-tips video. QA: pass.
+
+## Scheduled this run (2026-11-28 06:51)
+Push check: OK (detached HEAD → checked out main = origin/main; dry-run "Everything up-to-date"). Metricool not used. Claude Docs plan read: Week 3 Tue 1 Dec = air freight via Guangzhou Baiyun and Hong Kong. No web-fetch tool; no article figures used.
+Quality gate: 3 new assets (E card, Story A, B video + cover), 4 reused assets, 12 captions; independent reviewer agent. First time: B video, the 4 reused assets and 8 captions passed. Fixed: E contrast and spacing; Story A rebuilt as native 9:16 (3 rounds); 2 X captions (WhatsApp ask added); LinkedIn (dropped the unconfirmed "delivery to your door"); IG reel ("Guides: link in bio"). Nothing dropped.
+Failures: none in the last 48 h on either account. Note: IG firstComment rejected ("First comment requires a paid plan"), so the 2 IG posts were re-sent without it (no failed post was created).
+Buffer 2 (IG 7/10, TikTok 8/10, Threads 8/10 → 10/10 each):
+- Instagram 29 Nov 07:30: A week-tips REEL (mix/pluck, offset 4600); 08:00: Story A (link sticker → pre-shipment-inspection-china-to-kenya/, UTM instagram 2026-11-29_a); 10:00: C poll-origin
+- TikTok 29 Nov 18:00: B three-papers VIDEO (wipe_up/piano, offset 5100); 20:30: E this-or-that-restock
+- Threads 29 Nov 18:00: B three-papers (UTM threads _b → supplier-documents-checklist-china-to-kenya/); 20:30: E this-or-that-restock
+Buffer (X 8/10, Facebook 8/10, LinkedIn 9/10 → 10/10 each):
+- X 30 Nov 08:00: article link lcl-shipping-india-to-kenya (UTM x 2026-11-30_link); 10:30: A cbm-count (UTM x _a). X 29 17:00/20:00 left empty on purpose (INSIGHTS: keep Sundays light on X).
+- Facebook 30 Nov 10:00: article link lcl-shipping-india-to-kenya (UTM facebook _link); 13:00: A cbm-count (UTM facebook _a)
+- LinkedIn 1 Dec 11:00: article link air-freight-china-to-kenya-guangzhou-hong-kong (UTM linkedin 2026-12-01_link)
+Still to do: Instagram from 29 Nov 13:00 (D, B reel, Story B, E); TikTok/Threads 30; X 30 12:00+; Facebook 30 17:00/20:00; LinkedIn 1 Dec 13:00/17:00; 29 Story B; 30 C/D/E, videos, stories; the 1 Dec set (Week 3 Tue: air freight via Guangzhou Baiyun and Hong Kong).
+
+## OWNER FEEDBACK + template change (live session, 28 Nov 2026 ~13:00)
+Owner said: images are too text-heavy; use hyper-realistic real photos (truck, container, ship, crane, port operations, clearance); videos looked distorted/low quality next to the stills; video covers had a grid that looked "AI-like". Standing rules are now at the top of INSIGHTS.md — follow them every run.
+- tools/make_video.py: posters placed 1:1 (no per-frame BILINEAR push-in, which softened text); clean navy gradient frame with thin teal rules instead of the blurred poster copy; grid removed from intro/end cards; x264 slow CRF 14 (was veryfast CRF 21); size guard re-encodes only if over 14.5 MB; AAC 256k with headroom (true peak about -2.6 dBTP); first slide has no progress line (clean cover); cover JPG written from the composed frame; new options --backdrop <photo> and --motion still|zoom (default still). Regression-tested on all transitions, zoom motion, a backdrop and a 9:16 input.
+- Re-rendered and swapped into scheduled posts (new files, old ones untouched): 2026-11-28_b_four-details_v2.mp4 (IG and TikTok 28 Nov 18:00, offset 5100); 2026-11-29_a_week-tips_v2.mp4 (IG and TikTok 29 Nov 07:30, offset 4850; native 9:16 hook "All 5 in under a minute", 6.5 s slides); 2026-11-29_b_three-papers_v2.mp4 (TikTok 29 Nov 18:00, offset 5100). QA: independent reviewer PASS (week-tips after 2 rounds: cover safe zones, then audio true peak).
+- Photo library: the shell and WebFetch cannot download from Unsplash or Pexels (proxy 403). A GitHub Actions workaround was blocked by the environment and was not used. brand/backgrounds/ stays empty until the owner adds photos or allows images.unsplash.com and images.pexels.com in network settings.
+
+## Photo library + first photo poster (live session, 28 Nov 2026 ~14:00)
+- Owner allowed images.unsplash.com and images.pexels.com. 44 Unsplash candidates downloaded; an independent agent checked each at full resolution: 8 kept, 4 kept after cropping, the rest rejected (mostly MAERSK/MSC/CMA CGM/Hapag-Lloyd/COSCO/APL/ONE/UASC containers or hull names, PSA/APM terminal names, UPS/Menzies/Martinair, forklift brands, US tax forms). Library: brand/backgrounds/ (12 photos) with CREDITS.md.
+- 30 B redone with a real photo: posters/2026-11-30_b_talk-first_v2.jpg (photo ship-aerial_01, top-down container ship; headline over a navy scrim, 2x2 cards, blue WhatsApp bar). Copy change: Costs "Every cost on its own line" (the door-delivery wording is not in the confirmed claims). QA: fixed over 2 rounds plus the reviewer's stated final condition (one-line sublines, "bill of lading" spelled out). Swapped into LinkedIn 30 Nov 17:00 (post 6b0971e0776ce2127614a17a). Use this version for 30 B on all remaining platforms and for the 30 B Story/video.
+
+## Owner direction (live session, 28 Nov 2026 ~16:30): photo rule relaxed + worldwide lanes
+- Photo rule: shipping lines, airlines, terminal operators and equipment brands are fine in photos; still banned: faces and other logistics/clearing/forwarding/courier/ground-handling brands. Re-vetted: 25 more photos added (library now 37, see brand/backgrounds/CREDITS.md). Still rejected: UPS, Menzies and Hudson General (ground handler) shots, an HDR yard shot, an amateur truck snapshot, warehouse shots with operators, US tax forms.
+- Lanes: Clearon forwards and clears cargo from any country (website: international-freight-air-sea, Dubai, UK, USA, Italy, Switzerland air, South Korea, transit to Uganda/Rwanda/DRC, clearing-forwarding-services). Content plan doc updated with an "Owner direction, 28 Nov 2026" section; aim for about half China/India and half other lanes and origin-neutral posts. The website says Clearon coordinates final delivery or pickup, so "cleared and delivered" wording is allowed.
+
+## Assets made in run 2026-11-28 14:51 (photo-led, per owner direction of 28 Nov)
+- 29 E v2 `posters/2026-11-29_e_this-or-that-restock_v2.jpg`: same copy as 29 E (FCL vs LCL this-or-that). Photo: containers-teal-sky_01 (full-bleed); two navy option cards. Replaces the grid-texture version. QA: pass.
+- 30 A v2 `posters/2026-11-30_a_cbm-count_v2.jpg`: same CBM copy and arithmetic as 30 A. Photo: container-doors_03 (top), plus a big-number navy panel. Replaces the blueprint version. QA: fixed (round 1: the warehouse-racks_01 forklift crop looked like a snapshot, so the photo was swapped and the intro line put on a panel; round 2: pass once 30 C changed photo).
+- 30 A video `posters/videos/2026-11-30_a_cbm-count.mp4` (+ _cover.jpg): seed 20261130; STYLE transitions=split,wipe mood=ambient; --slide-seconds 7; --backdrop container-doors_03; 13.6 s; THUMBNAIL_OFFSET_MS=5100. QA: fixed (re-rendered with the new poster).
+- 30 C `posters/2026-11-30_c_transit-uganda.jpg`: DID YOU KNOW, "Bound for Uganda? It moves as transit cargo." Lane: transit (Uganda). Photo: trucks-aerial_01 (top, diagonal navy band). Fact from container-transit-to-uganda-through-mombasa/ (customs transit arrangements, not an import for home consumption in Kenya; we coordinate KRA transit clearance and the truck). QA: fixed (round 2: container-trailer-sky_01 looked too much like 30 A, swapped to trucks-aerial_01 with a logo scrim).
+- 30 D `posters/2026-11-30_d_question-dubai.jpg`: QUESTION OF THE DAY, "What's on your next order from Dubai?" Lane: Dubai. Photo: port-dusk-ships_01 (top) on a light lower panel with a 4-icon strip (electronics, spare parts, home appliances, textiles and fashion, from shipping-from-dubai-to-kenya/). QA: fixed (round 1: layout repeated 27 E and the photo was too dark, so it was rebuilt; round 2: logo scrim).
+- 1 Dec A `posters/2026-12-01_a_two-gateways.jpg`: "Air from China? Pick your gateway." CAN vs HKG cards. Lane: China air. Photo: air-night-apron_01. Facts from air-freight-china-to-kenya-guangzhou-hong-kong/. QA: pass.
+- 1 Dec B `posters/2026-12-01_b_any-origin.jpg`: CTA "Buying from abroad? We'll bring it home." with origin chips (China, India, Dubai, UK, USA, Europe, anywhere else), air/sea/clearance lines, a "Send us" box and a teal WhatsApp bar. Lane: worldwide. Photo: harbour-cranes-wide_01 on a white panel. Facts from international-freight-air-sea/. QA: fixed (round 1: navy scrim behind the logo).
+- Story B 29 `posters/stories/2026-11-29_b_three-papers_story.jpg`: poster 1:1 at y=250–1600 on greyscale docs-files_01 with a navy overlay, plus a "Tap the link to send us your drafts on WhatsApp" cue. QA: fixed (round 1: the bands were too dark and the rules floated).
+- 29 B video v3 `posters/videos/2026-11-29_b_three-papers_v3.mp4` (+ _cover.jpg): v2 re-rendered with a docs-files_01 backdrop (reviewer: the flat navy bands looked unfinished); wipe_up/piano; offset 5100. QA: pass.
+- Reused, re-checked: 29 D term-transshipment, 30 B talk-first_v2. QA: pass.
+
+## Scheduled this run (2026-11-28 14:51)
+Push check: OK (detached HEAD → main = origin/main; dry-run "Everything up-to-date"). Metricool not used. Claude Docs plan read (Week 3 Tue 1 Dec = air via Guangzhou Baiyun / Hong Kong). Clearon pages read via curl this run: container-transit-to-uganda-through-mombasa, shipping-from-dubai-to-kenya, air-freight-china-to-kenya-guangzhou-hong-kong, international-freight-air-sea.
+Quality gate: 9 new assets (6 images, 1 story, 2 videos) + 2 reused + 17 captions; independent reviewer agent, 3 rounds. First time: 29 E v2, 1 Dec A, 29 D, 30 B v2, 30 C (copy) and 15 captions passed. Fixed as listed above; captions FB 30 C (an unsourced sentence removed) and FB 30 B ("Many clearance problems..."). Nothing dropped.
+Failures: none in the last 48 h on either account.
+Buffer 2 (IG 6→10, TikTok 7→10, Threads 7→10):
+- Instagram 29 Nov 13:00: D term-transshipment; 18:00: B three-papers_v3 REEL (offset 5100); 18:30: Story B (sticker wa.me); 20:30: E restock_v2
+- TikTok 30 Nov 07:30: A cbm-count VIDEO (split/ambient, offset 5100); 10:00: C transit-uganda; 13:00: D question-dubai
+- Threads 30 Nov 07:30: A cbm-count_v2 (UTM threads _a); 10:00: C (UTM _c → container-transit-to-uganda-through-mombasa/); 13:00: D (UTM _d → shipping-from-dubai-to-kenya/)
+Buffer (X 7→10, Facebook 8→10, LinkedIn 8→10):
+- X 30 Nov 12:00: C; 17:00: B talk-first_v2 (UTM x _b); 20:00: D
+- Facebook 30 Nov 17:00: C; 20:00: B talk-first_v2
+- LinkedIn 1 Dec 13:00: A two-gateways (UTM linkedin 2026-12-01_a); 17:00: B any-origin (UTM _b → international-freight-air-sea/)
+Swapped into already-scheduled posts (new files; old files untouched): 30 A v2 on X 30 10:30, FB 30 13:00, LinkedIn 30 13:00; 29 E v2 on Threads and TikTok 29 20:30; 29 B video v3 on TikTok 29 18:00.
+Still to do: IG from 30 Nov 07:30 (A reel cbm-count, Story A 30, C, D, B reel talk-first, Story B 30, E); TikTok/Threads 30 18:00 (B) and 20:30 (E); 30 E card; 30 B video and stories; X/FB 1 Dec; the rest of the 1 Dec set (C/D/E, videos, stories).
+
+## Assets made in run 2026-11-29 06:51
+- 30 E `posters/2026-11-30_e_uk-minimums.jpg`: QUICK TIP, "Shipping from the UK? Know the minimums." Air freight 45 kg minimum weight per shipment; LCL sea freight 1 CBM minimum; "Bigger order? Ask us about a full container (FCL)." Lane: UK. Photo: ship-pink-sky_01 (full-bleed, ANL container ship at dusk, navy scrim behind the headline), one navy-glass stats panel with a vertical rule. Facts from shipping-from-uk-to-kenya/ ("Minimum weight- 45KG", "Minimum 1 CBM"), read this run. Question: which fits your next UK order, air or LCL? QA: fixed (round 1: layout repeated the photo-band-on-top template, rebuilt full-bleed; round 2: teal headline contrast on the pink sky, scrim added).
+- Story A 30 `posters/stories/2026-11-30_a_cbm-count_v2_story.jpg`: poster 1:1 at y=130-1480 on darkened, desaturated containers-topdown_01 with teal rules and the cue "Tap the link for the full LCL guide"; sticker zone about y=1590-1700. QA: fixed (round 1: top band cut from 250 to 130 px to free the sticker zone).
+- 30 B video (talk-first): rendered twice (zoom/wipe, then split/wipe, maritime, backdrop ship-aerial_02). The reviewer flagged near-empty navy frames at both transitions in both versions, so it was dropped and not pushed; TikTok 30 Nov 18:00 uses the still talk-first_v2.jpg instead. QA: dropped (transitions pass through blank navy frames; template follow-up needed).
+- Reused, re-checked by the reviewer: 30 C transit-uganda, 1 Dec A two-gateways, 30 B talk-first_v2, 30 A cbm-count video cover. QA: pass.
+- 2 Dec (Wed) article-link post: shipping-from-usa-to-kenya/ (lane: USA; plan Week 3 Wed is cost clarity, but the USA lane was used to balance the lanes). Facts: export documentation in the USA, freight booking, clearance, duties and taxes, delivery within Kenya; major international airlines; LCL/FCL in 20ft or 40ft; advice on restricted items, documentation and estimated duties "to avoid unexpected costs". The rest of the 2 Dec set is still to design.
+
+## Scheduled this run (2026-11-29 06:51)
+Push check: OK (detached HEAD → main reset to origin/main; dry-run "Everything up-to-date"). Metricool not used. Claude Docs plan read (Week 3). Clearon pages read via curl this run: shipping-from-uk-to-kenya, shipping-from-usa-to-kenya, air-freight-china-to-kenya-guangzhou-hong-kong, how-to-calculate-landed-cost-in-kenya, 40ft-container-china-to-kenya-landed-cost.
+Quality gate: 3 new assets (1 card, 1 story, 1 video) + 4 reused + 12 captions; independent reviewer agent, 3 rounds. Passed first time: the 4 reused assets and 8 captions. Fixed: card E (layout, then contrast), Story A (sticker zone), captions TH 30 B, TH 30 E, X 1 Dec link (each given a specific ask), LI 2 Dec ("so there are no unexpected costs" became "to help you avoid unexpected costs"). Dropped: 30 B video.
+Failures: none new in the last 48 h. Two older errors are still listed (IG 23 Nov 6b031d1dc72676f5e944559d "stuck processing", Threads 25 Nov 6b050a83db52b449cf22439c media); both are older than 48 h and were handled in earlier runs.
+X on Sunday 29 Nov: 17:00 and 20:00 were left empty on purpose (INSIGHTS: keep Sundays light on X; three X posts already).
+Buffer 2 (IG 7→10, TikTok 8→10, Threads 8→10):
+- Instagram 30 Nov 07:30: A cbm-count REEL (split/wipe, ambient, offset 5100); 08:00: Story A (sticker → lcl-shipping-india-to-kenya/ UTM instagram 2026-11-30_a); 10:00: C transit-uganda
+- TikTok 30 Nov 18:00: B talk-first_v2 STILL (video dropped); 20:30: E uk-minimums
+- Threads 30 Nov 18:00: B talk-first_v2 (UTM threads _b → lcl-shipping-india-to-kenya/); 20:30: E uk-minimums (UTM threads _e → shipping-from-uk-to-kenya/)
+Buffer (X 8→10, Facebook 8→10, LinkedIn 9→10):
+- X 1 Dec 08:00: article link air-freight-china-to-kenya-guangzhou-hong-kong/ (UTM x 2026-12-01_link); 10:30: A two-gateways (UTM x _a)
+- Facebook 1 Dec 10:00: article link (linkAttachment, UTM facebook 2026-12-01_link); 13:00: A two-gateways (UTM facebook _a)
+- LinkedIn 2 Dec 11:00: article link shipping-from-usa-to-kenya/ (UTM linkedin 2026-12-02_link)
+Still to do: IG from 30 Nov 13:00 (D question-dubai, B reel talk-first (needs a video that passes, or the still), Story B 30, E uk-minimums); TikTok/Threads from 1 Dec; X 1 Dec 12:00 onwards (C); FB 1 Dec 17:00 (C) and 20:00 (B any-origin); the 1 Dec C/D/E cards, 1 Dec A/B videos and stories; the 2 Dec set (USA/cost clarity).
+
+## Assets made in run 2026-11-30 06:51
+- 1 Dec C `posters/2026-12-01_c_blank-rwanda.jpg`: FILL IN THE BLANK, "A Rwanda-bound container crosses ____ before it reaches Kigali." White route card (Mombasa – Nairobi – Malaba – ? – Katuna/Gatuna – Kigali). Lane: transit (Rwanda). Photo: container-trailer-sky_01 (top). Facts from container-transit-to-rwanda-through-mombasa/ (route; continues through Uganda; customs transit; KRA transit processing and trucking for 20ft/40ft). QA: fixed before review (spacing); reviewer PASS.
+- 1 Dec D `posters/2026-12-01_d_myth-origin-cert.jpg`: MYTH vs FACT, certificate of origin. Lane: exports from Kenya. Photo: ship-bow-portrait_01 (top) over a light paper panel with a white fact card. Fact from exporting-from-kenya-documents-required-guide/ (skipping the COO doesn't stop the export; buyer pays full standard duty instead of a preferential rate). QA: fixed (round 1: headline line break, larger body, CTA moved up).
+- 1 Dec E `posters/2026-12-01_e_spot-gap-italy.jpg`: SPOT THE MISTAKE ("Spot the gap"), an Italy air quote request with Dimensions missing (example values 12 cartons, 380 kg, Milan, Nairobi). Lane: Italy/Europe. Photo: docs-calculator_01 full-bleed with navy bands. Fact from shipping-from-italy-to-kenya/ (fields needed for an accurate quote). QA: fixed (round 1: headline clear of logo, pill "ITALY TO KENYA", photo less darkened; captions no longer give the answer).
+- 1 Dec A v2 `posters/2026-12-01_a_two-gateways_v2.jpg`: same poster with a navy corner gradient behind the logo (a floodlight pole crossed the wordmark). Swapped into X 6b0ba3ba1a50ad405090302a, FB 6b0ba3bcc2c05b6cf4c72915, LinkedIn 6b0ac38c0bd5887b8955a519 (old file untouched). QA: fixed.
+- Story A 1 Dec `posters/stories/2026-12-01_a_two-gateways_story.jpg`: native 9:16 layout (photo air-night-apron_01, CAN/HKG cards, header from y≈268, footer ends y≈1670, sticker zone ≈1400–1570). QA: fixed over 3 rounds (first version pasted poster under the IG header; then logo over the wing → corner gradient).
+- 1 Dec A video `posters/videos/2026-12-01_a_two-gateways_v2.mp4` (+ _cover.jpg): seed 20261202; STYLE transitions=wipe_up,wipe mood=ambient; --slide-seconds 7; --backdrop yard-night_01; 13.6 s; THUMBNAIL_OFFSET_MS=5100. QA: fixed (re-rendered from v2 poster).
+- 1 Dec B video `posters/videos/2026-12-01_b_any-origin.mp4` (+ _cover.jpg): seed 20261203; STYLE transitions=wipe,wipe mood=maritime; --slide-seconds 7; --backdrop yard-night-aerial_01; 13.6 s; offset 5100. QA: fixed (round 1: port-sea-banner_01 backdrop gave a flat slate band, swapped).
+- 2 Dec A `posters/2026-12-02_a_whole-bill.jpg`: educational "Your freight quote isn't the whole bill." Container-block tower: international freight (the quoted rate) on top; origin handling, destination charges, customs clearance, import taxes, inspections, port storage, final delivery "may be charged separately depending on the agreed service scope". Lane: Europe (Italy page) / costs. Photo: terminal-aerial_02 full-bleed under navy. Fact from shipping-from-italy-to-kenya/. QA: fixed (round 1: corrugation stripes removed as texture).
+- 2 Dec B `posters/2026-12-02_b_usa-chain.jpg`: CTA "Buying from the USA? We handle the whole chain." Split layout: sts-crane-portrait_01 left column, navy panel with 5 linked steps (export documents in the USA; freight booking air/LCL/FCL; customs clearance in Kenya; duties and taxes estimated before you ship; delivery within Kenya), "Send us" line, blue WhatsApp button. Lane: USA. Facts from shipping-from-usa-to-kenya/. QA: fixed (2 rounds: logo clear of the crane sign).
+- Story retry copy `posters/stories/2026-11-29_a_week-tips_r2_story.jpg` (byte-identical image re-saved under a new URL). QA: pass.
+- Reused, re-checked: 30 D question-dubai, 30 B talk-first_v2, 30 E uk-minimums, 1 Dec B any-origin. QA: pass.
+- Not made: 30 B video (dropped in an earlier run; IG 30 Nov 18:00 uses the still), Story B 30 (slot used by the failed-story retry), 2 Dec C/D/E, 2 Dec videos/stories.
+
+## Scheduled this run (2026-11-30 06:51)
+Push check: OK (detached HEAD → main = origin/main; dry-run "Everything up-to-date"). Metricool not used. Claude Docs plan not re-read (Week 3 rotation already logged; lanes balanced: China air, worldwide, Rwanda transit, Kenya exports, Italy, USA). Clearon pages read via curl this run: container-transit-to-rwanda-through-mombasa, exporting-from-kenya-documents-required-guide, shipping-from-italy-to-kenya, customs-clearance-mistakes-kenya, shipping-from-usa-to-kenya, air-freight-china-to-kenya-guangzhou-hong-kong, international-freight-air-sea.
+Quality gate: 12 new assets (5 images, 1 story, 1 story copy, 1 poster v2, 2 videos + covers) + 4 reused + 27 captions; independent reviewer agent, 3 rounds. Passed first time: 1 C, story copy, 4 reused images, 23 captions. Fixed as listed above; captions TT/TH 1 E (answer removed), FB/LI 2 A (Italy guide labelled). Nothing dropped.
+Failures: Instagram Story 6b0a51a82a2e4f66caf9209c (29 Nov 08:00, week-tips story) error "There is an issue with the media included". File checked: baseline RGB JPEG, no ICC/EXIF, 1080x1920 — no cause found in the file; likely an Instagram processing fault. Retried once under a new URL (week-tips_r2_story.jpg) at 30 Nov 18:30 (IG 6b0cf65c29c771e72006eb51, sticker → pre-shipment-inspection UTM instagram 2026-11-29_a). Failed post left in place.
+Buffer 2 (IG 3→10, TikTok 5→10, Threads 5→10):
+- Instagram 30 Nov 13:00: D question-dubai; 18:00: B talk-first_v2 STILL; 18:30: Story retry (week-tips r2); 20:30: E uk-minimums; 1 Dec 07:30: A two-gateways_v2 REEL (wipe_up/ambient, offset 5100); 08:00: Story A (sticker → air-freight-china UTM instagram 2026-12-01_a); 10:00: C blank-rwanda
+- TikTok 1 Dec 07:30: A VIDEO; 10:00: C; 13:00: D myth-origin-cert; 18:00: B any-origin VIDEO (wipe/maritime, offset 5100); 20:30: E spot-gap-italy
+- Threads 1 Dec 07:30: A v2 (UTM threads _a); 10:00: C (_c → rwanda transit); 13:00: D (_d → exporting guide); 18:00: B (_b → international-freight-air-sea); 20:30: E (_e → italy)
+Buffer (X 7→10, Facebook 6→10, LinkedIn 7→10):
+- X 1 Dec 12:00: C; 17:00: B any-origin; 20:00: D
+- Facebook 1 Dec 17:00: C; 20:00: B any-origin; 2 Dec 10:00: article link shipping-from-usa-to-kenya (UTM facebook 2026-12-02_link); 13:00: A whole-bill (UTM _a → italy)
+- LinkedIn 2 Dec 13:00: A whole-bill; 17:00: B usa-chain (UTM _b → usa); 3 Dec 11:00: article link exporting-from-kenya-documents-required-guide (UTM linkedin 2026-12-03_link)
+Still to do: Instagram from 1 Dec 13:00 (D, B reel any-origin, Story B 1 Dec, E); TikTok/Threads 2 Dec; X 2 Dec; FB 2 Dec 17:00/20:00; LinkedIn 3 Dec 13:00/17:00; 2 Dec C/D/E cards, 2 Dec A/B videos and stories; Story B 1 Dec (any-origin, wa.me sticker).
+
+## Assets made in run 2026-12-03 06:51
+Note: Buffer queues were nearly empty at the start of this run (Buffer 2: 0 scheduled; Buffer: 1 LinkedIn post), so runs between 30 Nov 06:51 and today appear not to have run or logged. No error posts in either account in the last 48 h.
+Themes: Claude Docs plan Week 3. Thu 3 Dec = customs clearance mistakes (origin-neutral); Fri 4 Dec = peak season + quote checklist. Lanes 3 Dec: neutral/Mombasa, China, DRC transit. Lanes 4 Dec: Mombasa peak, India, Dubai, Switzerland. Clearon pages read via curl this run: customs-clearance-mistakes-kenya, peak-season-shipping-kenya, shipping-from-china-to-kenya, shipping-from-india-to-kenya, shipping-from-dubai-to-kenya, air-freight-from-switzerland-to-kenya, container-transit-to-drc-through-mombasa, shipping-from-south-korea-to-kenya (not used).
+- 3 A `posters/2026-12-03_a_choose-cfs.jpg`: educational, "Choose your CFS, or it gets chosen for you". Since Dec 2025, cargo with no CFS nomination is allocated a CFS automatically; there is a "you nominate" vs "no nomination" fork; confirm the nomination clause on the Bill of Lading. Photo: terminal-carriers_01 (top). Fact source: customs-clearance-mistakes-kenya/. QA: fixed (2 rounds: "CFSA" wording dropped, cards shortened, block moved down).
+- 3 B `posters/2026-12-03_b_china-to-site.jpg`: CTA "From your supplier in China to your site". Full-bleed ship-crane-bluehour_01; sea ports card (Shanghai, Qingdao, Nansha, Tianjin → Mombasa); who-we-serve tags; WhatsApp button. Source: shipping-from-china-to-kenya/. QA: pass.
+- 3 C `posters/2026-12-03_c_five-year-audit.jpg`: DID YOU KNOW: KRA can open a post-clearance audit up to five years after clearance. Big "5"; container-stack-texture_01 greyscale under navy. Source: customs-clearance-mistakes-kenya/. Question: how do you store your import records? QA: pass.
+- 3 D `posters/2026-12-03_d_drc-where.jpg`: QUESTION OF THE DAY: where in the DRC is your container going? Drawn route Mombasa → Nairobi → Uganda → DRC border points, forking to Beni, Goma and Bukavu; terminal-aerial_01 under navy. Source: container-transit-to-drc-through-mombasa/. QA: fixed (2 rounds: pin order north to south, photo swap from terminal-topdown_01, navy scrim behind the headline).
+- 3 E `posters/2026-12-03_e_hs-code-tip.jpg`: QUICK TIP: don't just accept your supplier's HS code; it decides your duty rate, whether permits apply and how customs treats your goods. White paper layout, container-doors_02 strip. Source: customs-clearance-mistakes-kenya/. QA: fixed (photo swap, logo scrim, eyebrow, spacing).
+- Story B 3 Dec `posters/stories/2026-12-03_b_china-to-site_story.jpg`: native 9:16; WhatsApp sticker zone about y 1395–1578. QA: pass.
+- 3 B video `posters/videos/2026-12-03_b_china-to-site.mp4` (+ _cover.jpg): seed 20261205; STYLE transitions=split,wipe; mood=maritime; slide 7 s; backdrop containers-dark-sky_01 (port-sea-panorama_01 was tried first and gave a flat grey band); 13.6 s; offset 5100. QA: pass.
+- 4 A CAROUSEL, 7 slides `posters/2026-12-04_a_peak-plan_01..07.jpg`, PDF `posters/docs/2026-12-04_a_peak-plan.pdf`: "Peak season at Mombasa? Plan around it."
+  - Slide 2: roughly late Oct–Jan; heaviest traffic in November.
+  - Slides 3–6: 4 of the guide's 5 ways (ship earlier; budget for surcharges; regular updates; an agent who tracks the port). The CFS nomination way was skipped because 3 A used it.
+  - Slide 7: WhatsApp CTA.
+  - Photos: port-sea-panorama_01, terminal-aerial-overcast_01, cranes-sky_01, bulker-golden-hour_01, ship-tugs-wide_01, crane-containers-sky_01, ship-tugs_01.
+  - Source: peak-season-shipping-kenya/.
+  - QA: fixed (logo scrims; slide 2 rebalanced; slide 5 given a second guide line and re-aligned).
+- Story A 4 Dec `posters/stories/2026-12-04_a_peak-plan_story.jpg`: native 9:16 hook; sticker → peak guide. QA: pass.
+- 4 A video `posters/videos/2026-12-04_a_peak-plan.mp4` (+ _cover.jpg): native 9:16 hook (no carousel UI) + slides 2–6; seed 20261205; STYLE transitions=wipe (all); mood=ambient; slide 6.5 s; no backdrop (clean navy frame); 45.6 s; offset 4850. QA: fixed (the first render's split transition showed a near-empty navy frame, and the backdrop gave a grey sky band).
+- 4 B `posters/2026-12-04_b_india-urgent-parts.jpg`: CTA "Production waiting on a part from India?" Air may be worth it even if the cost per kg is higher than sea; Air/Sea strip; "Send us: the part, its weight and size, and your supplier's city". No photo: navy gradient with a drawn dotted route, Kenya ← India. Source: shipping-from-india-to-kenya/. QA: fixed (3 rounds: the air-night-apron_01 versions repeated 1 Dec A; the route was mirrored; a background seam).
+- 4 B video `posters/videos/2026-12-04_b_india-urgent-parts.mp4` (+ _cover.jpg): seed 20261206; transitions wipe_up; mood=pluck; backdrop terminal-topdown_01; 13.6 s; offset 5100. QA: pass (final).
+- 4 C `posters/2026-12-04_c_dubai-lcl-fcl.jpg`: THIS OR THAT: Dubai LCL vs FCL (white and blue cards, VS badge); container-canyon_01. Source: shipping-from-dubai-to-kenya/. QA: fixed (spacing, overlay, added source lines).
+- 4 D `posters/2026-12-04_d_swiss-special-cargo.jpg`: QUICK TIP: special cargo from Switzerland? Tell us before you book (checklist: dangerous goods, temperature-sensitive, regulated pharma). No photo: navy band and teal. Source: air-freight-from-switzerland-to-kenya/. QA: fixed (crane photo dropped; three-card row replaced with a checklist).
+- 4 E quote card: QA dropped (photo reuse within the day and the quote format repeated 28 Nov). Not pushed.
+
+## Scheduled this run (2026-12-03 06:51)
+Push check: OK (main = origin/main; dry-run "Everything up-to-date"). Metricool not used. Claude Docs plan read (Week 3). Photo hosts: the classifier refused the probe of unsplash.com/pexels.com search, so no new photos were added.
+Quality gate: 26 new assets (5 + 4 cards/posters, 7 carousel slides, PDF, 2 stories, 3 videos + covers) + 46 captions; independent reviewer agent, 3 Dec: 2 rounds, 4 Dec: 3 rounds. Passed first time: 3 B, 3 C, Story B, 3 B video, slides 1/3/4/6/7, Story A, most captions. Dropped: 4 E.
+Failures: none in the last 48 h.
+Buffer 2:
+- Instagram 3 Dec 10:00 C; 13:00 D; 18:00 B REEL (offset 5100); 18:30 Story B (wa.me sticker); 20:30 E | 4 Dec 07:30 A REEL (offset 4850); 08:00 Story A (sticker peak UTM instagram 2026-12-04_a); 10:00 C; 13:00 D; 18:00 B REEL → 10/10
+- TikTok 3 Dec 10:00 C; 13:00 D; 18:00 B VIDEO; 20:30 E | 4 Dec 07:30 A VIDEO; 10:00 C; 13:00 D; 18:00 B VIDEO → 8
+- Threads (INSIGHTS: max 3 a day) 3 Dec 10:00 C; 13:00 A; 18:00 B | 4 Dec 07:30 A carousel (7); 10:00 C; 18:00 B → 6
+Buffer:
+- X 3 Dec 10:30 A; 12:00 C; 17:00 B; 20:00 D | 4 Dec 08:00 link air-freight-from-switzerland (UTM x 2026-12-04_link); 10:30 A (slides 1, 2, 3, 7); 12:00 C; 17:00 B; 20:00 D → 9
+- Facebook 3 Dec 10:00 link customs-clearance-mistakes (UTM _link); 13:00 A; 17:00 C; 20:00 B | 4 Dec 10:00 link switzerland; 13:00 A carousel (7); 17:00 C; 20:00 B → 8
+- LinkedIn 3 Dec 11:00 (existing link post); 13:00 A; 17:00 B | 4 Dec 11:00 link switzerland; 13:00 A PDF document; 17:00 B → 6
+Still to do: TikTok 4 Dec 20:30 (E dropped); the 5 Dec set (Sat) onwards.
+

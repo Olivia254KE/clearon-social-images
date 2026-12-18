@@ -3,7 +3,9 @@
 
   python3 tools/publish.py captions            # caption checks (qa_check.py) for every post in posts.json
   python3 tools/publish.py push                # commit + push posters/, then confirm every file's raw URL is 200
-  python3 tools/publish.py schedule [--dry-run] [--via api|mcp]
+  python3 tools/publish.py schedule [--dry-run] [--via api|mcp] [--held]
+      Schedules only what fits under each channel's 10-post cap (counts from a fresh plan.json); the rest is
+      saved to held.json in the repo. --held (evening check, after plan.py) schedules the posts in held.json.
   python3 tools/publish.py apitest             # one-off: checks the Buffer API keys by saving a draft per account
 
 posts.json (in the work folder, CLEARON_WORK) is the single source for the run's posts. A list of:
@@ -62,6 +64,8 @@ def cmd_captions(_):
                 c['link'] = p['link']
         if p.get('fact_source'):
             c['fact_source'] = p['fact_source']
+        if p.get('images') and not p.get('story'):
+            c['alts'] = [i.get('alt', '') for i in p['images']]
         caps.append(c)
     path = os.path.join(WORK, 'captions.json')
     save_json(path, caps)
@@ -72,11 +76,13 @@ def cmd_captions(_):
 
 
 # ---------------- push ----------------
-ALLOWED = ['posters', 'brand', 'tools', 'LOG.md', 'INSIGHTS.md', 'CLAUDE.md']
+ALLOWED = ['posters', 'brand', 'tools', 'docs', 'LOG.md', 'LOG_ARCHIVE.md', 'INSIGHTS.md', 'CLAUDE.md', 'held.json']
 
 
 def cmd_push(a):
-    run('git add ' + ' '.join(x for x in ALLOWED if os.path.exists(os.path.join(REPO, x))))
+    run('git add -A -- ' + ' '.join(x for x in ALLOWED if os.path.exists(os.path.join(REPO, x))
+                                     or run(['git', 'ls-files', x], check=False).stdout.strip())
+        + " ':!tools/__pycache__'")
     if run('git diff --cached --quiet', check=False).returncode != 0:
         run(['git', 'commit', '-qm', a.message or f'Autopilot assets {now_eat():%Y-%m-%d %H:%M}'])
     for attempt in (1, 2):
@@ -114,7 +120,7 @@ def build_input(p, via):
     for im in p.get('images', []):
         assets.append({'image': {'url': RAW + im['path'], 'metadata': {'altText': im.get('alt', '')}}})
     if p.get('video'):
-        off = (vids.get(p['video']) or {}).get('offset')
+        off = p.get('video_offset', (vids.get(p['video']) or {}).get('offset'))
         if off is None:
             raise ValueError(f'No thumbnail offset recorded for {p["video"]} (make it with build.py video)')
         assets.append({'video': {'url': RAW + p['video'], 'metadata': {'thumbnailOffset': int(off)}}})
@@ -212,8 +218,55 @@ def create_api(acct, inp):
     return None, 'asset still processing after retries'
 
 
+def split_by_room(posts):
+    """Posts that fit under each channel's 10-post cap (plan.json counts, soonest first), and the rest."""
+    plan = load_json(os.path.join(WORK, 'plan.json'))
+    if not plan or (now_eat() - parse_dt(plan['generated'])).total_seconds() > 3 * 3600:
+        sys.exit('plan.json is missing or over 3 h old: run plan.py first (the cap check needs fresh counts).')
+    room = {ch: MAX_PER_CHANNEL - n for ch, n in plan['counts'].items()}
+    fit, held = [], []
+    for p in sorted(posts, key=lambda p: p['due']):
+        if room.get(p['channel'], 0) > 0:
+            room[p['channel']] -= 1
+            fit.append(p)
+        else:
+            held.append(p)
+    return fit, held
+
+
+def save_held(held):
+    """held.json lives in the repo so the 20:51 run (a fresh container) can schedule it without rebuilding."""
+    vids = load_json(VIDEOS, {})
+    for h in held:
+        if h.get('video') and 'video_offset' not in h:
+            off = (vids.get(h['video']) or {}).get('offset')
+            if off is not None:
+                h['video_offset'] = int(off)
+    if held:
+        save_json(HELD, held)
+    elif os.path.exists(HELD):
+        os.remove(HELD)
+
+
 def cmd_schedule(a):
-    posts = load_posts()
+    if a.held:
+        waiting = load_json(HELD, [])
+        posts = [h for h in waiting if parse_dt(h['due']) > now_eat() + timedelta(minutes=10)]
+        for h in waiting:
+            if h not in posts:
+                print('EXPIRED (slot passed before there was room):', h['channel'], h['due'], h.get('label', ''))
+        if not posts:
+            save_held([]); print('No held posts to schedule.'); return
+        print(f'{len(posts)} held posts loaded from held.json')
+    else:
+        posts = load_posts()
+    if not a.ignore_cap:
+        posts, held = split_by_room(posts)
+        if not a.dry_run:
+            save_held(held)
+        if held:
+            print(f'HELD {len(held)} (channel at 10 posts; saved to held.json, commit it): '
+                  + '; '.join(f"{h['channel']} {h['due']} {h.get('label', '')}" for h in held))
     via = a.via or ('api' if all(have_api(x) for x in ACCOUNTS) else 'mcp')
     inputs = []
     for p in posts:
@@ -274,6 +327,8 @@ def main():
     pp = sub.add_parser('push'); pp.add_argument('--message')
     ps = sub.add_parser('schedule'); ps.add_argument('--dry-run', action='store_true')
     ps.add_argument('--via', choices=['api', 'mcp'])
+    ps.add_argument('--held', action='store_true', help='schedule the posts waiting in held.json (evening check)')
+    ps.add_argument('--ignore-cap', action='store_true', help='skip the 10-post cap check (not normally needed)')
     a = ap.parse_args()
     {'captions': cmd_captions, 'push': cmd_push, 'schedule': cmd_schedule, 'apitest': cmd_apitest}[a.cmd](a)
 

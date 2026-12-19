@@ -603,3 +603,52 @@ Held posts from the 18 Dec main run: 3 of 6 scheduled now (IG 18:00 B Reel and 2
 - instagram 2026-12-19T08:00 19 Story A: 6b2572dc81f4f96425dc7aa2
 - instagram 2026-12-19T18:30 19 Story B: 6b2572dde7c97fdf6b25bdc2
 - Evening check 18 Dec: scheduled 3 held 19 Dec Stories (IG A, IG B, FB B); nothing still held.
+
+### Scheduled by publish.py (2026-12-19 07:07 EAT)
+- instagram 2026-12-20T07:30 20 A: 6b260300d0c4ec9f2a36155f
+- threads 2026-12-20T07:30 20 A: 6b260301d0c4ec9f2a361560
+- tiktok 2026-12-20T07:30 20 A: 6b2603014d1fecd24a854d72
+- instagram 2026-12-20T10:00 20 C: 6b26030287352906befbc954
+- threads 2026-12-20T10:00 20 C: 6b260302a35e6e409d9c82f8
+- tiktok 2026-12-20T10:00 20 C: 6b260302d0c4ec9f2a361565
+- instagram 2026-12-20T13:00 20 D: 6b260303d0c4ec9f2a361566
+- tiktok 2026-12-20T13:00 20 D: 6b26030326775268ff264e88
+- threads 2026-12-20T18:00 20 B: 6b260304d0c4ec9f2a361567
+- tiktok 2026-12-20T18:00 20 B: 6b2603054d1fecd24a854db1
+- tiktok 2026-12-20T20:30 20 E: 6b260305d0c4ec9f2a36156b
+- x 2026-12-20T08:00 20 link (MCP): 6b26032d4d1fecd24a855c98
+- facebook 2026-12-20T10:00 20 link (MCP): 6b26032fa35e6e409d9c89dd
+- x 2026-12-20T10:30 20 A (MCP): 6b260330d0c4ec9f2a361b28
+- linkedin 2026-12-20T11:00 20 link (MCP): 6b26033126775268ff265a9a
+- x 2026-12-20T12:00 20 C (MCP): 6b26033187352906befbd40d
+- facebook 2026-12-20T13:00 20 A (MCP): 6b2603324d1fecd24a855ca2
+- linkedin 2026-12-20T13:00 20 A PDF (MCP): 6b2603504d1fecd24a85629d
+- facebook 2026-12-20T17:00 20 C (MCP): 6b260350d0c4ec9f2a36250b
+- linkedin 2026-12-20T17:00 20 B (MCP): 6b260351b69b913abb9e6424
+- x 2026-12-20T17:00 20 B (MCP): 6b26035126775268ff2664dd
+- facebook 2026-12-20T20:00 20 B (MCP): 6b260352b69b913abb9e6427
+- x 2026-12-20T20:00 20 D (MCP): 6b260352a35e6e409d9c8c43
+Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG 08:00 Story A, IG 18:30 Story B, FB 08:00 Story A, FB 18:30 Story B (held.json).
+
+## 2026-12-20 (Sun) set, built in the 19 Dec main run
+- 20 A SUNDAY RECAP CAROUSEL, 7 slides `posters/2026-12-20_a_week-tips_01..07.jpg`, PDF `posters/docs/2026-12-20_a_week-tips.pdf`. Hook: full-bleed port-aerial-berth_01 under navy, day-tab list panel (MON machinery from China / TUE tiles from India / THU furniture from China / FRI goods from the UK / SAT steel from India). Tip slides: navy, Mon–Sat day-tab strip with the source day lit, headline, white icon card, teal NEXT STEP arrow line, source line. Slide 7 teal-to-navy WhatsApp CTA. Tips as first posted: 14 A machine-incentive, 15 A tile-certificate, 17 A furniture-packing, 18 C uk-myth, 19 B steel-lines (same sources). Tracked link: importing-furniture-from-china-to-kenya. QA: fixed (r1 hook too close to 13 Dec + DO THIS box repeat + dead space → new hook and NEXT STEP line; r2 headline contrast → navy band behind headline, r3 self-checked).
+- Story A `posters/stories/2026-12-20_a_week-tips_story.jpg` (native 9:16 hook; IG sticker → furniture page UTM instagram 2026-12-20_a). QA: fixed (r1 sticker zone, r2 contrast + scrim seam; r3 self-checked).
+- 20 A video `posters/videos/2026-12-20_a_week-tips.mp4` (+ _cover.jpg): Story A hook + chrome-free tip slides 2–6; seed 20261221; wipe; maritime; 7 s; 48.6 s; offset 5100; headline "5 tips from this week". QA: fixed (carousel UI removed; re-rendered).
+- 20 B `posters/2026-12-20_b_italy-mode.jpg`: CTA "From Italy: one part or a full container?": machine-shop_01 photo top, two radio tiles on navy (AIR: one spare part needed now, min 45 kg, chargeable weight / FCL: container-load, sale date weeks away, 20ft or 40ft), ask: cargo description, Incoterm (EXW, FCA or FOB), weight and dimensions. Lane: Europe/Italy. Source: italy-to-kenya-freight-guide-air-fcl/. QA: fixed (r1 logo seam, dead space, template too close to 18/19 B → new layout).
+- Story B `posters/stories/2026-12-20_b_italy-mode_story.jpg` (IG sticker → wa.me). QA: fixed (r1 sticker zone, one background).
+- 20 B video `posters/videos/2026-12-20_b_italy-mode.mp4` (+ _cover.jpg): seed 20261222; wipe_up; piano; 7 s; 13.6 s; offset 5100; headline "Shipping from Italy?". QA: fixed (re-rendered from B r1).
+- 20 C `posters/2026-12-20_c_bag-ban.jpg`: QUICK TIP "Check every plastic bag before you order" (packaging from India): plastic carrier bags and flat bags for household and commercial packaging banned since 28 Aug 2017; industrial primary-packaging flat bags exempt only on conditions, NEMA clearance. Device: red no-entry roundel over warehouse-cartons_01. Source: importing-packaging-materials-from-india-to-kenya/. Lane: India. QA: pass.
+- 20 D `posters/2026-12-20_d_sealed-route.jpg`: DID YOU KNOW "The inspector seals the container" (sanitary ware from China): PVoC Route A, tested and physically inspected; containerised cargo from China sealed by the PVoC contractor, seal and container numbers on the certificate. Device: sanitary-ware_01 left rail, CoC card with container/seal number rows. Source: importing-sanitary-ware-from-china-to-kenya/. Lane: China. QA: fixed (r1 eyebrow wrap, spacing).
+- 20 E `posters/2026-12-20_e_cold-chain.jpg`: QUESTION OF THE DAY "Where could your cold chain break?" (flower exports): four chain links greenhouse / packhouse / road to JKIA / aircraft hold; Rose FCMSA: cold chain cannot break at any point. flower-greenhouse_01. Source: exporting-cut-flowers-from-kenya/. Lane: exports. QA: pass.
+- 20 link: shipping-from-china-to-uganda-via-mombasa (transit lane): two legs, KRA customs transit with bond, we handle both; Uganda clearance on the Uganda side. X 08:00, FB 10:00, LinkedIn 11:00.
+- New devices today: day-tab list panel and Mon–Sat strip with NEXT STEP arrow line, side-by-side radio option tiles on navy, red no-entry roundel, CoC card with container/seal rows, four-link cold-chain row.
+
+### Summary (main run 2026-12-19 06:51)
+1. Push check: OK (main = origin/main; dry-run "Everything up-to-date"). Assets pushed to main after the gate (commit a704372); all 18 raw URLs returned 200.
+2. Quality gate: 11 feed images + PDF + 2 Stories + 2 videos + 29 captions; one fresh reviewer agent, 2 rounds plus a self-checked r3 on the recap hook/Story A contrast. Passed first time: C, E, slide 7, captions B/C/D/E/link. Fixed: A hook, tip slides, Story A, A video, B, Story B, B video, D, A captions (see per-asset lines). Dropped: none.
+3. Slots for Sun 20 Dec: 23 scheduled (IG 3, TikTok 5, Threads 3, X 5, FB 4, LinkedIn 3); 6 held for the 20:51 check (IG B Reel, IG E, IG/FB Stories A and B). Sat 19 Dec was already full.
+4. New creative: see device line above. Photos added: none. First Reel and TikTok videos sent through the Buffer API (IG 07:30 A Reel, TikTok A and B): accepted.
+5. Failed posts: none new (7 Dec X and 14 Dec FB Story errors were handled earlier).
+6. Seasonal: none today (Christmas reminder ran 18 Dec; greeting cards due 25 and 26 Dec).
+7. Empty in the next 2 days: Sun 20 Dec only the 6 held posts (cap; the evening check schedules them). Mon 21 Dec is left for the 20 Dec main run (one day ahead only).
+8. Owner action: none new. Still open: photo search hosts unreachable (issue #1).

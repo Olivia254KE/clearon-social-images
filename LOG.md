@@ -609,3 +609,55 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 - instagram 2026-12-20T08:00 20 A Story: 6b26c435425e7504c44c78bf
 - instagram 2026-12-20T18:30 20 B Story: 6b26c435425e7504c44c79b4
 - Evening check 19 Dec: scheduled 6 held posts for 20 Dec (IG 18:00 B, 20:30 E, Stories A/B on IG and FB); none still held.
+
+### Scheduled by publish.py (2026-12-20 07:07 EAT)
+- instagram 2026-12-21T07:30 21 A: 6b275494ba690c34a11bb46c
+- threads 2026-12-21T07:30 21 A: 6b275494c7a6e541bd0bd342
+- tiktok 2026-12-21T07:30 21 A: 6b275495544619e160df78f3
+- instagram 2026-12-21T10:00 21 C: 6b275495425e7504c47ccb83
+- threads 2026-12-21T10:00 21 C: 6b275495425e7504c47ccb84
+- tiktok 2026-12-21T10:00 21 C: 6b2754968853afb10b072b63
+- instagram 2026-12-21T13:00 21 D: 6b275496c7a6e541bd0bd346
+- tiktok 2026-12-21T13:00 21 D: 6b275497cdca2b4c2a5adb27
+- threads 2026-12-21T18:00 21 B: 6b275497ba690c34a11bb4f5
+- tiktok 2026-12-21T18:00 21 B: 6b275498544619e160df795a
+- tiktok 2026-12-21T20:30 21 E: 6b2754998853afb10b072b6c
+- x 2026-12-21T08:00 21 link (MCP): 6b2754b6cdca2b4c2a5ae4fd
+- facebook 2026-12-21T10:00 21 link (MCP): 6b2754b7ba690c34a11bba2c
+- x 2026-12-21T10:30 21 A (MCP): 6b2754b88853afb10b072cf4
+- linkedin 2026-12-21T11:00 21 link (MCP): 6b2754b9c7a6e541bd0bd82b
+- x 2026-12-21T12:00 21 C (MCP): 6b2754b9ba690c34a11bba2f
+- facebook 2026-12-21T13:00 21 A (MCP): 6b2754ba8853afb10b072cf7
+- linkedin 2026-12-21T13:00 21 D PDF (MCP): 6b2754da425e7504c47cdd8a
+- facebook 2026-12-21T17:00 21 C (MCP): 6b2754dac7a6e541bd0be8c4
+- linkedin 2026-12-21T17:00 21 B (MCP): 6b2754da8853afb10b073d29
+- x 2026-12-21T17:00 21 B (MCP): 6b2754db425e7504c47ce0de
+- facebook 2026-12-21T20:00 21 B (MCP): 6b2754dbcdca2b4c2a5aea06
+- x 2026-12-21T20:00 21 D slides 1, 2, 4, 6 (MCP): 6b2754dc8853afb10b073f2f
+Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG 08:00 Story A, IG 18:30 Story B, FB 08:00 Story A, FB 18:30 Story B (held.json).
+
+## 2026-12-21 (Mon) set, built in the 20 Dec main run
+- 21 A `posters/2026-12-21_a_pipe-standards.jpg`: EDUCATIONAL "PVC pipes from China? One standard per pipe type": light paper layout, four printed pipe-marking strips (KS ISO 1452 PVC-U pressure / KS ISO 4427 PE pressure / KS ISO 3633 PVC-U soil & waste inside buildings / KS ISO 4435 PVC-U non-pressure underground drainage), get standards from KEBS before production; containers-msc-stack_01 strip. Lane: China. Source: importing-pvc-pipes-from-china-to-kenya/. QA: fixed (r1 layout too close to 18/19 A + crane photo → rebuilt on paper; r2 pass).
+- Story A `posters/stories/2026-12-21_a_pipe-standards_story.jpg` (native 9:16 paper layout; IG sticker → PVC page UTM instagram 2026-12-21_a). QA: fixed (rebuilt from new A).
+- 21 A video `posters/videos/2026-12-21_a_pipe-standards.mp4` (+ _cover.jpg): seed 20261222; wipe; maritime; 8 s; 14.6 s; offset 5600; headline "PVC pipes from China?". QA: fixed (re-rendered from new A).
+- 21 B `posters/2026-12-21_b_bike-questions.jpg`: CTA "Bicycles from India? Tell us 2 things first": photo top (port-kochi-india_01), teal panel with two white question cards and pill options (new or used: used goods only certified under Route A, full consignment inspection and testing; pedal or electric: e-bikes carry extra battery rules), WhatsApp button. Lane: India. Source: importing-bicycles-from-india-to-kenya/. QA: fixed (r1 logo scrim).
+- Story B `posters/stories/2026-12-21_b_bike-questions_story.jpg` (IG sticker → wa.me). QA: fixed (r1 panel gap, logo scrim).
+- 21 B video `posters/videos/2026-12-21_b_bike-questions.mp4` (+ _cover.jpg): seed 20261223; wipe_up; pluck; 8 s; 14.6 s; offset 5600; headline "Bicycles from India?". QA: pass (re-rendered after B scrim fix).
+- 21 C `posters/2026-12-21_c_eei-filing.jpg`: QUICK TIP "Buying from the USA? Agree who files the EEI": navy header, JAL cargo jet band (plane-jal-cargo-sky_01), US$2,500 threshold bar, standard vs routed export cards. EEI in AES when a single Schedule B/HTS code line is over US$2,500. Lane: USA. Source: air-freight-usa-to-kenya/. QA: fixed (r1 scrim/look-alike, r2 scrim edge → redone simpler with navy header; r3 pass).
+- 21 D carousel 6 slides `posters/2026-12-21_d_mango-papers_01..06.jpg`, PDF `posters/docs/2026-12-21_d_mango-papers.pdf`: EXAMPLE SCENARIO "Picture this: a buyer in the EU wants your mangoes": hook mangoes-crates_01 (crates only) + 1→4 sequence strip; paper-document cards with "Issued by" rows: AFA export licence (reg 28, Form 19; farm/pack house/vehicle inspection; 1 Jul–30 Jun; offence without licence), KEPHIS registration (two weeks service charter), phyto certificate with EU fruit-fly official statement (one of four options; confirm with KEPHIS), AFA export certificate per consignment (reg 29, Form 21; KEPHIS-certified invoice; maturity report); slide 6 WhatsApp CTA. Lane: exports. Source: exporting-mangoes-from-kenya/. QA: fixed (r1 person at photo edge, seal-like stamps, slide 4 wording, chip-row repeat; r2 pass).
+- 21 E `posters/2026-12-21_e_holiday-poll.jpg`: A/B/C POLL + SEASONAL "Christmas week: what's still open on your next shipment?" (A supplier documents / B payments / C all sorted), navy with truck-road-motion_01, three white poll cards. Caption: 25 and 26 Dec public holidays. QA: fixed (r1 crane photo + date tiles echo 18 E, r2 teal clone of 18 E → redone simpler; r3 pass).
+- 21 link: dubai-to-kenya-freight-guide-fcl-lcl-air (Dubai lane): air from DXB/DWC, LCL pay only for the space you use, FCL 20ft/40ft, talk before you pay. X 08:00, FB 10:00, LinkedIn 11:00.
+- New devices today: printed pipe-marking strips on paper, two-question card with pill options on teal, US$2,500 threshold bar, paper-document cards with "Issued by" rows + 1→4 sequence strip, three white A/B/C poll cards over a road photo.
+
+### Failures
+- TikTok 19 Dec 10:00 C (6b24b1619ad967ec1eee216a), 13:00 D (6b24b18b51188606e6119967), 20:30 E (6b24b1a19ad967ec1eee3380): "TikTok is currently experiencing issues with publishing photo posts" (Buffer/TikTok-side outage, not a file problem). Not retried: TikTok is at its 10-post cap with 20 and 21 Dec content, and the honey/CNY/perfume posts ran on every other platform. Handled; watch 20–21 Dec TikTok photo posts.
+
+### Summary (main run 2026-12-20 06:51)
+1. Push check: OK (main = origin/main; dry-run "Everything up-to-date"). Assets pushed after the gate (commit 4ba1679); all 17 raw URLs returned 200.
+2. Quality gate: 12 feed images + PDF + 2 Stories + 2 videos + 29 captions; one fresh reviewer agent, 3 rounds. Passed first time: B video, link, A/B/E captions, D slide 6. Fixed: A (rebuilt), Story A, A video, B, Story B, D slides 1–5, C/D X captions. C and E hit the 2-round limit and were redone in simpler formats, then passed. Dropped: none.
+3. Slots for Mon 21 Dec: 23 scheduled (IG 3, TikTok 5, Threads 3, X 5, FB 4, LinkedIn 3); 6 held for the 20:51 check (IG B Reel, IG E, IG/FB Stories A and B). Sun 20 Dec was already full.
+4. New creative: see the device line above. Photos added: none.
+5. Failed posts: 3 TikTok photo posts on 19 Dec (TikTok-side outage); not retried, see Failures.
+6. Seasonal: 21 E Christmas-week poll (25/26 Dec holidays). Greeting cards are due on 25 and 26 Dec.
+7. Empty in the next 2 days: Mon 21 Dec only the 6 held posts (cap; the evening check schedules them). Tue 22 Dec is left for the 21 Dec main run (one day ahead only).
+8. Owner action: none new. Still open: photo search hosts unreachable (issue #1).

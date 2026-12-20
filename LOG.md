@@ -661,3 +661,10 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 6. Seasonal: 21 E Christmas-week poll (25/26 Dec holidays). Greeting cards are due on 25 and 26 Dec.
 7. Empty in the next 2 days: Mon 21 Dec only the 6 held posts (cap; the evening check schedules them). Tue 22 Dec is left for the 21 Dec main run (one day ahead only).
 8. Owner action: none new. Still open: photo search hosts unreachable (issue #1).
+
+### Scheduled by publish.py (2026-12-20 20:52 EAT)
+- instagram 2026-12-21T18:00 21 B: 6b2815c0c7a6e541bd52708e
+- instagram 2026-12-21T20:30 21 E: 6b2815c11ade8fa540b12786
+- instagram 2026-12-21T08:00 21 A Story: 6b2815c10a2e7b2b42863030
+- instagram 2026-12-21T18:30 21 B Story: 6b2815c2c7a6e541bd527091
+- Evening check 20 Dec: scheduled 6 held posts for 21 Dec (4 Instagram incl. Stories via API, 2 Facebook Stories via MCP); nothing held now.

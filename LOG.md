@@ -630,3 +630,56 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 - instagram 2026-12-21T08:00 21 A Story: 6b2815c10a2e7b2b42863030
 - instagram 2026-12-21T18:30 21 B Story: 6b2815c2c7a6e541bd527091
 - Evening check 20 Dec: scheduled 6 held posts for 21 Dec (4 Instagram incl. Stories via API, 2 Facebook Stories via MCP); nothing held now.
+
+### Scheduled by publish.py (2026-12-21 07:06 EAT)
+- instagram 2026-12-22T07:30 22 A: 6b28a5b4e5e3a1422b4a22b2
+- threads 2026-12-22T07:30 22 A: 6b28a5b5544619e1605be4f9
+- tiktok 2026-12-22T07:30 22 A: 6b28a5b6f2c012c1b7a1700b
+- instagram 2026-12-22T10:00 22 C: 6b28a5b669ca630ae27035cc
+- threads 2026-12-22T10:00 22 C: 6b28a5b61ade8fa540e3ccba
+- tiktok 2026-12-22T10:00 22 C: 6b28a5b769ca630ae27038a5
+- instagram 2026-12-22T13:00 22 D: 6b28a5b7544619e1605be72f
+- tiktok 2026-12-22T13:00 22 D: 6b28a5b81ade8fa540e3cd46
+- threads 2026-12-22T18:00 22 B: 6b28a5b8f2c012c1b7a17024
+- tiktok 2026-12-22T18:00 22 B: 6b28a5b9544619e1605be8b0
+- tiktok 2026-12-22T20:30 22 E: 6b28a5b9f2c012c1b7a17182
+- x 2026-12-22T08:00 22 link (MCP): 6b28a5dde5e3a1422b4a3046
+- facebook 2026-12-22T10:00 22 link (MCP): 6b28a5e0f2c012c1b7a17946
+- x 2026-12-22T10:30 22 A slides 1, 2, 3, 5 (MCP): 6b28a5e0544619e1605bff20
+- linkedin 2026-12-22T11:00 22 link (MCP): 6b28a5e1f2c012c1b7a17948
+- x 2026-12-22T12:00 22 C (MCP): 6b28a5e2e5e3a1422b4a326b
+- facebook 2026-12-22T13:00 22 A (MCP): 6b28a5e2e5e3a1422b4a326c
+- linkedin 2026-12-22T13:00 22 A PDF (MCP): 6b28a600e5e3a1422b4a46b0
+- facebook 2026-12-22T17:00 22 C (MCP): 6b28a600e5e3a1422b4a46b1
+- linkedin 2026-12-22T17:00 22 B (MCP): 6b28a601544619e1605c15ce
+- x 2026-12-22T17:00 22 B (MCP): 6b28a601e5e3a1422b4a46c2
+- facebook 2026-12-22T20:00 22 B (MCP): 6b28a602f2c012c1b7a18771
+- x 2026-12-22T20:00 22 D (MCP): 6b28a602f2c012c1b7a18775
+Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG 08:00 Story A, IG 18:30 Story B, FB 08:00 Story A, FB 18:30 Story B (held.json).
+
+## 2026-12-22 (Tue) set, built in the 21 Dec main run
+- 22 A carousel 5 slides `posters/2026-12-22_a_parts-checks_01..05.jpg`, PDF `posters/docs/2026-12-22_a_parts-checks.pdf`: EDUCATIONAL "Spare parts: sort these in China": hook alloy-wheels_01 + 3 white chips; paper slides with a hanging parts tag per check: QISJ also KEBS's contractor for motor vehicles, spare parts and mobile equipment (Zone 1, eight contractors); manufacturer's own lab reports accepted only if IATF 16949 certified; Annex 1 exemption route for new parts from the vehicle manufacturer or its authorised representative (authorisation, warranty, KEBS importer registration, conformity evidence); slide 5 teal WhatsApp CTA. Lane: China. Source: importing-vehicle-spare-parts-from-china-to-kenya/. QA: fixed (r1 EPR slide repeated 16 Dec fact → Annex 1; hook retitled; slide 2 wording; r2 pass).
+- Story A `posters/stories/2026-12-22_a_parts-checks_story.jpg` (native 9:16, paper panel; IG sticker → spare-parts page UTM instagram 2026-12-22_a). QA: fixed (r1 scrim edge, cue in sticker zone, EPR line; r2 pass).
+- 22 A video `posters/videos/2026-12-22_a_parts-checks.mp4` (+ _cover.jpg): chrome-free Story hook + slides 2–4; seed 20261223; wipe; ambient; 7 s; 34.6 s; offset 5100; headline "Spare parts from China?". QA: pass (re-rendered after A fixes).
+- 22 B `posters/2026-12-22_b_pvoc-plan.jpg`: CTA "Kitchenware from India: the inspection happens before it ships": navy, white production-plan bar chart (production → complete request → inspection, sea normally ≤4 working days, air 1 working day), India contractors SGS, Intertek, TÜV Rheinland, Bureau Veritas; ship-deck-containers_01 bottom strip; "send your proforma invoice and production end date". Lane: India. Source: importing-kitchenware-from-india-to-kenya/. QA: fixed (r1 carton-size ask repeated 17 Dec + look-alike with D → replaced by PVoC topic; r2 "normally", CTA panel, bar order; r3 pass).
+- Story B `posters/stories/2026-12-22_b_pvoc-plan_story.jpg` (IG sticker → wa.me). QA: fixed (rebuilt with new B; r2 pass).
+- 22 B video `posters/videos/2026-12-22_b_pvoc-plan.mp4` (+ _cover.jpg): seed 20261224; wipe_up; piano; 8 s; 14.6 s; offset 5600; headline "Kitchenware from India?". QA: pass.
+- 22 C `posters/2026-12-22_c_rwanda-bl.jpg`: MYTH VS FACT "the B/L can just say Mombasa": port-trucks-aerial_01 top, navy myth box, B/L detail card with final destination Mombasa struck → Rwanda. Fact: B/L should show Rwanda as destination and line up with the transit declaration in Mombasa. Lane: transit (China→Rwanda). Source: shipping-from-china-to-rwanda-via-mombasa/. QA: fixed (r1 logo scrim, dead space; r2 pass).
+- 22 D `posters/2026-12-22_d_swiss-part.jpg`: EXAMPLE SCENARIO "Picture this: one Swiss machine part is holding your line": full-bleed plane-klm-runway_01, white status ticket (line stopped / option air freight), air freight most useful when a delay costs more than the freight; quote needs location, cargo, packages, gross weight, dimensions. Lane: Switzerland air. Source: air-freight-switzerland-to-kenya-guide/. QA: fixed (r1 look-alike with B, scrim → relaid; r2 pass).
+- 22 E `posters/2026-12-22_e_first-call.jpg`: QUESTION OF THE DAY "First call: did they ask these?": paper + docs-calculator_01 right rail, five question cards (what exactly, where from/Incoterm, timeline, first import, intended use). Lane: origin-neutral process. Source: your-first-conversation-with-a-clearing-agent-what-it-should-cover/. QA: pass (headline shortened in r1).
+- 22 link: shipping-from-uk-to-kenya-guide (UK lane): air from major UK airports such as Heathrow or Manchester; sea more economical for bulk/heavy; FCL dedicated container; talk before you pay. X 08:00, FB 10:00, LinkedIn 11:00.
+- New devices today: hanging parts tags with string on paper, production-plan bar chart (Gantt-style), B/L detail card with struck destination, single status ticket on full-bleed photo.
+
+### Failures
+- TikTok 20 Dec 10:00 C (6b260302d0c4ec9f2a361565), 13:00 D (6b26030326775268ff264e88), 20:30 E (6b260305d0c4ec9f2a36156b): "TikTok is currently experiencing issues with publishing photo posts" again (Buffer/TikTok-side, second day running). Not retried: TikTok is at its 10-post cap with 21–22 Dec content. Handled; watch 21–22 Dec TikTok photo posts (C/D/E).
+- X 20 Dec 10:30 A recap carousel (6b260330d0c4ec9f2a361b28): Buffer "An unknown error has occurred". Not retried: X is at its 10-post cap with 21–22 Dec posts, and the Sunday recap is stale by now; it ran on every other platform. Handled.
+
+### Summary (main run 2026-12-21 06:51)
+1. Push check: OK (main = origin/main; dry-run "Everything up-to-date"). Assets pushed after the gate; all 16 raw URLs returned 200.
+2. Quality gate: 9 feed images + PDF + 2 Stories + 2 videos + 29 captions; one fresh reviewer agent, 2 rounds plus a B confirmation. Passed first time: E, both videos, all photos. Fixed: A (EPR repeat → Annex 1, hook), Story A, B (replaced: carton-size ask repeated 17 Dec → PVoC timing), Story B, C, D (relaid), link caption (1 CBM repeat), A/C/D captions. Dropped: none.
+3. Slots for Tue 22 Dec: 23 scheduled (IG 3, TikTok 5, Threads 3, X 5, FB 4, LinkedIn 3); 6 held for the 20:51 check (IG B Reel, IG E, IG/FB Stories A and B). Mon 21 Dec was already full.
+4. New creative: see the device line above. Photos added: none.
+5. Failed posts: 3 TikTok photo posts on 20 Dec (TikTok-side outage, second day) and the X 20 Dec recap (unknown error); not retried (caps), see Failures.
+6. Seasonal: none today (21 E covered Christmas week; greeting cards due 25 and 26 Dec).
+7. Empty in the next 2 days: Tue 22 Dec only the 6 held posts (cap; the evening check schedules them). Wed 23 Dec is left for the 22 Dec main run (one day ahead only).
+8. Owner action: none new. Still open: photo search hosts unreachable (issue #1).

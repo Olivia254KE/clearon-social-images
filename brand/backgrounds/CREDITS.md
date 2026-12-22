@@ -109,3 +109,17 @@ All photos: Unsplash License (https://unsplash.com/license): free for commercial
 | footwear-shelves_01.jpg | Pexels photo 33172446, Daniel Maurício Bertoli (Pexels License, cropped 4:3), rows of new shoes, boots and sandals on shop shelves, 18 Dec 2026 | https://www.pexels.com/photo/shoe-store-aisle-with-diverse-footwear-collection-33172446/ | 2400x1800 | Pexels License; imported 18 Dec 2026 from clearon-seo-content (importing-footwear-from-china-to-kenya.jpg), vetted there and re-checked here |
 | gym-equipment_01.jpg | Pexels photo 40371850, 大 董 (Pexels License, cropped 4:3), strength machine and air rowers on a gym floor, 18 Dec 2026 | https://www.pexels.com/photo/modern-gym-equipment-in-bright-fitness-center-40371850/ | 2136x1602 | Pexels License; imported 18 Dec 2026 from clearon-seo-content (clearing-agent-for-gym-fitness-equipment-kenya.jpg), vetted there and re-checked here |
 | handicraft-baskets_01.jpg | Pexels photo 38483283, Tebogo Mholo (Pexels License, cropped 4:3), hand-woven lidded baskets and bowls on a market table, 18 Dec 2026 | https://www.pexels.com/photo/colorful-handmade-woven-baskets-on-display-38483283/ | 2220x1665 | Pexels License; imported 18 Dec 2026 from clearon-seo-content (exporting-handicrafts-from-kenya.jpg), vetted there and re-checked here |
+
+## Added 22 Dec 2026 for full-screen video (2200 px tall, so 9:16 crops stay sharp)
+
+| File | Photographer | Source page | Size | Notes |
+|---|---|---|---|---|
+| tractors-dealer-yard_01.jpg | Magda Ehlers | https://www.pexels.com/photo/blue-tractors-in-rural-farm-setting-29934104/ | 3300x2200 | Pexels License; new blue tractors parked in a yard, no people | NOTE: snow on the ground; not for India or Kenya topics |
+| gym-commercial-rows_01.jpg | Ambitious Studio (Rick Barrett) | https://unsplash.com/photos/1RNQ11ZODJM | 3298x2200 | Unsplash License; large commercial gym, rows of dumbbells and benches, no people |
+| port-cranes-sunset_01.jpg | thorl5 | https://www.pexels.com/photo/vibrant-sunset-at-an-industrial-shipping-port-33587048/ | 3400x2200 | Pexels License; container cranes and stacks at sunset |
+| ship-cranes-night_01.jpg | a-p | https://www.pexels.com/photo/illuminated-cranes-over-container-ship-15348180/ | 3298x2200 | Pexels License; container ship under lit cranes at night, Rotterdam |
+| ship-cranes-dusk_01.jpg | paparazziratzfatzzi | https://www.pexels.com/photo/shipping-containers-at-port-during-sunset-38393808/ | 3300x2200 | Pexels License; ships under cranes at dusk, Altenwerder terminal |
+| loader-on-trailer_01.jpg | sirokad | https://www.pexels.com/photo/yellow-construction-vehicle-on-flatbed-trailer-38095094/ | 3400x2200 | Pexels License; backhoe loader on a flatbed trailer, no people |
+| tractors-field-harvest_01.jpg | NC Farm Bureau (Mark) | https://www.pexels.com/photo/tractors-harvesting-peanuts-9799044/ | 3400x2200 | Pexels License; two John Deere tractors harvesting peanuts, green field, dust |
+| treadmills-row_01.jpg | Pexels user 724211268 | https://www.pexels.com/photo/modern-gym-interior-with-treadmill-row-40371862/ | 3296x2200 | Pexels License; long row of treadmills, bright commercial gym, no people |
+| tractor-aerial-field_01.jpg | Tom Fisk | https://www.pexels.com/photo/a-tractor-on-brown-agricultural-land-10838603/ | 3302x2200 | Pexels License; tractor and cultivator from the air on a golden field |

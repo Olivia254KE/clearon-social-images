@@ -25,7 +25,9 @@
 - Everything must look premium on a phone: crisp text, nothing smeared, blurry or low-resolution.
 - OWNER, 22 Dec 2026 (standing): (1) no teal backgrounds or large teal panels: teal is a small accent; use navy, white,
   off-white and real photos. (2) Videos were monotonous: vary the music, transitions, opening and end card every time and
-  animate the slides (make_video.py does this by default; see CLAUDE.md section 9). (3) No smudge or box behind the logo.
+  tell them in short, bold scenes (CLAUDE.md section 9). (3) No smudge or box behind the logo.
+  (4) Audience: commercial importers and exporters with LARGE shipments (containers, heavy and project cargo), not small
+  buyers. (5) Full creative freedom for posters, videos and music. (6) No blurry videos: big text, full-size photos.
 
 # Posting insights (written weekly by the performance review)
 Last review: week of 14-20 Dec 2026 (fifth review). Anything not listed as a change means "keep current mix".

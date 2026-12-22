@@ -73,6 +73,9 @@ def audio_gap(p, dur, hop=.1):
             start = None
     return best
 
+def check_variety_applies(p):
+    return os.path.exists(os.path.join(os.path.dirname(p), 'styles.json'))
+
 def check_variety(p):
     """Owner, 22 Dec 2026: videos must not be predictable. The look must differ from the two videos before it."""
     n = os.path.basename(p); h = os.path.join(os.path.dirname(p), 'styles.json')
@@ -101,7 +104,7 @@ def estimate_quality(im):
 # ---------------------------------------------------------------- videos
 def ffprobe(p):
     out = subprocess.run(['ffprobe', '-v', 'error', '-show_entries',
-                          'stream=codec_type,codec_name,width,height,pix_fmt,r_frame_rate:format=duration',
+                          'stream=codec_type,codec_name,width,height,pix_fmt,r_frame_rate,color_space:format=duration',
                           '-of', 'json', p], capture_output=True, text=True).stdout
     return json.loads(out)
 
@@ -122,6 +125,8 @@ def check_video(p, sheet_dir, thumb_ms=None):
     if v['codec_name'] != 'h264': fail(n, f"codec {v['codec_name']}, must be h264")
     if v.get('pix_fmt') != 'yuv420p': fail(n, f"pix_fmt {v.get('pix_fmt')}, must be yuv420p")
     if (v['width'], v['height']) != (1080, 1920): fail(n, f"{v['width']}x{v['height']}, expected 1080x1920")
+    if v.get('color_space') != 'bt709' and check_variety_applies(p):
+        fail(n, 'not tagged bt709: phones may show the brand colours wrongly')
     if not a: fail(n, 'no audio track')
     elif a[0]['codec_name'] != 'aac': fail(n, f"audio {a[0]['codec_name']}, must be aac")
     size = os.path.getsize(p)

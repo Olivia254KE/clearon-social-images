@@ -18,5 +18,29 @@
 "doors",
 "slide"
 ]
+},
+{
+"file": "2026-12-23_a_farm-machinery_v3.mp4",
+"mood": "tabla",
+"intro": "photo",
+"end": "paper",
+"transitions": [
+"pan",
+"iris",
+"stack",
+"cut"
+]
+},
+{
+"file": "2026-12-23_b_gym-equipment_v3.mp4",
+"mood": "industrial",
+"intro": "dark",
+"end": "navy",
+"transitions": [
+"doors",
+"slide",
+"cut",
+"iris"
+]
 }
 ]

@@ -26,7 +26,7 @@ Animated looks (22 Dec 2026, after the owner found the videos too predictable). 
 takes the option used longest ago (history: posters/videos/styles.json), so no two videos in a row match:
   --layers DIR[,DIR]  slides split by render_kit.render_layers(): the photo drifts, the text builds up on the beat
   --intro  photo | dark | light | logo        --end  navy | paper | photo
-  --transition slide | stack | doors | iris | cut   (older: wipe, wipe_up, split, zoom)
+  --transition slide | stack | doors | iris | cut | pan   (older: wipe, wipe_up, split, zoom)
   --mood   one of the nine styles in tools/music.py, "track:<file>" for a track in brand/music/, or an older mood
 
 Needs: Pillow, numpy, playwright (chromium or /usr/bin/google-chrome), ffmpeg,
@@ -292,6 +292,12 @@ def iris(a, b, p):
     return f
 
 
+def pan(a, b, p):
+    """The camera moves sideways to the next slide."""
+    x = int(ease(p) * (W + 24)); f = Image.new('RGB', (W, H), DEEP)
+    f.paste(a, (-x, 0)); f.paste(b, (W + 24 - x, 0)); return f
+
+
 def cut(a, b, p):
     """A straight cut on the beat; the next slide lands slightly large and settles."""
     if p < .5: return a.copy()
@@ -300,23 +306,26 @@ def cut(a, b, p):
 
 
 TRANSITIONS = {'wipe': wipe, 'wipe_up': wipe_up, 'split': split, 'zoom': zoom_fade, 'slide': slide_push, 'stack': stack,
-               'doors': doors, 'iris': iris, 'cut': cut}
-NEW_TRANSITIONS = ['slide', 'stack', 'doors', 'iris', 'cut']     # what auto and mix choose from (the panel wipes ran every day until 22 Dec 2026)
+               'doors': doors, 'iris': iris, 'cut': cut, 'pan': pan}
+NEW_TRANSITIONS = ['slide', 'stack', 'doors', 'iris', 'cut', 'pan']     # what auto and mix choose from (the panel wipes ran every day until 22 Dec 2026)
 
 
 class Layers:
     """A page from render_kit.render_layers(): moving photo below, sharp overlays that appear step by step on top."""
-    def __init__(self, d, beat=.5, first=.25, zoom=.06, seed=0):
+    def __init__(self, d, beat=.5, first=.25, zoom=.06, seed=0, build=3.2):
         j = json.load(open(os.path.join(d, 'layers.json'))); self.box = j['photo']
         w, h = j['size']
         if (w, h) != (W, H): sys.exit(f'{d}: layers must be {W}x{H} (use the Story layout)')
         self.st = []
         for k in range(j['states']):
             z = np.load(os.path.join(d, f'state_{k}.npz')); self.st.append((z['rgb'].astype(np.float32), z['hole'].astype(np.float32) / 255 if 'hole' in z else None))
-        if self.box: self.photo = Image.open(os.path.join(d, 'photo.png')).convert('RGB')
+        if self.box:
+            self.photo = Image.open(os.path.join(d, 'photo.png')).convert('RGB'); pw, ph = self.photo.size
+            if min(pw / self.box[2], ph / self.box[3]) < .995:
+                sys.exit(f'BLURRY PHOTO in {d}: it is {pw}x{ph} but fills {self.box[2]}x{self.box[3]}. Use a larger original, a different crop or a smaller photo area.')
         step = beat if beat >= .42 else beat * 2
         n = len(self.st) - 1
-        if n * step > 3.2: step = 3.2 / n                          # everything is on screen within about 3.5 s
+        if n * step > build: step = build / n                      # everything is on screen early enough to read
         self.times = [first + k * step for k in range(n)]; self.zoom = zoom; self.dir = 1 if seed % 2 else -1; self.wipe = seed % 3 == 0
         self.bb = []
         for k in range(n):                                         # where each step changes the picture
@@ -338,8 +347,11 @@ class Layers:
                 hole = hole.copy(); g2 = g[..., 0] if self.wipe else g; hole[sl] = a[1][sl] * (1 - g2) + b[1][sl] * g2
         if self.box:
             bx, by, bw, bh = self.box; pw, ph = self.photo.size; s0 = min(pw / bw, ph / bh)
-            p = t / dur; z = 1 + self.zoom * (p if self.dir > 0 else 1 - p); s = s0 / z
-            ox, oy = (pw - bw * s) / 2, (ph - bh * s) / 2
+            # the camera glides across the spare part of the photo and zooms only as far as real pixels allow: an enlarged
+            # photo looks blurry, and the platforms' compression makes it worse
+            p = t / dur; p = p if self.dir > 0 else 1 - p
+            s = max(1.0, s0 * (1 - self.zoom * p)) if s0 >= 1 else s0
+            gx, gy = pw - bw * s, ph - bh * s; c = .5 + (p - .5) * min(1, 260 / max(1, gx, gy)); ox, oy = gx * c, gy * c
             y0, y1 = max(0, by), min(H, by + bh); x0, x1 = max(0, bx), min(W, bx + bw)
             im = self.photo.transform((x1 - x0, y1 - y0), Image.AFFINE, (s, 0, ox + (x0 - bx) * s, 0, s, oy + (y0 - by) * s), Image.BICUBIC)
             rgb = rgb.copy() if rgb is self.st[k][0] else rgb
@@ -360,13 +372,13 @@ def intro_layers(kind, headline, photo, out):
     if kind == 'photo':
         body = (f'<img class="kb" src="{photo}" style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;object-fit:cover">'
                 '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,26,53,.97) 0,rgba(0,26,53,.93) 24%,rgba(0,26,53,.12) 42%,rgba(0,26,53,.12) 48%,rgba(0,26,53,.62) 62%,#001a35 92%)"></div>'
-                f'<div class="c h" style="top:1190px;font-size:{size}px;line-height:1.06">{headline}</div>'
-                '<div class="c b1" style="top:1610px;font-size:32px;font-weight:600;letter-spacing:5px;color:#fff">CLEARING &amp; FORWARDING, KENYA</div>')
+                f'<div class="c" style="bottom:270px"><div class="h" style="font-size:{size}px;line-height:1.06;text-wrap:balance">{headline}</div>'
+                '<div class="b1" style="margin-top:44px;font-size:36px;font-weight:600;letter-spacing:4px;color:#fff">CLEARING &amp; FORWARDING, KENYA</div></div>')
         return rk.render_layers(rk.page(body, _card_css(), W, H), out)
     fg, hi = ('#002244', '#1f5fd6') if light else ('#ffffff', '#5fe3d8')
     ws = ''.join(f'<span class="w" style="color:{fg}"><i class="gh" style="font-style:normal">{w}</i><span class="b{i + 1}" style="color:{hi if i == len(words) - 1 else fg}">{w}</span></span>' for i, w in enumerate(words))
     body = (f'<div class="c h" style="top:690px;font-size:{size + 16}px;line-height:1.1">{ws}</div>'
-            f'<div class="c b{len(words)}" style="top:1560px;font-size:32px;font-weight:600;letter-spacing:5px;color:{fg}">CLEARING &amp; FORWARDING, KENYA</div>')
+            f'<div class="c b{len(words)}" style="top:1560px;font-size:36px;font-weight:600;letter-spacing:4px;color:{fg}">CLEARING &amp; FORWARDING, KENYA</div>')
     bg = 'body{background:#f5f1ea}' if light else 'body{background:radial-gradient(120% 80% at 50% 40%,#003a70,#002244 50%,#001a35)}'
     return rk.render_layers(rk.page(body, _card_css() + bg, W, H, logo='color' if light else 'white'), out)
 
@@ -578,8 +590,8 @@ def main():
     if a.hook_photo:
         name, _, bx = a.hook_photo.partition(':'); ph = Image.open(os.path.join(REPO, 'brand', 'backgrounds', name + '.jpg')).convert('RGB')
         if bx: ph = ph.crop(tuple(map(int, bx.split(','))))
-        w = min(ph.width, ph.height * W / H); l = (ph.width - w) / 2; ph = ph.crop((round(l), 0, round(l + w), ph.height))
-        if ph.width < 860: print(f'NOTE hook photo is only {ph.width}px wide at 9:16: it will look soft')
+        w = min(ph.width, ph.height * W / H + 200); l = (ph.width - w) / 2; ph = ph.crop((round(l), 0, round(l + w), ph.height))   # 200px spare for the camera move
+        if ph.width < W: sys.exit(f'BLURRY --hook-photo: {ph.width}px wide at 9:16, needs {W}. Use a larger original (brand/backgrounds/*_tall.jpg).')
         buf = io.BytesIO(); ph.save(buf, 'JPEG', quality=95); photo = 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
     nophoto = () if photo else ('photo',)
     intro = a.intro if a.intro != 'auto' else freshest(['photo', 'dark', 'light'], hist, 'intro', a.seed, nophoto)
@@ -627,9 +639,9 @@ def main():
     with wave.open(wav, 'wb') as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes(st.tobytes())
 
-    ilay = None if intro == 'logo' else Layers(intro_layers(intro, a.headline, photo, os.path.join(tmp, 'intro')), min(beat, .42), .08, .10, 1)
+    ilay = None if intro == 'logo' else Layers(intro_layers(intro, a.headline, photo, os.path.join(tmp, 'intro')), min(beat, .42), .04, .10, 1, 1.1)
     elay = None if endk == 'classic' else Layers(end_layers(endk, a.ask, photo, os.path.join(tmp, 'end')), beat, .45, .05, a.seed)
-    slay = [Layers(d, beat, .5, .05, a.seed + k) if d != '-' else None for k, d in enumerate(lays[:len(slides)])]
+    slay = [Layers(d, beat, .45, .05, a.seed + k, max(.6, min(3.2, SLIDE - 3.4))) if d != '-' else None for k, d in enumerate(lays[:len(slides)])]
 
     def seg_frame(i, local):
         kind = segs[i][0]
@@ -639,9 +651,11 @@ def main():
         return push_in(slides[i - 1], local / SLIDE, 0.03 if MOTION == 'zoom' else 0.0, progress=i > 1)
 
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+    rate = int(min(12e6, 13.6e6 * 8 / total - 256e3))              # one export that fits 15 MB: compressing twice costs sharpness
     ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
                            '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', wav,
-                           '-c:v', 'libx264', '-preset', 'slow', '-crf', '14' if not any(slay) else '15', '-profile:v', 'high', *(['-tune', 'stillimage'] if not any(slay) else []),
+                           '-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv',
+                           '-c:v', 'libx264', '-preset', 'medium', '-crf', '13', '-maxrate', str(rate), '-bufsize', str(2 * rate), '-profile:v', 'high', *(['-tune', 'stillimage'] if not any(slay) else []),
                            '-g', '60', '-pix_fmt', 'yuv420p',
                            '-c:a', 'aac', '-b:a', '256k', '-af', 'lowpass=f=15000', '-shortest', '-movflags', '+faststart', a.out],
                           stdin=subprocess.PIPE)
@@ -660,17 +674,7 @@ def main():
                 frame = TRANSITIONS[styles[k - 1]](prev_f, next_f, p)
         ff.stdin.write(frame.tobytes())
     ff.stdin.close(); ff.wait()
-    # size guard: still slides compress to a few MB at CRF 14; motion-heavy videos (--motion zoom,
-    # photo backdrops) can exceed the 15 MB limit, so step the quality down only as far as needed
-    for crf in (17, 20, 23):
-        if os.path.getsize(a.out) < 14.5e6:
-            break
-        tmp_out = a.out + '.tmp.mp4'
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', a.out, '-c:v', 'libx264', '-preset', 'slow',
-                        '-crf', str(crf), '-profile:v', 'high', '-g', '60', '-pix_fmt', 'yuv420p', '-c:a', 'copy',
-                        '-movflags', '+faststart', tmp_out], check=True)
-        os.replace(tmp_out, a.out)
-        print(f'SIZE_GUARD re-encoded at crf {crf}')
+    if os.path.getsize(a.out) > 15e6: sys.exit('Video over 15 MB: use fewer or shorter slides')
     # cover / thumbnail: the middle of the first slide (the poster itself, fully visible)
     thumb_ms = int((INTRO + SLIDE / 2) * 1000)
     cover = os.path.splitext(a.out)[0] + '_cover.jpg'

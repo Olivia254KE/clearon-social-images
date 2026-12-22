@@ -7,6 +7,11 @@ This is the complete brief for the daily social media run. It replaces the sched
 ## 1. What the run does
 Clearon Logistics is a Kenyan clearing and forwarding company. It sells air and sea freight (FCL and LCL) from any country, customs clearing at Mombasa Port and JKIA, and transit to Uganda, Rwanda and the DRC. Its customers are commercial importers and exporters, not retail.
 
+**Audience (owner, 22 Dec 2026): commercial importers and exporters with large shipments.** Speak to the people who ship by the container or the tonne: manufacturers, distributors, wholesalers, dealers, contractors and developers, large farms and agribusinesses, processors, hotels and institutions fitting out sites, exporters with regular volumes, and freight forwarders with transit cargo.
+- Lead with full containers, several containers, heavy, oversized and breakbulk cargo, production lines, project cargo and repeat orders; then planned LCL and commercial air freight. Pick goods and photos at that scale: a yard of tractors, not one; a stack of steel, not a pipe.
+- Speak to a business: stock, projects, tenders, plant downtime, landed cost, cash tied up in cargo. Ask for business inputs: invoice and packing list, tonnage or CBM, number of containers, delivery site, order schedule.
+- Skip small-buyer topics: single parcels, personal effects, one used car, small online orders, "your first small order", hobby or gift goods.
+
 Run once a day at **06:51 Africa/Nairobi** (main run), plus a light **20:51 Africa/Nairobi** check (see below). Each main run keeps every Buffer channel filled with designed posts, cards, carousels, videos and Stories. Everything is fully automatic: never ask the owner a question, never wait for approval, and never leave a step for the owner to do. If something fails, use the fallbacks and keep going. Fewer, better posts are preferred to full slots with weak content.
 
 - **Main run (06:51):** build and schedule tomorrow's full set, plus any of today's slots that are still at least 2 hours away. Don't build further ahead: Instagram carries 7 a day (with 2 Stories) against Buffer's 10-per-channel cap, so one day ahead keeps room for retries.
@@ -76,6 +81,7 @@ The scripts in `tools/` cost almost no tokens. Never do their jobs by hand.
 8. **Publish:** `publish.py push`, then `publish.py schedule`, then add the per-asset LOG.md lines and the summary (§15), and commit and push LOG.md, LOG_ARCHIVE.md and `held.json` (or its removal).
 
 ## 5. Content plan, themes and lanes
+- **Audience first:** every topic must matter to a large commercial shipper (§1). When choosing between two unused pages, take the one with bigger cargo: machinery, construction materials and equipment, industrial raw materials, agricultural equipment, breakbulk, FMCG and appliance distributors, hotel and hospital fit-outs, transit for forwarders, volume exports.
 - **Source of truth:** the Claude Docs content plan "Clearon Logistics — Weekly Social Media Content Plan" (slug 52c63717-de65-4365-a3a0-16c7b179a21e).
 - **Dated rotation:** Weeks 1–4 are done. Two plan items were never posted because they need the owner: an owner's year-end message video and a live "Importer Clinic: planning Q1 and Chinese New Year". Skip them unless the owner supplies material.
 - **Lane cycling:** keep cycling through the lanes (China, India, worldwide origins, transit and exports, compliance, costs and process, sectors), using page URLs not used in the last 4 weeks. The site's sitemap is https://clearonlogistics.co.ke/sitemap_index.xml (it includes the clearing-agent-for-… sector guides and export guides).
@@ -181,6 +187,7 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
   - Instagram and TikTok captions carry no URL: write "link in bio".
 
 ## 9. Design and production standards
+- **Creative freedom (owner, 22 Dec 2026):** you have full creative control of posters, videos and music. Try new layouts, story shapes, camera moves, type treatments and sounds, and aim to surprise. Only these limits stay: true facts, the brand, real photos, the photo content rule, contact details, no teal backgrounds, and sharp, readable results.
 - **Tools:** HTML rendered with Playwright through `tools/render_kit.py`.
   - Fonts: @fontsource Anton (headlines, uppercase) and Poppins (body). Icons: lucide-static.
   - Never use Canva, AI images, fake-realistic drawn scenes, grid or blueprint textures, or a blurred poster copy as a background.
@@ -207,9 +214,9 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
   - Licences: Unsplash License, Pexels License, or Public domain/CC0 (never Unsplash+, Getty or any paid image).
   - Check at full resolution: no recognisable faces, and no other logistics, clearing, forwarding, courier or ground-handling brands (DHL, UPS, FedEx, Kuehne+Nagel, DSV, DB Schenker, Bolloré/AGL, Expeditors, Menzies, Swissport, Siginon…). Crop the brand out or reject the photo.
   - Shipping lines, airlines, terminals and equipment brands are fine.
-  - Reject anything soft, noisy or under 1600 px on the long side.
+  - Reject anything soft, noisy or under 1600 px on the long side. Save new photos 2200 px tall when the original allows, so they work full screen in videos.
   - Name it `<subject>_NN.jpg`, save as JPEG without an ICC profile at native resolution, and add a line to brand/backgrounds/CREDITS.md (file, source page URL, photographer, licence, notes).
-  - Wanted: a container truck on the road, a cargo plane being loaded, a Mombasa-like port, an East African road or border scene for transit posts.
+  - Wanted: large-scale commercial cargo (machinery and transformers on low-loaders, breakbulk, steel, rows of new equipment, big warehouses), a container truck on the road, a cargo plane being loaded, a Mombasa-like port, an East African road or border scene for transit posts.
   - If a host is blocked, don't work around it.
 - **Variety:**
   - A and B differ in layout, photo and central graphic from each other and from the last 7 days.
@@ -230,21 +237,25 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
   - Fallback: the poster at 1:1 on a navy gradient or darkened photo.
   - Story A links to the tracked page; Story B links to wa.me. For a carousel, use the hook slide.
   - The same Story image also goes to Facebook Stories. Facebook Stories get no link sticker through Buffer, so the image itself must carry the ask and the WhatsApp number (the footer already does).
-- **Videos:** with `tools/make_video.py`. Owner, 22 Dec 2026: the old videos were monotonous (same panel wipe, same style of soundtrack, frozen poster), so every video must now look and sound different from the ones before it.
+- **Videos:** with `tools/make_video.py`. Owner, 22 Dec 2026: earlier videos were monotonous and some looked blurry. Every video must look and sound different from the ones before it, and stay sharp after the platforms compress it.
   ```
-  python3 tools/build.py video --out posters/videos/YYYY-MM-DD_<letter>_<name>.mp4 --seed <YYYYMMDD + letter position> --headline "<2–5 words>" --ask "<what to send>" --slide-seconds 9 --layers <dir>[,<dir>…] [--hook-photo <photo>[:x0,y0,x1,y1]] --node-modules <path> <story or 9:16 slide images>
+  python3 tools/build.py video --out posters/videos/YYYY-MM-DD_<letter>_<name>.mp4 --seed <YYYYMMDD + letter position> --headline "<2–5 words>" --ask "<what to send>" --slide-seconds 4.6 --layers <dir>,<dir>,<dir> [--hook-photo <photo>[:x0,y0,x1,y1]] --node-modules <path> <one 1080×1920 image per scene>
   ```
-  - **Leave `--mood`, `--transition`, `--intro` and `--end` out:** auto takes the option used longest ago (history in `posters/videos/styles.json`; `qa_check.py` fails music repeated within 3 videos). Set `--mood` by hand only when auto's pick clearly doesn't suit the topic, and then choose one not used in the last 3 videos.
-    - Music (`tools/music.py`): amapiano, highlife, lofi, kalimba, cinematic, house, acoustic, funk, marimba. Tracks the owner adds to `brand/music/` join the rotation by themselves.
-    - Transitions: slide, stack, doors (container doors), iris, cut. Openings: photo, dark, light. End cards: navy, paper, photo.
-  - **Animate the slides:** build from the 9:16 Story layout, not the 4:5 poster. Give the main photo class `kb` (it drifts slowly) and the parts that should appear one by one classes `b1`, `b2`, `b3`…; the headline has no class, so it shows at once. Then `render_layers(html, dir)` from render_kit.py makes the folder for `--layers`. Everything is on screen within about 3.5 s, so give built slides 9 s.
-  - `--hook-photo`: a photo of the product, at least 860 px wide after the 9:16 crop. Without it the photo opening and end card are skipped.
+  - **Tell it in 3–5 short scenes, one bold message each (about 12 words at most), not a poster on screen.** Example: 23 Dec B: "Fitting out a whole gym?" → HEAVY → BULKY → "A full gym may fill its own container" → WhatsApp. Details belong in the caption.
+  - **Build each scene** with `vpage(body, css)` from render_kit.py. Give the photo class `kb` (the camera glides over it) and the parts that appear in turn classes `b1`, `b2`…; then `render_layers(html, dir)` makes the `--layers` folder. Put words where the photo is plain and keep the product visible; put a caption over busy detail in a white or navy box.
+  - **Why videos looked blurry, and the rules that prevent it** (the tools stop with an error if broken):
+    - platforms shrink and recompress videos, so small text turns fuzzy: 34 px or more in scenes, headlines 118 px or more;
+    - enlarged photos are soft: a photo must have at least as many pixels as the area it fills. Full screen needs 1080×1920 after cropping. The 22 Dec 2026 photos (2200 px tall) qualify; most older ones are 1600 px tall, so use them in a shorter area or download the full-size original from its source page in CREDITS.md;
+    - export once (no second compression), at the highest bitrate that fits 15 MB, tagged bt709.
+  - **Leave `--mood`, `--transition`, `--intro` and `--end` out:** auto takes the option used longest ago (history in `posters/videos/styles.json`; `qa_check.py` fails music repeated within 3 videos). Set `--mood` by hand when another style suits the topic better and wasn't used in the last 3 videos.
+    - Music (`tools/music.py`, 15 styles): amapiano, highlife, lofi, kalimba, cinematic, house, acoustic, funk, marimba, coastal (Mombasa, Dubai), tabla (India), guzheng (China), industrial (machinery, heavy cargo), afrobeat (exports, East Africa), synthwave (air freight, technology). Add new ones when you have an idea. Tracks the owner adds to `brand/music/` join the rotation by themselves. If the check reports a dropout, change the seed.
+    - Transitions: slide, stack, doors (container doors), iris, cut, pan. Openings: photo, dark, light. End cards: navy, paper, photo.
   - Note the THUMBNAIL_OFFSET_MS, COVER_JPG and STYLE lines it prints; push the `_cover.jpg` too.
-  - Carousels: a native 9:16 hook without the carousel UI, plus up to 5 more slides.
+  - Carousels: retell them as scenes; don't show carousel slides in a video.
   - Don't use the older transitions (wipe, wipe_up, split, zoom) or moods (piano, pluck, ambient, maritime).
   - Avoid backdrops with flat pale sky (port-sea-banner_01, port-sea-panorama_01, terminal-aerial-overcast_01 give a grey band). Use a dark backdrop or none.
   - The music must suit the topic (cinematic or lofi for serious ones, highlife or amapiano for lively ones).
-  - Fixed rules: branded first frame; each slide readable for at least 6 s; no overlapping text in transitions; WhatsApp end card; under 15 MB; audio true peak below −1 dBTP; a mid-slide frame at 1:1 as sharp as the still.
+  - Fixed rules: branded first frame; each scene's words readable for at least 2.5 s after the last one appears; no overlapping text in transitions; WhatsApp end card; under 15 MB; audio true peak below −1 dBTP; a mid-slide frame at 1:1 as sharp as the still.
   - Text stays still and pixel-sharp once it has appeared; only the photo moves. Never bring back blurred fills, grids or lower encoder settings.
   - Music and sound must be generated in code, or from tracks the owner adds to brand/music/.
   - You may extend the template (new transitions, animated graphics, sound design) if you test on a sample first, never break existing options, and never lower quality.

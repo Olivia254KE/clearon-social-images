@@ -88,7 +88,12 @@ def photo_crop(name, box):
 
 
 # ---------- layers for animated videos ----------
-def render_layers(html, outdir, w=1080, h=1920):
+def vpage(body, css='', logo='white', bg='#002244'):
+    """A 9:16 video scene. Logo top left; keep words between y=420 and y=1480 and left of x=960 (the apps' buttons and
+    captions cover the rest). No footer: the contact details are on the end card, where they are big enough to read."""
+    return page(body, f'body{{background:{bg}}}.logo{{top:250px;left:64px;width:150px}}.footer{{display:none!important}}' + css, 1080, 1920, logo)
+
+def render_layers(html, outdir, w=1080, h=1920, strict=True):
     """Split a page into a moving photo and sharp overlays, for make_video.py --layers.
     - <img class="kb"> is the photo that drifts slowly (optional). Its text and gradients stay on top, pixel-sharp.
     - elements with class b1, b2, b3 ... appear one after the other (in time with the music).
@@ -105,6 +110,11 @@ def render_layers(html, outdir, w=1080, h=1920):
         if (/^b\\d+$/.test(c)) m = Math.max(m, +c.slice(1)); }); return m; }""")
     kb = pg.evaluate("""() => { const e = document.querySelector('img.kb'); if (!e) return null; const r = e.getBoundingClientRect();
         return {src: e.src, box: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]}; }""")
+    # after upload the platforms shrink and compress the video: small text turns to mush on a phone
+    small = pg.evaluate("""() => { const r = []; document.querySelectorAll('body *').forEach(e => { if (e.closest('svg') || e.closest('.logo')) return;
+        const own = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()); if (!own) return;
+        const f = parseFloat(getComputedStyle(e).fontSize); if (f < 34 && e.getBoundingClientRect().width > 0) r.push(f + 'px "' + e.textContent.trim().slice(0, 30) + '"'); }); return r; }""")
+    if small and strict: raise SystemExit('TEXT TOO SMALL FOR VIDEO (34px or more): ' + '; '.join(small))
     if kb:
         raw = base64.b64decode(kb['src'].split(',', 1)[1])
         Image.open(io.BytesIO(raw)).convert('RGB').save(os.path.join(outdir, 'photo.png'))

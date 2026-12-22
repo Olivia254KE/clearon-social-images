@@ -13,7 +13,7 @@ Anything below 4 comes back with a specific, actionable fix ("headline wraps to 
 1. **Hook**: at phone size, can you tell in about one second what the post is about and why an importer should care? The headline is a benefit, a question or a tension, not a label.
 2. **One idea**: the image makes one point. Cards have one message; posters have one headline plus supporting detail.
 3. **Hierarchy**: a clear reading order: headline, then visual, then detail, then CTA. One dominant element; nothing competes with the headline.
-4. **Copy**: headline 2 to 8 words; body lines short; no jargon left unexplained; no spelling or grammar errors; Kenyan importer language (Mombasa, JKIA, KRA, supplier, quote); British spelling (itemised, organise).
+4. **Copy**: headline 2 to 8 words; body lines short; no jargon left unexplained; no spelling or grammar errors; speaks to commercial importers and exporters with large shipments, not small buyers; Kenyan importer language (Mombasa, JKIA, KRA, supplier, quote); British spelling (itemised, organise).
 
 ## B. Visual design
 5. **Legibility at phone size**: every word readable in the 360px preview; body text effectively 20px+ at 1080 wide; strong contrast (WCAG AA 4.5:1 for body text, 3:1 for big headlines); no text on busy backgrounds without a panel.
@@ -28,7 +28,7 @@ Anything below 4 comes back with a specific, actionable fix ("headline wraps to 
 
 ## D. Videos (from the frame sheet, every 0.5 s)
 12. **Opening and cover**: the first frame is branded (never black); the headline is readable in the first frame; the cover frame shows the finished slide.
-13. **Pacing and transitions**: each slide holds about 6 s or more; transitions are smooth; no frame shows two slides' text on top of each other, a flash, a black gap or a half-drawn frame.
+13. **Pacing and transitions**: each scene carries one message and its words stay readable for at least 2.5 s after the last appears; photos and text look sharp at rest; transitions are smooth; no frame shows two slides' text on top of each other, a flash, a black gap or a half-drawn frame.
 14. **Ending and sound**: the end card shows "Chat with us on WhatsApp" with the number; the music mood suits the topic; the look and music differ from the previous videos (posters/videos/styles.json); sound is not silent and not clipping (qa_check measures this).
 
 ## E. Captions (per platform)

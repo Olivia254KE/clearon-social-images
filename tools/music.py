@@ -1,6 +1,6 @@
 """Original soundtracks for the Clearon videos, generated in code (no samples, no licences).
 
-Nine genuinely different styles: each has its own instruments, groove, tempo range and harmony, so two videos in a
+Fifteen genuinely different styles: each has its own instruments, groove, tempo range and harmony, so two videos in a
 row never share a drum pattern or a chord loop. The bar grid starts at the first slide and the tempo is nudged so
 the end card also lands on a bar line: the music changes when the picture changes.
 
@@ -21,6 +21,12 @@ STYLES = {
     'acoustic':  (90, 102, 'strummed guitar, stomp and claps'),
     'funk':      (100, 110, 'syncopated bass, muted guitar, tight snare'),
     'marimba':   (104, 116, 'marimba pattern, plucked bass, light clicks'),
+    'coastal':   (94, 106, 'Swahili-coast feel: oud-like lute, frame drum, low drone'),       # Mombasa, Dubai
+    'tabla':     (96, 108, 'Indian-inspired: tuned hand drums, drone, bright plucked lead'),  # India
+    'guzheng':   (84, 96, 'Chinese-inspired: rippling zither, soft low drum, open fifths'),   # China
+    'industrial': (100, 110, 'port at work: metal hits and steam as the drum kit, growling bass'),  # machinery, heavy cargo
+    'afrobeat':  (104, 114, 'horn stabs, cross-picked guitar, busy bass and bell'),            # exports, East Africa
+    'synthwave': (96, 108, 'pulsing synth arpeggio, wide pads, big gated snare'),              # air freight, technology
 }
 
 
@@ -139,6 +145,37 @@ def bigdrum(rs, f=62):
     return np.tanh(1.6 * np.sin(2 * np.pi * np.cumsum(f * (1 + 0.6 * np.exp(-t * 30))) / SR) * np.exp(-t * 4)) + 0.12 * filt(rs.randn(len(t)), hi=1500) * np.exp(-t * 22)
 
 
+def horns(m, d, rs):
+    t = T(d); f = hz(m); x = sum(2 * ((f * (1 + e) * t + rs.uniform()) % 1) - 1 for e in (-.003, 0, .004)) / 3
+    y = filt(x, hi=min(5200, f * 9)); y = y * .6 + filt(x, hi=f * 3) * .4
+    return y * np.minimum(1, t / .025) * np.exp(-t * 1.5) * np.clip((d - t) / .05, 0, 1)
+
+
+def synth(m, d, rs, cut=2600):
+    t = T(d); f = hz(m); x = (2 * ((f * t) % 1) - 1 + 2 * ((f * 1.007 * t + .3) % 1) - 1) / 2
+    e = np.exp(-t * 7); return (filt(x, hi=cut * .35) * (1 - e) + filt(x, hi=cut) * e) * np.exp(-t * 3) * np.minimum(1, t / .003) * np.clip((d - t) / .03, 0, 1)
+
+
+def slide_pluck(m, d, rs, frm=-1.5, bright=.7):
+    """A plucked note that bends up into pitch."""
+    x = guitar(m, d + .3, rs, bright); t = T(d); ph = np.cumsum(2 ** (frm * np.exp(-t * 22) / 12))
+    return np.interp(np.minimum(ph, len(x) - 1), np.arange(len(x)), x)
+
+
+def tabla(rs, hi=True):
+    t = T(.45)
+    if hi: return (np.sin(2 * np.pi * 330 * t) + .5 * np.sin(2 * np.pi * 662 * t)) * np.exp(-t * 14) * .6 + .25 * filt(rs.randn(len(t)), lo=2000) * np.exp(-t * 180)
+    return np.sin(2 * np.pi * np.cumsum(78 + 42 * (1 - np.exp(-t * 9))) / SR) * np.exp(-t * 7)
+
+
+def metal(rs, base=310, dec=12):
+    t = T(.5); return sum(np.sin(2 * np.pi * base * q * t + rs.uniform(0, 6)) * np.exp(-t * dec * (1 + .35 * k)) for k, q in enumerate((1, 1.53, 2.31, 3.17, 4.4))) / 3
+
+
+def steam(rs):
+    t = T(.3); return .5 * filt(rs.randn(len(t)), lo=2500, hi=9000) * np.minimum(1, t / .06) * np.exp(-t * 11)
+
+
 # ---------- mixer ----------
 class Mix:
     def __init__(self, seconds):
@@ -175,11 +212,13 @@ def compose(style, seed, intro, body, end, cuts, sfx=()):
     bar = 4 * body / beats                                 # lands on the beat (whole bars would force 90 or 120 bpm)
     bars_body = int(np.ceil(beats / 4 - 1e-6))
     b = bar / 4; s = b / 4                                 # beat, sixteenth
-    minor = style in ('amapiano', 'cinematic', 'funk') or (style in ('lofi', 'house') and rs.rand() < 0.6)
+    minor = style in ('amapiano', 'cinematic', 'funk', 'coastal', 'industrial', 'afrobeat', 'synthwave') or (style in ('lofi', 'house') and rs.rand() < 0.6)
     prog = (MIN if minor else MAJ)[rs.randint(len(MIN if minor else MAJ))]
     Q = MIN_Q if minor else MAJ_Q
     key = int(rs.randint(-5, 7))                           # any of the 12 keys
     penta = [0, 3, 5, 7, 10] if minor else [0, 2, 4, 7, 9]
+    if style == 'coastal': penta, prog = [0, 1, 4, 5, 7], [0, 0, 5, 0] if rs.rand() < .5 else [0, 10, 0, 0]
+    if style in ('tabla', 'guzheng'): prog = [[0, 0, 5, 7], [0, 5, 0, 7], [0, 0, 7, 0]][rs.randint(3)]
     total = intro + body + end
     mx = Mix(total); lim = [total]
     def add(x, t, *a):                                     # nothing from the slides starts after the cut to the end card
@@ -287,6 +326,53 @@ def compose(style, seed, intro, body, end, cuts, sfx=()):
                 drum(snare(rs, 215, 20), 4, .32); drum(snare(rs, 215, 20), 12, .32)
                 for k in range(16): drum(hat(rs, 95), k, .12 if k % 4 == 2 else .07, -.25)
             if lift: [add(epiano(m, b * 1.2, rs), at(t0, 8), .09, -.35, .3) for m in ch]
+        elif style == 'coastal':
+            for k, j in tune:
+                add(slide_pluck(pn(j, 60), b * 1.1, rs, -1), at(t0, k), .24 * vel(), -.2, .3)
+                if lift and rs.rand() < .5: add(guitar(pn(j, 60), s * 1.6, rs, .8), at(t0, k + 1), .13, -.2, .3)      # quick double picking
+            add(strings(36 + key + 12, bar + .2, rs, .4) + .7 * strings(43 + key + 12, bar + .2, rs, .4), t0, .07, 0, .4)
+            for k, big in ((0, 1), (3, 0), (6, 0), (8, 1), (10, 0), (12, 0), (14, 0)):
+                if phase != 'intro' or k in (0, 6): drum(bigdrum(rs, 92) if big else conga(rs, 320), k, .30 if big else .20, .15, .2)
+            if full: [drum(shaker(rs), k, .11, -.4) for k in range(0, 16, 2)]
+            if phase != 'intro': add(bass(root + 12, b * 1.6, rs, .9), at(t0, 0), .26, 0, .05); add(bass(root + 12, b, rs, .9), at(t0, 10), .2, 0, .05)
+        elif style == 'tabla':
+            for m, v, p in ((36, .09, 0), (43, .07, -.4), (48, .07, .4)): add(guitar(m + 12 + key, bar * 1.1, rs, .9), t0 + (0 if m == 36 else .5 * b), v * 2, p, .5)
+            [add(strings(m + 12 + key, bar + .3, rs, .5), t0, .05, p, .4) for m, p in ((36, -.3), (43, .3))]
+            for k, j in tune: add(slide_pluck(pn(j, 72), b * 1.3, rs, -2, .95), at(t0, k), .19 * vel(), .2, .35)
+            pat = ((0, 0), (2, 1), (3, 1), (5, 0), (6, 1), (8, 1), (10, 1), (11, 1), (13, 0), (14, 1), (15, 1))
+            for k, h in pat:
+                if phase != 'intro' or k < 4: drum(tabla(rs, h), k, .34 if not h else .22, .1 if h else -.1, .12)
+            if full: [drum(clap(rs), k, .16, .3, .25) for k in (4, 12)]; add(bass(root + 12, bar * .9, rs, .8), t0, .22, 0, .05)
+        elif style == 'guzheng':
+            run = [pn(j, 72) for j in range(8)]
+            if i % 2 == 0: [add(guitar(m, b * 1.6, rs, .9), t0 + n * .045, .10, -.5 + n * .13, .5) for n, m in enumerate(run)]        # a sweep across the strings
+            for k, j in tune: add(slide_pluck(pn(j, 72), b * 1.8, rs, -2, .9), at(t0, k), .22 * vel(), .1, .45)
+            if lift: [add(guitar(pn(tune[-1][1], 72), s * 1.2, rs, .9), t0 + 3 * b + q * s / 2, .10, .3, .4) for q in range(8)]        # tremolo
+            [add(strings(m, bar + .3, rs, .7), t0, .05, p, .5) for m, p in ((ch[0] - 12, -.4), (ch[2] - 12, .4))]
+            if phase != 'intro': drum(bigdrum(rs, 60), 0, .38, 0, .4); add(bass(root + 12, b * 3, rs, .7), t0, .2, 0, .1)
+            if full: [drum(bigdrum(rs, 84), k, .2, .2, .3) for k in (6, 10)]; [drum(rim(rs), k, .12, -.3, .3) for k in (4, 12, 14)]
+        elif style == 'industrial':
+            for k in ((0, 3, 6, 8, 11, 14) if full else (0, 8)): add(np.tanh(3 * synth(root + 12 + (12 if k == 14 else 0), s * 2, rs, 1400)), at(t0, k), .20 * vel(), 0, .05)
+            if phase != 'intro': [drum(kick(rs, 46, 9, .3), k, .5) for k in ((0, 8) if not full else (0, 6, 8))]
+            for k, bs, p in ((4, 240, -.2), (12, 240, .2), (7, 520, .5), (15, 410, -.5)):
+                if full or k in (4, 12): drum(metal(rs, bs * rs.uniform(.97, 1.03)), k, .24 if k % 4 == 0 else .12, p, .3)
+            for k in (2, 10): drum(steam(rs), k, .22, .4 if k == 2 else -.4, .2)
+            if lift: [add(horns(ch[q] - 12, b * 1.6, rs), at(t0, 8), .10, (-.4, 0, .4)[q], .35) for q in range(3)]
+        elif style == 'afrobeat':
+            for k, o in ((0, 0), (2, 0), (5, 7), (7, 10), (8, 12), (11, 10), (14, 7)):
+                if phase != 'intro': add(bass(root + 12 + o, s * 1.9, rs, 1.8), at(t0, k), .27 * vel(), 0, .03)
+            for k in (0, 3, 4, 7, 10, 11, 14): add(guitar(ch[k % 3] + 12, s * 1.5, rs, .8, k % 2 == 1), at(t0, k), .17 * vel(), -.5, .12)
+            for k in (0, 3, 6, 10, 12): drum(metal(rs, 860, 26), k, .10, .5, .1)                                                     # bell pattern
+            if full:
+                [drum(kick(rs, 52, 13), k, .42) for k in (0, 7, 10)]; [drum(snare(rs, 200, 22), k, .22, 0, .1) for k in (4, 9, 12)]; [drum(hat(rs, 80), k, .10, -.2) for k in range(0, 16, 2)]
+            if (i % 2 and phase != 'intro') or lift:
+                for k, L in ((2, 1.2), (4, 3), (10, 1.2)): [add(horns(m, s * L, rs), at(t0, k), .11 * vel(), p, .22) for m, p in zip(ch[:3], (-.25, .05, .35))]
+        elif style == 'synthwave':
+            for k in range(16): add(synth(ch[[0, 1, 2, 1][k % 4]] + (12 if k % 8 > 3 else 0), s * 1.5, rs, 1500 + 2200 * (k % 8) / 8), at(t0, k), .13 * vel(), .45 * (-1) ** k, .25)
+            [add(strings(m, bar + .3, rs, .4), t0, .06, p, .5) for m, p in zip(ch[:3], (-.6, 0, .6))]
+            if phase != 'intro': [add(np.tanh(1.6 * synth(root + 12, s * 1.8, rs, 900)), at(t0, k), .22, 0, .02) for k in range(0, 16, 2)]
+            if full: [drum(kick(rs, 50, 11), k, .46) for k in (0, 8, 10)]; [drum(snare(rs, 175, 9), k, .30, 0, .5) for k in (4, 12)]
+            if lift: [add(synth(pn(j, 72), b * 1.2, rs, 3800), at(t0, k), .12, .2, .5) for k, j in tune[:5]]
         else:                                              # marimba
             for k in range(0, 16, 2): add(marimba(ch[[0, 2, 1, 2, 3, 2, 1, 2][k // 2]] + 12 * (k % 8 == 6), b, rs), at(t0, k), .24 * vel(), -.3, .2)
             if phase != 'intro':
@@ -298,10 +384,20 @@ def compose(style, seed, intro, body, end, cuts, sfx=()):
         if last: break
 
     lim[0] = total
+    # sound from the very first frame: feeds start playing at once
+    for m, p in zip(chord(prog[-1], 48)[:3], (-.3, 0, .3)): add(guitar(m, 1.6, rs, .6), 0.0, .16, p, .4)
+    add(bigdrum(rs, 54), 0.0, .26, 0, .3)
+
+    # a one-beat fill into the end card, played on that style's own drums
+    if style not in ('lofi', 'kalimba', 'guzheng'):
+        hit = {'tabla': lambda: tabla(rs), 'industrial': lambda: metal(rs, 380), 'coastal': lambda: conga(rs, 300), 'highlife': lambda: conga(rs, 240),
+               'cinematic': lambda: bigdrum(rs, 72), 'acoustic': lambda: clap(rs)}.get(style, lambda: snare(rs, 200, 24))
+        for q, v in enumerate((.10, .13, .17, .22)): add(hit(), intro + body - b + q * s, v, (-.3, -.1, .1, .3)[q], .15)
+
     # a closing chord that rings out under the WhatsApp card
     t_end = intro + body + max(0, int((end - 1.6) / bar)) * bar
     if t_end < total - .5:
-        inst = {'highlife': guitar, 'acoustic': guitar, 'kalimba': kalimba, 'marimba': marimba, 'cinematic': strings, 'house': piano}.get(style, epiano)
+        inst = {'coastal': guitar, 'tabla': guitar, 'guzheng': guitar, 'industrial': horns, 'afrobeat': horns, 'synthwave': synth, 'highlife': guitar, 'acoustic': guitar, 'kalimba': kalimba, 'marimba': marimba, 'cinematic': strings, 'house': piano}.get(style, epiano)
         for n, m in enumerate(chord(0, 60)[:3] + [72 + key]): add(inst(m, 2.2, rs), t_end + n * .03, .16, (-.4, -.1, .2, .4)[n], .5)
 
     # transition sounds: quiet, and matched to what the picture does
@@ -316,7 +412,7 @@ def compose(style, seed, intro, body, end, cuts, sfx=()):
             i0 = int((t - L / 2) * SR); g = .16
             if i0 > 0: mx.dry[i0:i0 + len(x)] += np.stack([nz * (1 - x), nz * x], 1) * g * 2
 
-    y = mx.out(rs, {'cinematic': 2.2, 'kalimba': 1.6, 'lofi': 1.1}.get(style, .8))[:int(total * SR)]
+    y = mx.out(rs, {'cinematic': 2.2, 'guzheng': 1.9, 'kalimba': 1.6, 'industrial': 1.3, 'coastal': 1.2, 'lofi': 1.1}.get(style, .8))[:int(total * SR)]
     y = np.stack([filt(y[:, 0], lo=32, hi=15000), filt(y[:, 1], lo=32, hi=15000)], 1)
     fo = int(1.2 * SR); y[-fo:] *= (np.linspace(1, 0, fo) ** 1.5)[:, None]; y[:400] *= np.linspace(0, 1, 400)[:, None]
     k0 = int(intro * SR); q = lambda z: np.sqrt((z ** 2).mean()) + 1e-9

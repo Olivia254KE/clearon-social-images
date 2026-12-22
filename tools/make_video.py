@@ -22,11 +22,19 @@ Structure (about 1.6 s intro + 6 s per slide, adjustable with --slide-seconds, +
     (--mood piano, pluck, ambient or maritime: sea swell, distant ship horn, container clanks), with bass, beat, whooshes and a riser. The seed varies key,
     tempo and progression so videos do not all sound the same.
 
+Animated looks (22 Dec 2026, after the owner found the videos too predictable). All default to "auto", which
+takes the option used longest ago (history: posters/videos/styles.json), so no two videos in a row match:
+  --layers DIR[,DIR]  slides split by render_kit.render_layers(): the photo drifts, the text builds up on the beat
+  --intro  photo | dark | light | logo        --end  navy | paper | photo
+  --transition slide | stack | doors | iris | cut   (older: wipe, wipe_up, split, zoom)
+  --mood   one of the nine styles in tools/music.py, "track:<file>" for a track in brand/music/, or an older mood
+
 Needs: Pillow, numpy, playwright (chromium or /usr/bin/google-chrome), ffmpeg,
 and the npm packages @fontsource/anton and @fontsource/poppins installed in
 ./node_modules or in the directory given by --node-modules.
 """
 import argparse, base64, os, random, subprocess, sys, tempfile, wave
+import json, io
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
 
@@ -57,6 +65,10 @@ def find_node_modules(hint):
     sys.exit('Fonts not found: run `npm install @fontsource/anton @fontsource/poppins` first.')
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import music
+
+HISTORY = os.path.join(REPO, 'posters', 'videos', 'styles.json')
 BACKDROP = None   # optional real photo (path) used behind 4:5 posters and on the intro/end cards
 
 
@@ -226,7 +238,166 @@ def zoom_fade(a, b, p):
     return f
 
 
-TRANSITIONS = {'wipe': wipe, 'wipe_up': wipe_up, 'split': split, 'zoom': zoom_fade}
+
+# ---------- newer transitions: the old and new slide never sit on top of each other ----------
+def slide_push(a, b, p):
+    """The next slide pushes the old one up and out."""
+    y = int(ease(p) * (H + 24)); f = Image.new('RGB', (W, H), DEEP)
+    f.paste(a, (0, -y)); f.paste(b, (0, H + 24 - y)); return f
+
+
+def stack(a, b, p):
+    """The old slide steps back and dims while the next one slides over it from the right, like a dealt card."""
+    q = ease(p); s = 1 - 0.10 * q
+    small = ImageEnhance.Brightness(a.resize((int(W * s), int(H * s)), Image.BILINEAR)).enhance(1 - 0.6 * q)
+    f = Image.new('RGB', (W, H), DEEP); f.paste(small, ((W - small.width) // 2, (H - small.height) // 2))
+    x = int(W * (1 - q))
+    if x < W:
+        ImageDraw.Draw(f).rectangle((x - 10, 0, x, H), fill=DEEP); f.paste(b, (x, 0))
+    return f
+
+
+_door = None
+
+
+def doors(a, b, p):
+    """Two container doors swing shut across the frame, then open on the next slide."""
+    global _door
+    if _door is None:
+        x = np.arange(W); rib = (x % 90) / 90.0
+        shade = 1 + 0.16 * np.where(rib < .12, rib / .12, np.where(rib < .5, 1, np.where(rib < .62, 1 - (rib - .5) / .06, -1)))
+        arr = (np.array((10, 58, 104), float)[None, None] * shade[None, :, None]) * np.ones((H, 1, 1))
+        _door = Image.fromarray(arr.clip(0, 255).astype(np.uint8)); d = ImageDraw.Draw(_door)
+        for cx in (150, 400, W - 400, W - 150):                    # locking bars, keepers and handles
+            d.rectangle((cx - 9, 0, cx + 9, H), fill=(196, 208, 220)); d.rectangle((cx + 4, 0, cx + 9, H), fill=(140, 156, 174))
+            for cy in (170, 640, 1280, 1750): d.rectangle((cx - 26, cy - 22, cx + 26, cy + 22), fill=(120, 138, 158))
+        for cx, sx in ((400, -1), (W - 400, 1)): d.rectangle((min(cx, cx + 150 * sx), 1010, max(cx, cx + 150 * sx), 1036), fill=(214, 224, 234))
+        d.rectangle((W // 2 - 5, 0, W // 2 + 5, H), fill=DEEP)
+    q = ease(min(1, p / 0.42)) if p < 0.5 else ease(min(1, (1 - p) / 0.42))
+    f = (a if p < 0.5 else b).copy(); w = int(W / 2 * q)
+    if w > 0:
+        L = _door.crop((0, 0, W // 2, H)).resize((w, H), Image.BILINEAR); R = _door.crop((W // 2, 0, W, H)).resize((w, H), Image.BILINEAR)
+        k = 0.55 + 0.45 * q
+        f.paste(ImageEnhance.Brightness(L).enhance(k), (0, 0)); f.paste(ImageEnhance.Brightness(R).enhance(k), (W - w, 0))
+    return f
+
+
+def iris(a, b, p):
+    """The next slide opens from a circle with a navy ring."""
+    R = int(ease(p) * 1130); f = a.copy(); m = Image.new('L', (W // 2, H // 2), 0)
+    if R > 0:
+        ImageDraw.Draw(f).ellipse((W // 2 - R - 46, H // 2 - R - 46, W // 2 + R + 46, H // 2 + R + 46), fill=DEEP)
+        ImageDraw.Draw(m).ellipse((W // 4 - R // 2, H // 4 - R // 2, W // 4 + R // 2, H // 4 + R // 2), fill=255)
+        f.paste(b, (0, 0), m.resize((W, H), Image.BILINEAR))
+    return f
+
+
+def cut(a, b, p):
+    """A straight cut on the beat; the next slide lands slightly large and settles."""
+    if p < .5: return a.copy()
+    z = 1 + .05 * (1 - ease(min(1, (p - .5) * 2)))
+    return b.copy() if z < 1.001 else b.transform((W, H), Image.AFFINE, (1 / z, 0, W * (1 - 1 / z) / 2, 0, 1 / z, H * (1 - 1 / z) / 2), Image.BICUBIC)
+
+
+TRANSITIONS = {'wipe': wipe, 'wipe_up': wipe_up, 'split': split, 'zoom': zoom_fade, 'slide': slide_push, 'stack': stack,
+               'doors': doors, 'iris': iris, 'cut': cut}
+NEW_TRANSITIONS = ['slide', 'stack', 'doors', 'iris', 'cut']     # what auto and mix choose from (the panel wipes ran every day until 22 Dec 2026)
+
+
+class Layers:
+    """A page from render_kit.render_layers(): moving photo below, sharp overlays that appear step by step on top."""
+    def __init__(self, d, beat=.5, first=.25, zoom=.06, seed=0):
+        j = json.load(open(os.path.join(d, 'layers.json'))); self.box = j['photo']
+        w, h = j['size']
+        if (w, h) != (W, H): sys.exit(f'{d}: layers must be {W}x{H} (use the Story layout)')
+        self.st = []
+        for k in range(j['states']):
+            z = np.load(os.path.join(d, f'state_{k}.npz')); self.st.append((z['rgb'].astype(np.float32), z['hole'].astype(np.float32) / 255 if 'hole' in z else None))
+        if self.box: self.photo = Image.open(os.path.join(d, 'photo.png')).convert('RGB')
+        step = beat if beat >= .42 else beat * 2
+        n = len(self.st) - 1
+        if n * step > 3.2: step = 3.2 / n                          # everything is on screen within about 3.5 s
+        self.times = [first + k * step for k in range(n)]; self.zoom = zoom; self.dir = 1 if seed % 2 else -1; self.wipe = seed % 3 == 0
+        self.bb = []
+        for k in range(n):                                         # where each step changes the picture
+            df = np.abs(self.st[k + 1][0] - self.st[k][0]).max(2) > 3
+            if self.st[k][1] is not None: df |= np.abs(self.st[k + 1][1] - self.st[k][1]) > .02
+            ys, xs = np.where(df.any(1))[0], np.where(df.any(0))[0]
+            self.bb.append((xs[0], xs[-1] + 1, ys[0], ys[-1] + 1) if len(xs) else None)
+
+    def frame(self, t, dur):
+        k = sum(1 for x in self.times if x <= t); rgb, hole = self.st[k]
+        if k and t - self.times[k - 1] < .36 and self.bb[k - 1]:
+            q = ease((t - self.times[k - 1]) / .36); x0, x1, y0, y1 = self.bb[k - 1]
+            if self.wipe:
+                g = np.clip((q * (x1 - x0 + 160) - np.arange(x1 - x0)) / 160, 0, 1)[None, :, None].astype(np.float32)
+            else: g = np.float32(q)
+            sl = (slice(y0, y1), slice(x0, x1)); a, b = self.st[k - 1], self.st[k]; rgb = rgb.copy()
+            rgb[sl] = a[0][sl] * (1 - g) + b[0][sl] * g
+            if hole is not None:
+                hole = hole.copy(); g2 = g[..., 0] if self.wipe else g; hole[sl] = a[1][sl] * (1 - g2) + b[1][sl] * g2
+        if self.box:
+            bx, by, bw, bh = self.box; pw, ph = self.photo.size; s0 = min(pw / bw, ph / bh)
+            p = t / dur; z = 1 + self.zoom * (p if self.dir > 0 else 1 - p); s = s0 / z
+            ox, oy = (pw - bw * s) / 2, (ph - bh * s) / 2
+            y0, y1 = max(0, by), min(H, by + bh); x0, x1 = max(0, bx), min(W, bx + bw)
+            im = self.photo.transform((x1 - x0, y1 - y0), Image.AFFINE, (s, 0, ox + (x0 - bx) * s, 0, s, oy + (y0 - by) * s), Image.BICUBIC)
+            rgb = rgb.copy() if rgb is self.st[k][0] else rgb
+            rgb[y0:y1, x0:x1] += np.asarray(im, np.float32) * hole[y0:y1, x0:x1, None]
+        return Image.fromarray(rgb.clip(0, 255).astype(np.uint8))
+
+
+def _card_css():
+    return ('.logo{left:50%!important;margin-left:-105px;top:300px!important;width:210px!important}.footer{display:none!important}'
+            '.c{position:absolute;left:56px;right:56px;text-align:center}.gh{opacity:.58}.w{position:relative;display:inline-block;margin:0 .13em}.w span{position:absolute;left:0;top:0}')
+
+
+def intro_layers(kind, headline, photo, out):
+    """Opening card. The headline is readable from the very first frame; its words then light up on the beat."""
+    import render_kit as rk
+    size = 150 if max(map(len, headline.split())) <= 10 and len(headline) <= 30 else 122
+    words = headline.split(); light = kind == 'light'
+    if kind == 'photo':
+        body = (f'<img class="kb" src="{photo}" style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;object-fit:cover">'
+                '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,26,53,.97) 0,rgba(0,26,53,.93) 24%,rgba(0,26,53,.12) 42%,rgba(0,26,53,.12) 48%,rgba(0,26,53,.62) 62%,#001a35 92%)"></div>'
+                f'<div class="c h" style="top:1190px;font-size:{size}px;line-height:1.06">{headline}</div>'
+                '<div class="c b1" style="top:1610px;font-size:32px;font-weight:600;letter-spacing:5px;color:#fff">CLEARING &amp; FORWARDING, KENYA</div>')
+        return rk.render_layers(rk.page(body, _card_css(), W, H), out)
+    fg, hi = ('#002244', '#1f5fd6') if light else ('#ffffff', '#5fe3d8')
+    ws = ''.join(f'<span class="w" style="color:{fg}"><i class="gh" style="font-style:normal">{w}</i><span class="b{i + 1}" style="color:{hi if i == len(words) - 1 else fg}">{w}</span></span>' for i, w in enumerate(words))
+    body = (f'<div class="c h" style="top:690px;font-size:{size + 16}px;line-height:1.1">{ws}</div>'
+            f'<div class="c b{len(words)}" style="top:1560px;font-size:32px;font-weight:600;letter-spacing:5px;color:{fg}">CLEARING &amp; FORWARDING, KENYA</div>')
+    bg = 'body{background:#f5f1ea}' if light else 'body{background:radial-gradient(120% 80% at 50% 40%,#003a70,#002244 50%,#001a35)}'
+    return rk.render_layers(rk.page(body, _card_css() + bg, W, H, logo='color' if light else 'white'), out)
+
+
+def end_layers(kind, ask, photo, out):
+    import render_kit as rk
+    light = kind == 'paper'; fg = '#002244' if light else '#fff'; acc = '#1f5fd6' if light else '#5fe3d8'
+    pill = 'background:#002244;color:#fff' if light else 'background:#fff;color:#002244'
+    bg = (f'<img class="kb" src="{photo}" style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;object-fit:cover"><div style="position:absolute;inset:0;background:rgba(0,26,53,.84)"></div>' if kind == 'photo' else '')
+    body = (f'{bg}<div class="c h" style="top:640px;font-size:118px;color:{fg}">Chat with us<br><span style="color:{acc}">on WhatsApp</span></div>'
+            f'<div class="c b1" style="top:960px"><div style="display:inline-flex;align-items:center;gap:24px;{pill};border-radius:24px;padding:28px 52px;font-weight:700;font-size:62px;white-space:nowrap">{rk.icon("message-circle", 66, "#fff" if light else "#1f5fd6", 2.4)}+254 115007849</div></div>'
+            f'<div class="c b2" style="top:1160px;font-size:40px;font-weight:600;line-height:1.35;text-wrap:balance;color:{fg}">{ask}</div>'
+            f'<div class="c b3" style="top:1420px;font-size:34px;font-weight:500;line-height:1.6;color:{fg}">info@clearonlogistics.co.ke<br>clearonlogistics.co.ke</div>')
+    css = _card_css() + ('body{background:#f5f1ea}' if light else 'body{background:radial-gradient(120% 80% at 50% 35%,#003366,#002244 45%,#001a35)}')
+    return rk.render_layers(rk.page(body, css, W, H, logo='color' if light else 'white'), out)
+
+
+def history(out):
+    """Earlier videos, oldest first (this file itself is left out, so a re-render keeps its look)."""
+    try: hist = json.load(open(HISTORY))
+    except (OSError, ValueError): hist = []
+    return [h for h in hist if h['file'] != os.path.basename(out)]
+
+
+def freshest(options, hist, key, seed, avoid=()):
+    """The option used longest ago; never-used ones first, in an order that depends on the seed."""
+    opts = [o for o in options if o not in avoid] or list(options); random.Random(seed).shuffle(opts)
+    last = {}
+    for i, h in enumerate(hist):
+        for v in (h.get(key) if isinstance(h.get(key), list) else [h.get(key)]): last[v] = i
+    return min(opts, key=lambda o: last.get(o, -1))
 
 
 def intro_frame(bg, logo, t):
@@ -371,10 +542,15 @@ def main():
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--headline', default='IMPORT SMARTER')
     ap.add_argument('--node-modules', default=None)
-    ap.add_argument('--transition', default='auto', choices=['auto', 'mix'] + ['wipe', 'wipe_up', 'split', 'zoom'],
-                    help='auto: one style picked from the seed; mix: vary style at each cut')
-    ap.add_argument('--mood', default='auto', choices=['auto', 'piano', 'pluck', 'ambient', 'maritime'],
-                    help='soundtrack style; auto picks from the seed')
+    ap.add_argument('--transition', default='auto', choices=['auto', 'mix'] + list(TRANSITIONS),
+                    help='auto: a different one at each cut, least recently used first; mix: vary style at each cut')
+    ap.add_argument('--mood', default='auto', help='auto (style used longest ago), a style from tools/music.py, track:<file in brand/music>, '
+                         'or an older mood: piano, pluck, ambient, maritime')
+    ap.add_argument('--intro', default='auto', choices=['auto', 'photo', 'dark', 'light', 'logo'])
+    ap.add_argument('--end', default='auto', choices=['auto', 'navy', 'paper', 'photo', 'classic'])
+    ap.add_argument('--ask', default='Send us your invoice and packing list', help='one line on the end card: what to send')
+    ap.add_argument('--hook-photo', default=None, help='photo for the photo intro/end card: name in brand/backgrounds, optionally name:x0,y0,x1,y1')
+    ap.add_argument('--layers', default=None, help='comma-separated render_layers folders, one per slide (use "-" for a still slide)')
     ap.add_argument('--slide-seconds', type=float, default=None,
                     help='seconds each slide stays on screen (default 6.0; use 7-8 for text-heavy posters)')
     ap.add_argument('--end-seconds', type=float, default=None,
@@ -392,9 +568,29 @@ def main():
     if a.end_seconds: END = a.end_seconds
 
     nm = find_node_modules(a.node_modules)
-    cards = render_cards(nm, a.headline.upper(), a.tagline.upper())
+    os.environ['CLEARON_NODE_MODULES'] = os.path.abspath(nm)
+    hist = history(a.out); tracks = os.path.join(REPO, 'brand', 'music')
+    own = ['track:' + f for f in sorted(os.listdir(tracks)) if f.lower().endswith(('.mp3', '.wav', '.m4a', '.ogg'))] if os.path.isdir(tracks) else []
+    known = list(music.STYLES) + ['piano', 'pluck', 'ambient', 'maritime']
+    mood = a.mood if a.mood != 'auto' else freshest(list(music.STYLES) + own, hist, 'mood', a.seed)
+    if mood not in known and not os.path.exists(os.path.join(tracks, mood.split(':', 1)[-1])): sys.exit(f'Unknown --mood {mood}')
+    photo = None
+    if a.hook_photo:
+        name, _, bx = a.hook_photo.partition(':'); ph = Image.open(os.path.join(REPO, 'brand', 'backgrounds', name + '.jpg')).convert('RGB')
+        if bx: ph = ph.crop(tuple(map(int, bx.split(','))))
+        w = min(ph.width, ph.height * W / H); l = (ph.width - w) / 2; ph = ph.crop((round(l), 0, round(l + w), ph.height))
+        if ph.width < 860: print(f'NOTE hook photo is only {ph.width}px wide at 9:16: it will look soft')
+        buf = io.BytesIO(); ph.save(buf, 'JPEG', quality=95); photo = 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
+    nophoto = () if photo else ('photo',)
+    intro = a.intro if a.intro != 'auto' else freshest(['photo', 'dark', 'light'], hist, 'intro', a.seed, nophoto)
+    endk = a.end if a.end != 'auto' else freshest(['navy', 'paper', 'photo'], hist, 'end', a.seed + 1, nophoto)
+    if 'photo' in (intro, endk) and not photo: sys.exit('--intro/--end photo needs --hook-photo')
+    global INTRO
+    if intro != 'logo': INTRO = 2.0
+    cards = render_cards(nm, a.headline.upper(), a.tagline.upper()) if intro == 'logo' or endk == 'classic' else {}
     logo = Image.open(os.path.join(REPO, 'brand', 'logo_white.png')).convert('RGBA')
     slides = [to_vertical(s) for s in a.slides]
+    lays = (a.layers.split(',') if a.layers else []) + ['-'] * len(slides)
 
     # timeline: intro, [slide, wipe] ..., end; wipes overlap segment boundaries
     segs = [('intro', INTRO)] + [('slide', SLIDE)] * len(slides) + [('end', END)]
@@ -408,32 +604,44 @@ def main():
     tmp = tempfile.mkdtemp()
     wav = os.path.join(tmp, 'a.wav')
     rnd = random.Random(a.seed)
-    mood = a.mood if a.mood != 'auto' else rnd.choice(['piano', 'pluck', 'ambient', 'maritime', 'maritime'])
-    names = list(TRANSITIONS)
-    if a.transition == 'mix':
-        order = names[:]; rnd.shuffle(order)            # rotate evenly, never the same style twice in a row
-        styles = [order[i % len(order)] for i in range(len(trans_times))]
+    names = NEW_TRANSITIONS
+    if a.transition in ('auto', 'mix'):
+        styles = []; h2 = list(hist)
+        for k in range(len(trans_times)):                          # a different one at every cut, freshest first
+            styles.append(freshest(names, h2, 'transitions', a.seed + k, styles[-1:])); h2.append({'transitions': [styles[-1]]})
     else:
-        one = a.transition if a.transition != 'auto' else rnd.choice(names)
-        styles = [one] * len(trans_times)
-    # keep the brand wipe into the end card for a consistent sign-off
-    styles[-1] = 'wipe'
-    print(f'STYLE transitions={",".join(styles)} mood={mood}')
-    audio, sr = soundtrack(total, trans_times, a.seed, mood)
-    st = (np.stack([audio, audio], 1) * 32767).astype(np.int16)
+        styles = [a.transition] * len(trans_times)
+    print(f'STYLE intro={intro} transitions={",".join(styles)} end={endk} mood={mood}')
+    beat = .5
+    if mood in music.STYLES:
+        audio, bpm = music.compose(mood, a.seed, INTRO, SLIDE * len(slides), END, trans_times, styles); sr = music.SR; beat = 60 / bpm
+        print(f'MUSIC {mood} {bpm:.0f} bpm: {music.STYLES[mood][2]}')
+    elif mood.startswith('track:'):
+        raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-stream_loop', '-1', '-i', os.path.join(tracks, mood[6:]), '-t', str(total), '-ac', '2',
+                              '-ar', '44100', '-af', f'loudnorm=I=-16:TP=-2.5,afade=t=out:st={total - 1.5}:d=1.5', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+        audio, sr = np.frombuffer(raw, np.float32).reshape(-1, 2), 44100
+    else:
+        audio, sr = soundtrack(total, trans_times, a.seed, mood)
+    if audio.ndim == 1: audio = np.stack([audio, audio], 1)
+    st = (audio * 32767).astype(np.int16)
     with wave.open(wav, 'wb') as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes(st.tobytes())
 
+    ilay = None if intro == 'logo' else Layers(intro_layers(intro, a.headline, photo, os.path.join(tmp, 'intro')), min(beat, .42), .08, .10, 1)
+    elay = None if endk == 'classic' else Layers(end_layers(endk, a.ask, photo, os.path.join(tmp, 'end')), beat, .45, .05, a.seed)
+    slay = [Layers(d, beat, .5, .05, a.seed + k) if d != '-' else None for k, d in enumerate(lays[:len(slides)])]
+
     def seg_frame(i, local):
         kind = segs[i][0]
-        if kind == 'intro': return intro_frame(cards['intro'], logo, local)
-        if kind == 'end': return end_frame(cards['end'], local)
+        if kind == 'intro': return ilay.frame(local, INTRO) if ilay else intro_frame(cards['intro'], logo, local)
+        if kind == 'end': return elay.frame(local, END) if elay else end_frame(cards['end'], local)
+        if slay[i - 1]: return slay[i - 1].frame(local, SLIDE)
         return push_in(slides[i - 1], local / SLIDE, 0.03 if MOTION == 'zoom' else 0.0, progress=i > 1)
 
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
                            '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', wav,
-                           '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-profile:v', 'high', '-tune', 'stillimage',
+                           '-c:v', 'libx264', '-preset', 'slow', '-crf', '14' if not any(slay) else '15', '-profile:v', 'high', *(['-tune', 'stillimage'] if not any(slay) else []),
                            '-g', '60', '-pix_fmt', 'yuv420p',
                            '-c:a', 'aac', '-b:a', '256k', '-af', 'lowpass=f=15000', '-shortest', '-movflags', '+faststart', a.out],
                           stdin=subprocess.PIPE)
@@ -467,6 +675,9 @@ def main():
     thumb_ms = int((INTRO + SLIDE / 2) * 1000)
     cover = os.path.splitext(a.out)[0] + '_cover.jpg'
     seg_frame(1, SLIDE / 2).save(cover, 'JPEG', quality=95)
+    if os.path.dirname(os.path.abspath(a.out)) == os.path.dirname(HISTORY):
+        json.dump((hist + [{'file': os.path.basename(a.out), 'mood': mood, 'intro': intro, 'end': endk, 'transitions': styles}])[-60:],
+                  open(HISTORY, 'w'), indent=0)
     print(a.out, f'{total:.1f}s')
     print(f'THUMBNAIL_OFFSET_MS={thumb_ms}')
     print(f'COVER_JPG={cover}')

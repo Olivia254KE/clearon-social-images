@@ -27,7 +27,7 @@ The scripts in `tools/` cost almost no tokens. Never do their jobs by hand.
 |---|---|
 | `plan.py [--days 3]` | Reads both Buffer queues and failed posts (last 48 h) via the API and lists every empty slot (45-minute rule, 2-hour lead, 10-per-channel cap, Threads 3 a day, Instagram Stories counted). Also lists photos free to use (not in the last 7 days; same-photo twins handled) and pages used in the last 28 days. Writes `plan.json`. Without API keys: `--scheduled FILE`, a JSON list of `{"channel","dueAt"}` saved from the MCP `list_posts`. |
 | `render_kit.py` | Design helpers: `page()`, `render()` (with the qa_dom layout check), `photo()`, `photo_crop()`, `icon()`, fonts, logo, footer. Claude writes only each asset's body HTML and CSS. |
-| `build.py video <make_video args>` | Makes a video and records its thumbnail offset, cover and style in `videos.json`. |
+| `build.py video <make_video args>` | Makes a video and records its thumbnail offset, cover and style in `videos.json`. It also adds the look to `posters/videos/styles.json`, which is committed. |
 | `build.py check <dates>` | Makes or refreshes carousel PDFs, runs the file checks on images, Stories and videos, makes the review sheets, and runs the caption checks on `posts.json`. Prints ALL CHECKS PASSED. |
 | `publish.py push` | Commits and pushes to main (retries once), then confirms every image and video link in `posts.json` returns 200. |
 | `publish.py schedule` | Schedules the posts in `posts.json` that fit under each channel's 10-post cap (needs a `plan.json` under 3 h old) through the Buffer API and appends the results to LOG.md; saves the rest to `held.json` in the repo. `--held` schedules what `held.json` holds (evening check). `--dry-run` previews. Without keys (or with `--via mcp`) it writes `mcp_calls.json`: the exact create_post arguments for Claude to send through the Buffer MCP tools, unchanged. |
@@ -184,8 +184,9 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
 - **Tools:** HTML rendered with Playwright through `tools/render_kit.py`.
   - Fonts: @fontsource Anton (headlines, uppercase) and Poppins (body). Icons: lucide-static.
   - Never use Canva, AI images, fake-realistic drawn scenes, grid or blueprint textures, or a blurred poster copy as a background.
-- **Brand:** navy #002244, deep navy #001a35, teal #00b9ab, blue #3079ff, white.
-  - Logo: brand/logo_white.png (on dark) or brand/logo_color.png (on light), about 120 px wide in a top corner, class `logo`. Add a navy corner scrim whenever it sits over a busy photo.
+- **Brand:** navy #002244, deep navy #001a35, teal #00b9ab, blue #3079ff, white, off-white #f5f1ea.
+  - **Teal is an accent only (owner, 22 Dec 2026):** never a background, panel or large box. Use it for a thin line, an icon, a tag or one phrase on navy. On light backgrounds use the deeper teal #00857b for text. Backgrounds are navy, white, off-white or a real photo. `qa_check.py` fails an image that is more than 12% teal.
+  - Logo: brand/logo_white.png (on dark) or brand/logo_color.png (on light), about 120 px wide in a top corner, class `logo`. Over a photo, shade it with `scrim_top()` (a full-width fade from the top), never a dark patch in the corner: on open sky that looks like a smudge. `render()` reports any see-through gradient that stops at the edge of its box. No boxes around the logo.
   - Footer: class `footer`. Body text 20 px or more. 40 px safe margin.
 - **Photos first:**
   - Use real photos from brand/backgrounds/ as the main visual of Posters A and B and most cards. Text sits on a brand panel, gradient or dark overlay; check contrast (eyebrows and teal headlines over photos failed several times).
@@ -214,7 +215,7 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
   - A and B differ in layout, photo and central graphic from each other and from the last 7 days.
   - Cards differ in background, text position and graphic; never two look-alikes in a row. Don't reuse a device from yesterday (e.g. a three-card icon row twice).
   - Already used: numbered document cards, journey line, split air/sea, iceberg, route arcs, A/B/C poll on a container, three-stage timeline, magnifier over a carton, boarding pass, five-step progress line, balance scale, tear-off calendar, receipt slip, forked route, measuring tape, phone chat mock-up, split-flap board, aerial ship with 2×2 cards, tilted quote-request form, CFS fork, giant number, DRC route fork, white-paper three-card tip, LCL/FCL VS cards, checklist panel, drawn India–Kenya air route.
-  - Keep the feed mostly photo-led; vary colour (light "paper" and teal posts break up the navy).
+  - Keep the feed mostly photo-led; vary colour (off-white and white layouts break up the navy; no teal backgrounds). Show the product named in the headline when the library has a photo of it.
 - **Single images:**
   - 1080×1350, baseline JPEG, quality 93, saved with Pillow without an ICC profile.
   - Name: `posters/YYYY-MM-DD_<a-e>_<short-name>.jpg`.
@@ -229,17 +230,22 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
   - Fallback: the poster at 1:1 on a navy gradient or darkened photo.
   - Story A links to the tracked page; Story B links to wa.me. For a carousel, use the hook slide.
   - The same Story image also goes to Facebook Stories. Facebook Stories get no link sticker through Buffer, so the image itself must carry the ask and the WhatsApp number (the footer already does).
-- **Videos:** with `tools/make_video.py` (the owner-approved template):
+- **Videos:** with `tools/make_video.py`. Owner, 22 Dec 2026: the old videos were monotonous (same panel wipe, same style of soundtrack, frozen poster), so every video must now look and sound different from the ones before it.
   ```
-  python3 tools/make_video.py --out posters/videos/YYYY-MM-DD_<letter>_<name>.mp4 --seed <YYYYMMDD + letter position (A=+1, B=+2)> --headline "<2–5 words>" --transition <auto|mix|wipe|wipe_up|split|zoom> --mood <auto|piano|pluck|ambient|maritime> --node-modules <path> [--slide-seconds 7] [--backdrop brand/backgrounds/<photo>.jpg] [--motion still|zoom] <slides>
+  python3 tools/build.py video --out posters/videos/YYYY-MM-DD_<letter>_<name>.mp4 --seed <YYYYMMDD + letter position> --headline "<2–5 words>" --ask "<what to send>" --slide-seconds 9 --layers <dir>[,<dir>…] [--hook-photo <photo>[:x0,y0,x1,y1]] --node-modules <path> <story or 9:16 slide images>
   ```
+  - **Leave `--mood`, `--transition`, `--intro` and `--end` out:** auto takes the option used longest ago (history in `posters/videos/styles.json`; `qa_check.py` fails music repeated within 3 videos). Set `--mood` by hand only when auto's pick clearly doesn't suit the topic, and then choose one not used in the last 3 videos.
+    - Music (`tools/music.py`): amapiano, highlife, lofi, kalimba, cinematic, house, acoustic, funk, marimba. Tracks the owner adds to `brand/music/` join the rotation by themselves.
+    - Transitions: slide, stack, doors (container doors), iris, cut. Openings: photo, dark, light. End cards: navy, paper, photo.
+  - **Animate the slides:** build from the 9:16 Story layout, not the 4:5 poster. Give the main photo class `kb` (it drifts slowly) and the parts that should appear one by one classes `b1`, `b2`, `b3`…; the headline has no class, so it shows at once. Then `render_layers(html, dir)` from render_kit.py makes the folder for `--layers`. Everything is on screen within about 3.5 s, so give built slides 9 s.
+  - `--hook-photo`: a photo of the product, at least 860 px wide after the 9:16 crop. Without it the photo opening and end card are skipped.
   - Note the THUMBNAIL_OFFSET_MS, COVER_JPG and STYLE lines it prints; push the `_cover.jpg` too.
   - Carousels: a native 9:16 hook without the carousel UI, plus up to 5 more slides.
-  - Avoid split and zoom transitions on multi-slide videos: they can show an almost blank navy frame. Use wipe or wipe_up.
+  - Don't use the older transitions (wipe, wipe_up, split, zoom) or moods (piano, pluck, ambient, maritime).
   - Avoid backdrops with flat pale sky (port-sea-banner_01, port-sea-panorama_01, terminal-aerial-overcast_01 give a grey band). Use a dark backdrop or none.
-  - Maritime mood suits sea and port topics. Vary styles from day to day.
+  - The music must suit the topic (cinematic or lofi for serious ones, highlife or amapiano for lively ones).
   - Fixed rules: branded first frame; each slide readable for at least 6 s; no overlapping text in transitions; WhatsApp end card; under 15 MB; audio true peak below −1 dBTP; a mid-slide frame at 1:1 as sharp as the still.
-  - Keep `--motion still` for text posters. Never bring back blurred fills, grids or lower encoder settings.
+  - Text stays still and pixel-sharp once it has appeared; only the photo moves. Never bring back blurred fills, grids or lower encoder settings.
   - Music and sound must be generated in code, or from tracks the owner adds to brand/music/.
   - You may extend the template (new transitions, animated graphics, sound design) if you test on a sample first, never break existing options, and never lower quality.
 - **Make every asset viewable:** after rendering, look at it yourself (on a contact sheet) and fix crowding, clipping and contrast before the gate.
@@ -289,7 +295,7 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
 - **Repo:** `Olivia254KE/clearon-social-images` (public); commit and push straight to main.
 - **Allowed in the repo, nothing else:**
   - posters/ (and its videos/, stories/ and docs/ folders), brand/ (logos, backgrounds/ with CREDITS.md, music/ if the owner adds it);
-  - tools/: make_video.py, qa_check.py, qa_dom.js, QA_RUBRIC.md, render_kit.py, autopilot_common.py, plan.py, build.py, publish.py, log_tools.py, captions.py;
+  - tools/: make_video.py, music.py, qa_check.py, qa_dom.js, QA_RUBRIC.md, render_kit.py, autopilot_common.py, plan.py, build.py, publish.py, log_tools.py, captions.py;
   - LOG.md, LOG_ARCHIVE.md (sections over 14 days old), held.json (posts waiting for room under the cap), docs/SETUP.md, INSIGHTS.md, and this file as CLAUDE.md.
 - **LOG.md:** per date, the day's set (file names, formats, photo used, carousel slide count, video names with style and mood, topic, lane, each fact with its source page, QA result), the channels each post was scheduled on, and a "Failures" list.
   - Reuse earlier images for that day's remaining slots.

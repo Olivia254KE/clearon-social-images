@@ -53,14 +53,24 @@ def make_pdfs(date):
     return made
 
 
+def current(files):
+    """Drop files replaced by a later _vN version."""
+    def split(f):
+        m = re.match(r'(.*?)(?:_v(\d+))?((?:_\d\d)?(?:_story|_cover)?\.\w+)$', f); return m.group(1), int(m.group(2) or 1), m.group(3)
+    top = {}
+    for f in files:
+        b, v, _ = split(f); top[b] = max(top.get(b, 1), v)
+    return [f for f in files if split(f)[1] == top[split(f)[0]]]
+
+
 def cmd_check(dates):
     ok = True
     for d in dates:
         pdfs = make_pdfs(d)
         if pdfs:
             print('PDF made:', ', '.join(pdfs))
-    imgs = sorted(f for d in dates for f in glob.glob(os.path.join(REPO, f'posters/{d}_*.jpg'))
-                  + glob.glob(os.path.join(REPO, f'posters/stories/{d}_*.jpg')))
+    imgs = current(sorted(f for d in dates for f in glob.glob(os.path.join(REPO, f'posters/{d}_*.jpg')))) \
+        + current(sorted(f for d in dates for f in glob.glob(os.path.join(REPO, f'posters/stories/{d}_*.jpg'))))
     if imgs:
         r = run(['python3', 'tools/qa_check.py', 'images'] + imgs, check=False)
         bad = [l for l in r.stdout.splitlines() if l.startswith('FAIL')]
@@ -68,7 +78,7 @@ def cmd_check(dates):
         ok &= not bad and r.returncode == 0
     vids = load_json(VIDEOS, {})
     for d in dates:
-        for mp4 in sorted(glob.glob(os.path.join(REPO, f'posters/videos/{d}_*.mp4'))):
+        for mp4 in current(sorted(glob.glob(os.path.join(REPO, f'posters/videos/{d}_*.mp4')))):
             rel = os.path.relpath(mp4, REPO)
             off = (vids.get(rel) or {}).get('offset')
             if off is None:
@@ -79,7 +89,7 @@ def cmd_check(dates):
             print(f'Video {os.path.basename(mp4)}: ' + ('pass' if not bad and r.returncode == 0 else '\n'.join(bad)))
             ok &= not bad and r.returncode == 0
     # review sheets, 8 images per sheet
-    covers = sorted(glob.glob(os.path.join(REPO, f'posters/videos/{dates[0]}_*_cover.jpg')))
+    covers = current(sorted(glob.glob(os.path.join(REPO, f'posters/videos/{dates[0]}_*_cover.jpg'))))
     sheet_in = imgs + covers
     for i in range(0, len(sheet_in), 8):
         out = os.path.join(WORK, f'sheet_{dates[0]}_{i // 8 + 1}.jpg')

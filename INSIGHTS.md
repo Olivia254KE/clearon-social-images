@@ -20,9 +20,12 @@
   company types above, add a CREDITS.md line, and
   have the reviewer re-check it. Wanted next: container truck on a road, cargo plane loading, warehouse, Mombasa-like port.
   Never use other workarounds to reach blocked sites. First example in the new style: posters/2026-11-30_b_talk-first_v2.jpg.
-- Videos must be as sharp as the stills: use tools/make_video.py as it is now (posters placed 1:1, clean navy frame,
-  high-quality encode). Keep --motion still for text posters; never re-add blur fills, grids or lower encoder quality.
+- Videos must be as sharp as the stills: use tools/make_video.py as it is now (9:16 layers, high-quality encode).
+  Text stays still once it has appeared; never re-add blur fills, grids or lower encoder quality.
 - Everything must look premium on a phone: crisp text, nothing smeared, blurry or low-resolution.
+- OWNER, 22 Dec 2026 (standing): (1) no teal backgrounds or large teal panels: teal is a small accent; use navy, white,
+  off-white and real photos. (2) Videos were monotonous: vary the music, transitions, opening and end card every time and
+  animate the slides (make_video.py does this by default; see CLAUDE.md section 9). (3) No smudge or box behind the logo.
 
 # Posting insights (written weekly by the performance review)
 Last review: week of 14-20 Dec 2026 (fifth review). Anything not listed as a change means "keep current mix".

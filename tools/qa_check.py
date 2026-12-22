@@ -45,6 +45,9 @@ def check_image(p):
     g = im.convert('L')
     sd = ImageStat.Stat(g).stddev[0]
     if sd < 18: fail(n, f'very low contrast/detail (stddev {sd:.0f}); blank or washed out?')
+    # owner, 22 Dec 2026: teal is an accent, never a background or a large panel
+    tl = teal_share(im)
+    if tl > 0.12: fail(n, f'teal covers {tl:.0%} of the image (12% at most): use navy, white or off-white and a photo')
     # footer band present: bottom 92px should differ from the area just above it or be a solid band
     if not story:
         band = g.crop((0, 1350 - 80, 1080, 1350 - 12))
@@ -52,6 +55,35 @@ def check_image(p):
             fail(n, 'footer band looks empty (contact footer missing?)')
     if not any(f.startswith(n) for f in FAILS):
         ok(n, f'{im.size[0]}x{im.size[1]} q~{q} {size//1024}KB')
+
+def teal_share(im):
+    b = im.convert('RGB').resize((216, 270)).tobytes(); px = list(zip(b[::3], b[1::3], b[2::3]))
+    return sum(abs(r) < 28 and abs(g - 185) < 28 and abs(b - 171) < 28 for r, g, b in px) / len(px)
+
+def audio_gap(p, dur, hop=.1):
+    """Longest stretch over 0.4 s that falls 18 dB below the track's usual level (the last 1.6 s is the fade-out)."""
+    import array, math
+    raw = array.array('h', subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', '8000', '-f', 's16le', '-'], capture_output=True).stdout)
+    n = int(8000 * hop); e = [math.sqrt(sum(v * v for v in raw[i:i + n]) / n) + 1 for i in range(0, len(raw) - n, n)]
+    lim = sorted(e)[len(e) // 2] * 10 ** (-18 / 20); best = None; start = None
+    for i, v in enumerate(e + [1e9]):
+        if v < lim and .3 < i * hop < dur - 1.6: start = i if start is None else start
+        else:
+            if start is not None and (i - start) * hop > .4 and (not best or (i - start) * hop > best[1]): best = (start * hop, (i - start) * hop)
+            start = None
+    return best
+
+def check_variety(p):
+    """Owner, 22 Dec 2026: videos must not be predictable. The look must differ from the two videos before it."""
+    n = os.path.basename(p); h = os.path.join(os.path.dirname(p), 'styles.json')
+    if not os.path.exists(h): return
+    hist = json.load(open(h)); i = next((k for k, x in enumerate(hist) if x['file'] == n), None)
+    if i is None: return fail(n, 'no entry in posters/videos/styles.json (make it with build.py video)')
+    me = hist[i]
+    for x in hist[max(0, i - 2):i]:
+        if x['mood'] == me['mood']: fail(n, f"same music style as {x['file']} ({me['mood']})")
+    if i and hist[i - 1]['transitions'] == me['transitions'] and hist[i - 1]['intro'] == me['intro']:
+        fail(n, f"same opening and transitions as {hist[i - 1]['file']}")
 
 def estimate_quality(im):
     """Rough libjpeg quality from the luminance quantisation table."""
@@ -111,6 +143,9 @@ def check_video(p, sheet_dir, thumb_ms=None):
         mx = re.search(r'max_volume: (-?[\d.]+) dB', r)
         if m and float(m.group(1)) < -50: fail(n, f'soundtrack nearly silent ({m.group(1)} dB mean)')
         if mx and float(mx.group(1)) > -0.1: fail(n, f'audio clipping (max {mx.group(1)} dB)')
+        gap = audio_gap(p, dur)
+        if gap: fail(n, f'soundtrack drops out for {gap[1]:.1f}s at {gap[0]:.1f}s')
+    check_variety(p)
     # frame strip every 0.5 s for the visual review (transitions, overlaps, end card)
     if sheet_dir:
         os.makedirs(sheet_dir, exist_ok=True)

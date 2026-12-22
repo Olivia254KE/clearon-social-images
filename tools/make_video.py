@@ -584,7 +584,10 @@ def main():
     hist = history(a.out); tracks = os.path.join(REPO, 'brand', 'music')
     own = ['track:' + f for f in sorted(os.listdir(tracks)) if f.lower().endswith(('.mp3', '.wav', '.m4a', '.ogg'))] if os.path.isdir(tracks) else []
     known = list(music.STYLES) + ['piano', 'pluck', 'ambient', 'maritime']
-    mood = a.mood if a.mood != 'auto' else freshest(list(music.STYLES) + own, hist, 'mood', a.seed)
+    # at least every second video has a Kenyan sound: after one that doesn't, pick from the Kenyan styles (owner's tracks count too)
+    local = music.LOCAL + own
+    pool = local if not hist or hist[-1]['mood'] not in local else [m for m in list(music.STYLES) if m not in local]
+    mood = a.mood if a.mood != 'auto' else freshest(pool, hist, 'mood', a.seed)
     if mood not in known and not os.path.exists(os.path.join(tracks, mood.split(':', 1)[-1])): sys.exit(f'Unknown --mood {mood}')
     photo = None
     if a.hook_photo:
@@ -651,7 +654,8 @@ def main():
         return push_in(slides[i - 1], local / SLIDE, 0.03 if MOTION == 'zoom' else 0.0, progress=i > 1)
 
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    rate = int(min(12e6, 13.6e6 * 8 / total - 256e3))              # one export that fits 15 MB: compressing twice costs sharpness
+    cap = 15e6 if total <= 40 else 60e6                              # long videos get room, or they would turn blurry
+    rate = int(min(12e6 if total <= 40 else 6e6, .9 * cap * 8 / total - 256e3))   # one export: compressing twice costs sharpness
     ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
                            '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', wav,
                            '-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv',
@@ -674,7 +678,7 @@ def main():
                 frame = TRANSITIONS[styles[k - 1]](prev_f, next_f, p)
         ff.stdin.write(frame.tobytes())
     ff.stdin.close(); ff.wait()
-    if os.path.getsize(a.out) > 15e6: sys.exit('Video over 15 MB: use fewer or shorter slides')
+    if os.path.getsize(a.out) > cap: sys.exit(f'Video over {cap / 1e6:.0f} MB: use fewer or shorter slides')
     # cover / thumbnail: the middle of the first slide (the poster itself, fully visible)
     thumb_ms = int((INTRO + SLIDE / 2) * 1000)
     cover = os.path.splitext(a.out)[0] + '_cover.jpg'

@@ -123,7 +123,10 @@ def build_input(p, via):
         off = p.get('video_offset', (vids.get(p['video']) or {}).get('offset'))
         if off is None:
             raise ValueError(f'No thumbnail offset recorded for {p["video"]} (make it with build.py video)')
-        assets.append({'video': {'url': RAW + p['video'], 'metadata': {'thumbnailOffset': int(off)}}})
+        v = {'url': RAW + p['video']}
+        if ch in ('instagram', 'tiktok'):       # the only channels that take a chosen cover frame
+            v['metadata'] = {'thumbnailOffset': int(off)}
+        assets.append({'video': v})
     if p.get('pdf'):
         assets.append({'document': {'url': RAW + p['pdf'], 'title': p.get('pdf_title', 'Guide'),
                                     'thumbnailUrl': RAW + p['thumb']}})
@@ -187,7 +190,7 @@ def with_asset_ids(acct, inp):
         aid = upload_by_url(acct, v['url'])
         item = {'id': aid}
         if kind == 'video':
-            item['metadata'] = {'thumbnailOffset': v['metadata']['thumbnailOffset']}
+            if v.get('metadata'): item['metadata'] = v['metadata']
         if kind == 'document':
             item['title'] = v['title']
         new.append({kind: item})

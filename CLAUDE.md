@@ -85,6 +85,13 @@ The scripts in `tools/` cost almost no tokens. Never do their jobs by hand.
 - **Source of truth:** the Claude Docs content plan "Clearon Logistics — Weekly Social Media Content Plan" (slug 52c63717-de65-4365-a3a0-16c7b179a21e).
 - **Dated rotation:** Weeks 1–4 are done. Two plan items were never posted because they need the owner: an owner's year-end message video and a live "Importer Clinic: planning Q1 and Chinese New Year". Skip them unless the owner supplies material.
 - **Lane cycling:** keep cycling through the lanes (China, India, worldwide origins, transit and exports, compliance, costs and process, sectors), using page URLs not used in the last 4 weeks. The site's sitemap is https://clearonlogistics.co.ke/sitemap_index.xml (it includes the clearing-agent-for-… sector guides and export guides).
+- **Weekly trend review (owner, 22 Dec 2026):** every **Monday main run** (first one 28 Dec 2026), before choosing topics, spend about 6–10 web searches on what large importers and exporters in Kenya and East Africa are talking about this week. The results shape the week; the rest of the content plan continues as normal.
+  1. **Search** (WebSearch, last 7–10 days): Mombasa port and JKIA cargo; KRA, KenTrade, KEBS, KEPHIS and NEMA notices; EAC tariff and transit news (Uganda, Rwanda, DRC); Red Sea/Suez and shipping-line changes on Asia–East Africa; factory holidays, trade fairs and tenders; sectors in the news (construction, energy, agriculture, manufacturing). Once a month, also look at which social formats and hooks are working for B2B and logistics.
+  2. **Verify before using:** open the original notice from the authority (KRA, KPA, KEBS, KenTrade, Kenya Gazette, EAC, shipping line), or two independent major outlets that agree. Check its date. If sources conflict, or it is only a rumour, leave it out.
+  3. **Choose 2–3 topics** for Tuesday–Sunday that a large shipper can act on, at most one a day. Lead with what it means for their cargo and what to do. Link the matching Clearon page. One of them becomes the weekly long-form video.
+  4. **Write it safely:** say who announced it and when ("KRA notice, 28 October"). No freight-rate or price figures, no predictions, no politics, blame, tragedy or commentary on named companies. Put a date on anything that can change. If the news contradicts a Clearon page or an owner rule (e.g. CFS nomination, §8), don't post it: log it under "For the owner".
+  5. **Log it** in LOG.md under "### Trend review <date>": topics found, sources, chosen or rejected and why, and any Clearon page that looks out of date. Compare with INSIGHTS.md: drop trend formats that perform below average two weeks running.
+  - A big development on another day (port stoppage, new KRA rule) may replace a card the same day, under the same rules.
 - **Lane balance:** China and India together are about half of all content. Rotate the rest through Dubai/UAE, the UK, the USA, Europe (Italy; Switzerland air), South Korea, other origins, transit to Uganda/Rwanda/DRC, exports from Kenya, sector clearing and origin-neutral compliance.
   - At least 2 non-China/India posts a week, including a transit or export post every fortnight.
   - Don't run the transit lane three days in a row.
@@ -139,6 +146,7 @@ Five pieces, each on a different topic:
 - **Carousels:** about 1 a day, at most 2, only where a sequence reads better than one image (steps, checklists, comparisons, "5 mistakes", myth-vs-fact series, scenarios).
 - **Sunday:** Poster A is a carousel, "This week's 5 import tips". It restates the 5 most useful tips from Mon–Sat exactly as first posted, with the same sources, plus a hook slide and a WhatsApp CTA slide. Its caption asks people to save it. The repeat rule does not apply to it.
 - **Videos:** A and B become videos every day. On Instagram and TikTok, the 07:30 slot (A) and the 18:00 slot (B) carry the video (Instagram Reel, TikTok video). Other platforms keep the still or carousel. If a video fails or is rejected, post the still.
+- **Weekly long-form video (owner, 22 Dec 2026):** the **Thursday B** video is a 60–100 second story in 10–16 scenes instead of a short one. Pick a subject with a real narrative for a large shipper: a container's journey from factory to site, what happens between vessel arrival and delivery, how to plan a project shipment, one mistake and its consequences, the week's big industry change. Open with the strongest line, change photo or layout every scene, and give it chapters. In `masters.json` set `"long_video": true`: Facebook and LinkedIn then carry the video too (X and Threads keep the still). First one: Thursday 31 Dec 2026. If a week's isn't ready or doesn't pass the gate, post a normal short one.
 
 **Who gets what:**
 
@@ -166,6 +174,7 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
 - **Facts:**
   - Clearon's own pages are confirmed factual and are the preferred source. Read the page in the same run and state the fact exactly as written (same figure, date and condition). Link it where the platform allows.
   - Outside Clearon's pages, only stable, checkable facts: Incoterm definitions, what FCL, LCL, TEU, B/L, demurrage and similar terms mean, container types, how a process works, holiday dates confirmed as above.
+  - News from the weekly trend review (§5) may be used when verified and attributed as described there.
   - No outside statistics, prices, rates, transit times or rankings. Never quote from memory or an earlier run. If unsure, leave it out.
 - **Confirmed claims about Clearon:**
   - clearing and forwarding for cargo from any country; air and sea freight (FCL/LCL) from China, India, Dubai/UAE, the UK, the USA, Europe (incl. Italy; Switzerland air), South Korea and other origins;
@@ -247,16 +256,17 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
   - **Why videos looked blurry, and the rules that prevent it** (the tools stop with an error if broken):
     - platforms shrink and recompress videos, so small text turns fuzzy: 34 px or more in scenes, headlines 118 px or more;
     - enlarged photos are soft: a photo must have at least as many pixels as the area it fills. Full screen needs 1080×1920 after cropping. The 22 Dec 2026 photos (2200 px tall) qualify; most older ones are 1600 px tall, so use them in a shorter area or download the full-size original from its source page in CREDITS.md;
-    - export once (no second compression), at the highest bitrate that fits 15 MB, tagged bt709.
+    - export once (no second compression), at the highest bitrate that fits 15 MB (60 MB for videos over 40 s), tagged bt709. A long video takes several minutes to export: run it in the background.
   - **Leave `--mood`, `--transition`, `--intro` and `--end` out:** auto takes the option used longest ago (history in `posters/videos/styles.json`; `qa_check.py` fails music repeated within 3 videos). Set `--mood` by hand when another style suits the topic better and wasn't used in the last 3 videos.
-    - Music (`tools/music.py`, 15 styles): amapiano, highlife, lofi, kalimba, cinematic, house, acoustic, funk, marimba, coastal (Mombasa, Dubai), tabla (India), guzheng (China), industrial (machinery, heavy cargo), afrobeat (exports, East Africa), synthwave (air freight, technology). Add new ones when you have an idea. Tracks the owner adds to `brand/music/` join the rotation by themselves. If the check reports a dropout, change the seed.
+    - **Kenyan sound (owner, 22 Dec 2026):** at least every second video uses a Kenyan style; auto does this. Styles: benga, zilizopendwa, chakacha, nyatiti, isukuti, gengetone, coastal. They are original tunes on traditional grooves: never copy a real song, melody or lyric.
+    - Other styles (`tools/music.py`, 21 in all): amapiano, highlife, lofi, kalimba, cinematic, house, acoustic, funk, marimba, tabla (India), guzheng (China), industrial (machinery, heavy cargo), afrobeat (exports, East Africa), synthwave (air freight, technology). Add new ones when you have an idea. Tracks the owner adds to `brand/music/` join the rotation by themselves. If the check reports a dropout, change the seed.
     - Transitions: slide, stack, doors (container doors), iris, cut, pan. Openings: photo, dark, light. End cards: navy, paper, photo.
   - Note the THUMBNAIL_OFFSET_MS, COVER_JPG and STYLE lines it prints; push the `_cover.jpg` too.
   - Carousels: retell them as scenes; don't show carousel slides in a video.
   - Don't use the older transitions (wipe, wipe_up, split, zoom) or moods (piano, pluck, ambient, maritime).
   - Avoid backdrops with flat pale sky (port-sea-banner_01, port-sea-panorama_01, terminal-aerial-overcast_01 give a grey band). Use a dark backdrop or none.
-  - The music must suit the topic (cinematic or lofi for serious ones, highlife or amapiano for lively ones).
-  - Fixed rules: branded first frame; each scene's words readable for at least 2.5 s after the last one appears; no overlapping text in transitions; WhatsApp end card; under 15 MB; audio true peak below −1 dBTP; a mid-slide frame at 1:1 as sharp as the still.
+  - The music must suit the topic: nyatiti, coastal, cinematic or lofi for serious ones; benga, isukuti, zilizopendwa or highlife for lively ones; gengetone for younger, punchy ones; chakacha or coastal for Mombasa and port stories.
+  - Fixed rules: branded first frame; each scene's words readable for at least 2.5 s after the last one appears; no overlapping text in transitions; WhatsApp end card; under 15 MB (60 MB for long-form); audio true peak below −1 dBTP; a mid-slide frame at 1:1 as sharp as the still.
   - Text stays still and pixel-sharp once it has appeared; only the photo moves. Never bring back blurred fills, grids or lower encoder settings.
   - Music and sound must be generated in code, or from tracks the owner adds to brand/music/.
   - You may extend the template (new transitions, animated graphics, sound design) if you test on a sample first, never break existing options, and never lower quality.

@@ -722,3 +722,14 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 - Photos added: 9 (last table in CREDITS.md). Blocked for showing people: tractor-field_01, mangoes-crates_01, air-night-apron_01, water-pumps_01, caliper-measuring_01.
 - TikTok photo posts published again on 22 Dec (10:00, 13:00): the outage looks over.
 - The weekly usage limit reset early (22 Dec evening): the 23 Dec main run builds 24 Dec as normal.
+
+### Trend review 2026-12-22 (trial, not yet used in posts; verify at the original source before using)
+- KRA consolidated cargo: details of every individual importer in a consolidated shipment must be declared (announced 28 Oct 2026, reported effective 13 Sep 2026). Source: research.hktdc.com/en/article/MjQ4NTc1MDk3NQ. Strong topic for LCL and forwarders; find the KRA notice first.
+- Digital marine cargo insurance mandatory from 1 Nov 2026: matches our page marine-cargo-insurance-kenya-mandatory (page used in the last 28 days).
+- Shipping lines returning to the Red Sea/Suez in phases, Dec 2026 to Jan 2027 (zedthree.io, inonafrica.com 15 Dec). Little on East Africa: only usable with a shipping-line notice for our lanes; no transit times.
+- KRA auctions of uncollected cargo, 30 days to clear after notice (EACCMA s.42): dates conflict between outlets, so use only the rule, from KRA's own notice.
+- Mombasa: Nation (3 Dec) reports at least 8 vessels waiting, The Standard (late Nov) none. Conflicting: rejected.
+
+### Owner feedback session 3, 22 Dec 2026 (17:50-18:40 EAT)
+- Owner approves the videos and music; wants more creativity, long-form videos, a weekly trend review and more Kenyan sound. Now in CLAUDE.md §5 (Monday trend review), §7 (Thursday long-form B), §9 (Kenyan sound at least every second video) and INSIGHTS.md.
+- Tools: music.py +6 Kenyan styles (21 in all; 104 test tracks, no dropouts); make_video.py picks a Kenyan style at least every second video and allows long videos up to 60 MB (74 s test: 45 MB, sharp at 62 s); captions.py/publish.py send a long_video to Facebook and LinkedIn (format accepted in Buffer drafts, since deleted).

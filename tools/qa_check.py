@@ -130,8 +130,9 @@ def check_video(p, sheet_dir, thumb_ms=None):
     if not a: fail(n, 'no audio track')
     elif a[0]['codec_name'] != 'aac': fail(n, f"audio {a[0]['codec_name']}, must be aac")
     size = os.path.getsize(p)
-    if size > 15 * 1024 * 1024: fail(n, f'{size/1e6:.1f} MB, must be under 15 MB')
-    if dur < 9 or dur > 90: fail(n, f'duration {dur:.1f}s outside 9-90s')
+    cap = 15 if dur <= 40 else 60                          # long-form (owner, 22 Dec 2026): 60-120 s
+    if size > cap * 1024 * 1024: fail(n, f'{size/1e6:.1f} MB, must be under {cap} MB')
+    if dur < 9 or dur > 125: fail(n, f'duration {dur:.1f}s outside 9-125s')
     # first frame branded, not blank/black
     f0 = frame_at(p, 0.0)
     st = ImageStat.Stat(f0.convert('L'))

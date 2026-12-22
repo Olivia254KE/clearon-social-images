@@ -1,6 +1,6 @@
 """Original soundtracks for the Clearon videos, generated in code (no samples, no licences).
 
-Fifteen genuinely different styles: each has its own instruments, groove, tempo range and harmony, so two videos in a
+Twenty-one genuinely different styles: each has its own instruments, groove, tempo range and harmony, so two videos in a
 row never share a drum pattern or a chord loop. The bar grid starts at the first slide and the tempo is nudged so
 the end card also lands on a bar line: the music changes when the picture changes.
 
@@ -27,7 +27,16 @@ STYLES = {
     'industrial': (100, 110, 'port at work: metal hits and steam as the drum kit, growling bass'),  # machinery, heavy cargo
     'afrobeat':  (104, 114, 'horn stabs, cross-picked guitar, busy bass and bell'),            # exports, East Africa
     'synthwave': (96, 108, 'pulsing synth arpeggio, wide pads, big gated snare'),              # air freight, technology
+    # Kenyan styles (owner, 22 Dec 2026). Original tunes on the traditional grooves; never a copy of a real song.
+    'benga':     (128, 140, 'racing interlocked guitars, driving bass, busy hi-hat'),
+    'zilizopendwa': (100, 112, 'golden-era rumba: two sweet guitars, clave, congas, horns'),
+    'chakacha':  (98, 110, 'coastal 12/8 sway: ngoma drums, reed organ, hand claps'),
+    'nyatiti':   (108, 122, 'Luo lyre: buzzing low strings, iron ring on the beat, heel stamps'),
+    'isukuti':   (112, 124, 'Luhya celebration drums in 12/8, jingles, horn calls'),
+    'gengetone': (94, 104, 'Nairobi street beat: hard 3-3-2 drums, sub bass, spare hook'),
 }
+# at least every second video uses one of these
+LOCAL = ['benga', 'zilizopendwa', 'chakacha', 'nyatiti', 'isukuti', 'gengetone', 'coastal']
 
 
 def hz(m):
@@ -162,6 +171,22 @@ def slide_pluck(m, d, rs, frm=-1.5, bright=.7):
     return np.interp(np.minimum(ph, len(x) - 1), np.arange(len(x)), x)
 
 
+def reed(m, d, rs):
+    """Small reed organ / accordion."""
+    t = T(d); f = hz(m); trem = 1 + .15 * np.sin(2 * np.pi * 5.5 * t)
+    x = sum(np.sign(np.sin(2 * np.pi * f * e * t)) for e in (1, 1.006)) / 2
+    return filt(x, lo=200, hi=min(4500, f * 7)) * trem * np.minimum(1, t / .02) * np.clip((d - t) / .05, 0, 1) * .6
+
+
+def lyre(m, d, rs):
+    """Eight-string lyre with its buzzing bridge."""
+    x = guitar(m, d, rs, .55); return .75 * x + .35 * filt(np.tanh(5 * x), lo=900, hi=5000)
+
+
+def ngoma(rs, f=95):
+    t = T(.5); return np.tanh(1.5 * np.sin(2 * np.pi * np.cumsum(f * (1 + .5 * np.exp(-t * 45))) / SR) * np.exp(-t * 9)) + .18 * filt(rs.randn(len(t)), lo=700, hi=4000) * np.exp(-t * 60)
+
+
 def tabla(rs, hi=True):
     t = T(.45)
     if hi: return (np.sin(2 * np.pi * 330 * t) + .5 * np.sin(2 * np.pi * 662 * t)) * np.exp(-t * 14) * .6 + .25 * filt(rs.randn(len(t)), lo=2000) * np.exp(-t * 180)
@@ -212,12 +237,15 @@ def compose(style, seed, intro, body, end, cuts, sfx=()):
     bar = 4 * body / beats                                 # lands on the beat (whole bars would force 90 or 120 bpm)
     bars_body = int(np.ceil(beats / 4 - 1e-6))
     b = bar / 4; s = b / 4                                 # beat, sixteenth
-    minor = style in ('amapiano', 'cinematic', 'funk', 'coastal', 'industrial', 'afrobeat', 'synthwave') or (style in ('lofi', 'house') and rs.rand() < 0.6)
+    minor = style in ('amapiano', 'cinematic', 'funk', 'coastal', 'industrial', 'afrobeat', 'synthwave', 'chakacha', 'gengetone') or (style in ('lofi', 'house') and rs.rand() < 0.6)
     prog = (MIN if minor else MAJ)[rs.randint(len(MIN if minor else MAJ))]
     Q = MIN_Q if minor else MAJ_Q
     key = int(rs.randint(-5, 7))                           # any of the 12 keys
     penta = [0, 3, 5, 7, 10] if minor else [0, 2, 4, 7, 9]
     if style == 'coastal': penta, prog = [0, 1, 4, 5, 7], [0, 0, 5, 0] if rs.rand() < .5 else [0, 10, 0, 0]
+    if style in ('benga', 'zilizopendwa'): prog = [[0, 5, 7, 0], [0, 5, 0, 7], [0, 0, 5, 7]][rs.randint(3)]
+    if style in ('nyatiti', 'isukuti'): prog = [0, 0, 0, 0]
+    tr = bar / 12                                          # the triplet step of 12/8 styles
     if style in ('tabla', 'guzheng'): prog = [[0, 0, 5, 7], [0, 5, 0, 7], [0, 0, 7, 0]][rs.randint(3)]
     total = intro + body + end
     mx = Mix(total); lim = [total]
@@ -373,6 +401,61 @@ def compose(style, seed, intro, body, end, cuts, sfx=()):
             if phase != 'intro': [add(np.tanh(1.6 * synth(root + 12, s * 1.8, rs, 900)), at(t0, k), .22, 0, .02) for k in range(0, 16, 2)]
             if full: [drum(kick(rs, 50, 11), k, .46) for k in (0, 8, 10)]; [drum(snare(rs, 175, 9), k, .30, 0, .5) for k in (4, 12)]
             if lift: [add(synth(pn(j, 72), b * 1.2, rs, 3800), at(t0, k), .12, .2, .5) for k, j in tune[:5]]
+        elif style == 'benga':
+            c3 = [ch[0], ch[1], ch[2], ch[0] + 12]
+            for k in range(16): add(guitar(c3[[0, 2, 1, 3, 2, 1, 3, 2][k % 8]] + 12, s * 1.6, rs, .9), at(t0, k), .15 * vel(), -.5, .12)
+            if phase != 'intro':
+                for k, j in tune:
+                    add(guitar(pn(j, 72), s * 2.2, rs, .95), at(t0, k), .20 * vel(), .45, .16)
+                    if lift: add(guitar(pn(j, 72) - 12, s * 2, rs, .9), at(t0, k + 1), .11, .45, .16)          # the answering string
+                for k, o in ((0, 0), (3, 7), (4, 12), (6, 7), (8, 0), (11, 4), (12, 7), (14, 12)): add(bass(root + 12 + o, s * 1.9, rs, 1.7), at(t0, k), .27, 0, .03)
+            for k in range(16): drum(hat(rs, 95), k, (.13 if k % 4 == 2 else .07) * (1 if phase != 'intro' else .7), .2)
+            if full: [drum(kick(rs, 54, 14), k, .40) for k in (0, 4, 8, 12)]; [drum(rim(rs), k, .20, -.2) for k in (3, 6, 10, 12)]; [drum(snare(rs, 210, 24), k, .16) for k in (4, 12)]
+        elif style == 'zilizopendwa':
+            for k, q in zip(range(0, 16, 2), (0, 2, 1, 2, 3, 2, 1, 2)): add(guitar((ch + [ch[0] + 12])[q] + 12, b * 1.1, rs, .5), at(t0, k), .16 * vel(), -.45, .28)
+            if phase != 'intro':
+                for k, j in tune: [add(guitar(pn(j, 72) + o, b * 1.2, rs, .65), at(t0, k), v * vel(), .4, .3) for o, v in ((0, .17), (-5 if penta[j % 5] in (0, 7) else -4, .09))]   # sweet doubled lead
+                for k, o in ((0, 0), (6, 7), (8, 12), (12, 7)): add(bass(root + 12 + o, b * 1.2, rs, 1), at(t0, k), .30, 0, .04)
+            for k in ((0, 3, 6, 10, 12) if i % 2 == 0 else (2, 4, 8, 11, 14)): drum(rim(rs), k, .15, .3, .2)
+            if full: [drum(conga(rs, f), k, .24, -.25, .15) for k, f in ((2, 250), (6, 190), (7, 190), (10, 250), (14, 190), (15, 170))]; drum(kick(rs, 52, 13, .1), 0, .36); drum(kick(rs, 52, 13, .1), 8, .3); [drum(shaker(rs), k, .09, .4) for k in range(0, 16, 2)]
+            if lift: [add(horns(m, b * L, rs), at(t0, k), .10, p, .3) for k, L in ((8, 1.4), (14, .5)) for m, p in zip(ch[:3], (-.2, .1, .3))]
+        elif style in ('chakacha', 'isukuti'):
+            T12 = lambda k: t0 + k * tr + rs.uniform(-.004, .004)
+            hit = lambda x, k, v, p=0, rv=.12: add(x, T12(k), v * vel(), p, rv)
+            if style == 'chakacha':
+                for k, f in ((0, 82), (3, 150), (5, 190), (6, 82), (8, 190), (9, 150), (11, 190)):
+                    if phase != 'intro' or k in (0, 5, 6, 11): hit(ngoma(rs, f), k, .34 if f < 100 else .20, .2 if f > 160 else -.15)
+                for k, j in [(int(k * .75), j) for k, j in tune]: hit(reed(pn(j, 60), tr * 2.4, rs), k, .13, .15, .3)
+                [add(reed(m, tr * 1.6, rs), T12(k), .045, p, .25) for k in (2, 5, 8, 11) for m, p in zip(ch[:3], (-.5, -.35, -.2))]
+                if full: [hit(clap(rs), k, .20, .35, .25) for k in (3, 9)]; [hit(shaker(rs), k, .10, -.4) for k in range(12)]
+                if phase != 'intro': [add(bass(root + 12 + o, tr * 3, rs, 1), T12(k), .27, 0, .05) for k, o in ((0, 0), (5, 7), (6, 0), (9, 7))]
+            else:
+                pats = ((70, (0, 6), .46, 0), (118, (2, 3, 5, 8, 9, 11), .27, -.3), (185, (0, 1, 3, 4, 6, 7, 9, 10), .17, .35))
+                for n, (f, ks, v, p) in enumerate(pats):
+                    if phase != 'intro' or n < 2: [hit(ngoma(rs, f * rs.uniform(.98, 1.02)), k, v, p) for k in ks]
+                [hit(metal(rs, 2100, 40), k, .06, .5) for k in range(0, 12, 2 if full else 3)]                                 # leg jingles
+                if phase != 'intro': add(bass(root + 12, bar * .95, rs, .8), t0, .20, 0, .05)
+                call = [(int(k * .75), j) for k, j in tune][:4]
+                [hit(horns(pn(j, 60), tr * 2.2, rs), k, .15, -.2, .35) for k, j in call]
+                if i % 2 or lift: [add(marimba(pn(j, 72), tr * 3, rs), T12(k + 1), .16, .35, .3) for k, j in call]                 # the answer
+                if full: [hit(clap(rs), k, .17, .1, .25) for k in (0, 3, 6, 9)]
+        elif style == 'nyatiti':
+            ost = [0, 2, 1, 3, 0, 4, 2, 3]
+            for k in range(0, 16, 2): add(lyre(pn(ost[k // 2], 48), b * 1.1, rs), at(t0, k), .25 * vel(), -.25, .14)
+            for k, j in tune: add(lyre(pn(j, 60), b * 1.2, rs), at(t0, k), .24 * vel(), .25, .2)
+            if lift: [add(lyre(pn(j, 60) + 12, s * 1.8, rs), at(t0, k + 1), .11, .4, .25) for k, j in tune]
+            for k in (0, 4, 8, 12): drum(metal(rs, 1250, 24), k, .11, .1, .15)                                                      # iron ring on the frame
+            if phase != 'intro': [drum(ngoma(rs, 72), k, .40 if k in (0, 8) else .26) for k in (0, 6, 8, 14)]; add(bass(root + 12, b * 2, rs, .9), t0, .20, 0, .04)
+            if full: [drum(shaker(rs), k, .13 if k % 4 == 2 else .07, -.4) for k in range(16)]; [drum(clap(rs), k, .15, .3, .25) for k in (4, 12)]
+        elif style == 'gengetone':
+            for k in ((0, 3, 6, 8, 11, 14) if phase != 'intro' else (0, 6)): drum(kick(rs, 50, 10, .25), k, .5 if k in (0, 8) else .34)
+            if phase != 'intro':
+                for k in (3, 6, 11, 14): drum(snare(rs, 230, 26), k, .23 if full else .12, 0, .08)
+                for k, o, L in ((0, 0, 3), (6, 0, 2), (8, 0, 3), (14, 3 if i % 2 else 7, 2)): add(np.tanh(1.8 * bass(root + 12 + o, s * L, rs, 2.2)), at(t0, k), .34, 0, .02)
+            for k, j in tune[:4]: add(marimba(pn(j, 72), b, rs), at(t0, k), .19 * vel(), -.2, .3); add(synth(pn(j, 72), s * 2, rs, 3000), at(t0, k), .09, .2, .3)
+            if full: [drum(hat(rs, 85), k, .13 if k % 4 == 2 else .06, .3) for k in range(16)]; [drum(clap(rs), k, .2, .15, .2) for k in (4, 12)]
+            [add(strings(m, bar + .3, rs, .3), t0, .05, p, .4) for m, p in zip(ch[:3], (-.5, 0, .5))]
+            if lift: [add(epiano(m, bar * .6, rs), at(t0, 0), .06, p, .35) for m, p in zip(ch, (-.5, -.2, .2, .5))]
         else:                                              # marimba
             for k in range(0, 16, 2): add(marimba(ch[[0, 2, 1, 2, 3, 2, 1, 2][k // 2]] + 12 * (k % 8 == 6), b, rs), at(t0, k), .24 * vel(), -.3, .2)
             if phase != 'intro':
@@ -387,17 +470,18 @@ def compose(style, seed, intro, body, end, cuts, sfx=()):
     # sound from the very first frame: feeds start playing at once
     for m, p in zip(chord(prog[-1], 48)[:3], (-.3, 0, .3)): add(guitar(m, 1.6, rs, .6), 0.0, .16, p, .4)
     add(bigdrum(rs, 54), 0.0, .26, 0, .3)
+    for m, p in zip(chord(prog[-1], 48)[:3], (-.5, 0, .5)): mx.add(strings(m, intro + .4, rs, .05), 0.0, .10, p, .35)    # no hole before the beat drops
 
     # a one-beat fill into the end card, played on that style's own drums
     if style not in ('lofi', 'kalimba', 'guzheng'):
-        hit = {'tabla': lambda: tabla(rs), 'industrial': lambda: metal(rs, 380), 'coastal': lambda: conga(rs, 300), 'highlife': lambda: conga(rs, 240),
+        hit = {'chakacha': lambda: ngoma(rs, 150), 'isukuti': lambda: ngoma(rs, 160), 'nyatiti': lambda: ngoma(rs, 110), 'zilizopendwa': lambda: conga(rs, 220), 'tabla': lambda: tabla(rs), 'industrial': lambda: metal(rs, 380), 'coastal': lambda: conga(rs, 300), 'highlife': lambda: conga(rs, 240),
                'cinematic': lambda: bigdrum(rs, 72), 'acoustic': lambda: clap(rs)}.get(style, lambda: snare(rs, 200, 24))
         for q, v in enumerate((.10, .13, .17, .22)): add(hit(), intro + body - b + q * s, v, (-.3, -.1, .1, .3)[q], .15)
 
     # a closing chord that rings out under the WhatsApp card
     t_end = intro + body + max(0, int((end - 1.6) / bar)) * bar
     if t_end < total - .5:
-        inst = {'coastal': guitar, 'tabla': guitar, 'guzheng': guitar, 'industrial': horns, 'afrobeat': horns, 'synthwave': synth, 'highlife': guitar, 'acoustic': guitar, 'kalimba': kalimba, 'marimba': marimba, 'cinematic': strings, 'house': piano}.get(style, epiano)
+        inst = {'benga': guitar, 'zilizopendwa': guitar, 'chakacha': reed, 'nyatiti': lyre, 'isukuti': horns, 'coastal': guitar, 'tabla': guitar, 'guzheng': guitar, 'industrial': horns, 'afrobeat': horns, 'synthwave': synth, 'highlife': guitar, 'acoustic': guitar, 'kalimba': kalimba, 'marimba': marimba, 'cinematic': strings, 'house': piano}.get(style, epiano)
         for n, m in enumerate(chord(0, 60)[:3] + [72 + key]): add(inst(m, 2.2, rs), t_end + n * .03, .16, (-.4, -.1, .2, .4)[n], .5)
 
     # transition sounds: quiet, and matched to what the picture does

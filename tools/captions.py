@@ -17,6 +17,7 @@ masters.json: a list of
    "question": "... ? (cards: required)", "hashtags": ["ChinaToKenya", "Footwear"],
    "images": [{"path": "posters/...jpg", "alt": "..."}],            # carousel: every slide, in order
    "video": "posters/videos/...mp4", "title": "TikTok title (optional)",
+   "long_video": true,                                               # weekly long-form: Facebook and LinkedIn get the video too
    "pdf": "posters/docs/...pdf", "pdf_title": "...",                 # carousel: LinkedIn document
    "linkedin_slot": "b",                                             # a C/D/E carousel replaces A or B on LinkedIn
    "story": {"path": "posters/stories/...jpg", "alt": "..."},        # A and B
@@ -90,6 +91,8 @@ def pick(slot_what, ch, by_letter, day_masters):
     m = by_letter.get(letter)
     if not m:
         return None
+    if m.get('long_video') and m.get('video') and ch in ('facebook', 'linkedin'):
+        return m, 'video'                       # the weekly long-form video also replaces the still here
     return (m, 'video') if len(w) > 1 and w[1] == 'video' and m.get('video') else (m, 'feed')
 
 

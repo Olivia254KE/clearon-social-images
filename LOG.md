@@ -733,3 +733,4 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 ### Owner feedback session 3, 22 Dec 2026 (17:50-18:40 EAT)
 - Owner approves the videos and music; wants more creativity, long-form videos, a weekly trend review and more Kenyan sound. Now in CLAUDE.md §5 (Monday trend review), §7 (Thursday long-form B), §9 (Kenyan sound at least every second video) and INSIGHTS.md.
 - Tools: music.py +6 Kenyan styles (21 in all; 104 test tracks, no dropouts); make_video.py picks a Kenyan style at least every second video and allows long videos up to 60 MB (74 s test: 45 MB, sharp at 62 s); captions.py/publish.py send a long_video to Facebook and LinkedIn (format accepted in Buffer drafts, since deleted).
+- Reviewer checklist extended (owner, 22 Dec 2026): audience, no people, teal, blur, variety and Kenyan sound on every asset; source checks for trend posts; story checks for long-form (CLAUDE.md §10, QA_RUBRIC.md).

@@ -31,6 +31,8 @@ Anything below 4 comes back with a specific, actionable fix ("headline wraps to 
 13. **Pacing and transitions**: each scene carries one message and its words stay readable for at least 2.5 s after the last appears; photos and text look sharp at rest; transitions are smooth; no frame shows two slides' text on top of each other, a flash, a black gap or a half-drawn frame.
 14. **Ending and sound**: the end card shows "Chat with us on WhatsApp" with the number; the music mood suits the topic; the look and music differ from the previous videos (posters/videos/styles.json); sound is not silent and not clipping (qa_check measures this).
 
+14b. **Long-form (Thursday, 60-100 s)**: the first 3 seconds give a reason to stay; one clear story with chapters; a new picture or layout every scene; no point made twice; it would still make sense with the sound off.
+
 ## E. Captions (per platform)
 15. **Opening line**: the first line hooks (the feed cuts captions after 1 to 2 lines); emoji used sparingly and purposefully.
 16. **CTA**: one clear, specific ask (what to send, and that WhatsApp is the way); cards end with a question that invites comments; carousels invite swipe and save.
@@ -39,6 +41,8 @@ Anything below 4 comes back with a specific, actionable fix ("headline wraps to 
 ## Hard fails (any one means redo, whatever the scores)
 - Any fact, figure, date, fee, transit time or rule that is not from a Clearon article read this run or from the stable facts the task allows; any invented statistic, testimonial or client result; an example scenario presented as a real client.
 - Wrong or missing phone number, email or WhatsApp link.
+- A news or trend claim the reviewer can't confirm in the original notice or in two major outlets that agree; a freight price, prediction, political comment or blame.
+- A topic aimed at small or private buyers instead of large commercial importers and exporters.
 - Text clipped, overlapping, off the canvas or over the logo; a blank, black or broken frame in a video.
 - Another company's logo or branding, a clearly visible person who isn't part of Clearon (face or not), copyrighted music or imagery.
 - An image that looks amateur next to a professional logistics brand's feed.

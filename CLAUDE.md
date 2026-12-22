@@ -285,6 +285,9 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
      - every fact with its source page (scratch text files);
      - the confirmed claims (§8);
      - the previous 7 days' contact sheets from `build.py recent <date>` (not the full-size images; it may open one full-size file only to settle a suspected repeat);
+     - the owner rules of 22 Dec 2026, to check on every asset: large commercial shippers only (§1); no clearly visible people; no teal backgrounds; nothing blurry; each video different in look and music from the two before it (`posters/videos/styles.json`), with a Kenyan sound at least every second video;
+     - for trend posts (§5): the source links and dates. The reviewer opens them itself and fails any claim that isn't in the original notice or in two major outlets that agree;
+     - for the Thursday long-form video: ask whether it holds attention, i.e. a strong first 3 seconds, a clear story, a new picture every scene and no repeated points;
      - the owner direction (real photos, nothing AI-looking, no grids or blurred fills, videos as sharp as the stills, and the photo content rule; ask it to check every photo).
    - Tell it to be strict, not to edit files, and to return one PASS or FIX line per asset. Don't tell it your opinion.
    - Passing means every rubric item scores 4 or 5 and no hard fail applies.

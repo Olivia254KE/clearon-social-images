@@ -28,6 +28,7 @@
   tell them in short, bold scenes (CLAUDE.md section 9). (3) No smudge or box behind the logo.
   (4) Audience: commercial importers and exporters with LARGE shipments (containers, heavy and project cargo), not small
   buyers. (5) Full creative freedom for posters, videos and music. (6) No blurry videos: big text, full-size photos.
+  (7) No photos with clearly visible people who are not part of Clearon; use Pexels and Unsplash photos of cargo and equipment.
 
 # Posting insights (written weekly by the performance review)
 Last review: week of 14-20 Dec 2026 (fifth review). Anything not listed as a change means "keep current mix".

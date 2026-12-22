@@ -204,7 +204,7 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
     - ship-tugs_01 and ship-tugs-wide_01 are one photo;
     - port-sea-banner_01 and port-sea-panorama_01 are one photo.
   - Don't repeat a photo within one day's set either.
-  - Air photos: air-night-apron_01, air-cargo-hold-view_01, plane-klm-runway_01, plane-jal-cargo-sky_01. 61 photos were imported on 18 Dec 2026 from the article library (see CREDITS.md), including sector and export subjects (textiles, tyres, fruit, nuts, steel, generators, gym kit, handicrafts) for the sector and export lanes.
+  - Air photos: air-cargo-hold-view_01, plane-klm-runway_01, plane-jal-cargo-sky_01. 61 photos were imported on 18 Dec 2026 from the article library (see CREDITS.md), including sector and export subjects (textiles, tyres, fruit, nuts, steel, generators, gym kit, handicrafts) for the sector and export lanes.
 - **New photos:**
   - Look in the library first; search only when nothing there fits and wasn't used in the last 7 days.
   - How to search (owner approval 18 Dec 2026; the Pexels API key is invalid and Pexels has paused new keys, so don't use the API):
@@ -212,7 +212,8 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
     - or Wikimedia Commons through its API (commons.wikimedia.org/w/api.php, `prop=imageinfo&iiprop=url|size|extmetadata`): only Public domain or CC0 files, never CC BY or CC BY-SA;
     - if a site refuses automated access or a host is blocked, don't work around it: use another source or the library.
   - Licences: Unsplash License, Pexels License, or Public domain/CC0 (never Unsplash+, Getty or any paid image).
-  - Check at full resolution: no recognisable faces, and no other logistics, clearing, forwarding, courier or ground-handling brands (DHL, UPS, FedEx, Kuehne+Nagel, DSV, DB Schenker, Bolloré/AGL, Expeditors, Menzies, Swissport, Siginon…). Crop the brand out or reject the photo.
+  - **No people (owner, 22 Dec 2026):** don't use photos where people who aren't part of Clearon are clearly visible, even without a face showing. Choose ships, containers, cranes, trucks, machines, warehouses and goods, mainly from Pexels and Unsplash. A vehicle whose driver is only an indistinct shape behind glass is acceptable. `plan.py` leaves out library photos that show people (`HAS_PEOPLE`); add to that list when you find another.
+  - Check at full resolution: no people, no recognisable faces, and no other logistics, clearing, forwarding, courier or ground-handling brands (DHL, UPS, FedEx, Kuehne+Nagel, DSV, DB Schenker, Bolloré/AGL, Expeditors, Menzies, Swissport, Siginon…). Crop the brand out or reject the photo.
   - Shipping lines, airlines, terminals and equipment brands are fine.
   - Reject anything soft, noisy or under 1600 px on the long side. Save new photos 2200 px tall when the original allows, so they work full screen in videos.
   - Name it `<subject>_NN.jpg`, save as JPEG without an ICC profile at native resolution, and add a line to brand/backgrounds/CREDITS.md (file, source page URL, photographer, licence, notes).

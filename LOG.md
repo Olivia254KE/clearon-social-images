@@ -706,3 +706,19 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 - Owner: teal backgrounds look bad; videos too monotonous (audio, transitions). Audit of 124 images, 12-23 Dec: 16 were 12% teal or more, 8 of them about half; hard scrim edge on 21 B; smudge behind the logo on 22 D and 23 D slide 1. Last 24 videos: only wipe/wipe_up, one drum pattern, 104-116 bpm, frozen posters.
 - Remade for 23 Dec and swapped into 12 scheduled posts (held.json updated for IG B): `posters/2026-12-23_c_craft-blank_v2.jpg` (off-white panel), `posters/2026-12-23_d_stuck-cargo_v2_01..05.jpg` + PDF v2 (full-width top fade; 2-5 unchanged), `posters/videos/2026-12-23_a_farm-machinery_v2.mp4` (highlife, light opening, cut/stack, navy end; offset 6500), `posters/videos/2026-12-23_b_gym-equipment_v2.mp4` (funk, photo opening, doors/slide, paper end; offset 6500). QA: reviewer passed C, D, Stories and covers; both videos fixed after r1 (pale first frame, logo over photo detail, music dropout) and re-checked by the author + qa_check, not re-reviewed.
 - Tools: music.py (9 styles), make_video.py (animated layers, new transitions/openings/end cards, least-recently-used look), render_kit.py (scrim_top, render_layers, scrim-edge check), qa_check.py (12% teal limit, music dropout, repeated look), build.py (skips superseded _vN files). Rules in CLAUDE.md section 9, QA_RUBRIC.md and INSIGHTS.md.
+
+### Scheduled by publish.py (2026-12-22 17:37 EAT)
+- instagram 2026-12-23T18:00 23 B: 6b2a8b23a250282f1de7df41
+- instagram 2026-12-23T20:30 23 E: 6b2a8b24a250282f1de7df4c
+- instagram 2026-12-23T08:00 23 A Story: 6b2a8b24f3df2518881ad948
+- instagram 2026-12-23T18:30 23 B Story: 6b2a8b25ecd38c6af9794c92
+- facebook 2026-12-23T08:00 23 A Story and 18:30 23 B Story (MCP): scheduled 22 Dec 17:50. Nothing held now; 23 Dec is full, so the 20:51 check has nothing to do.
+
+### Owner feedback session 2, 22 Dec 2026 (16:40-17:55 EAT)
+- Owner: full creative freedom (posters, videos, music); audience = commercial importers/exporters with large shipments; some videos blurry; no photos with clearly visible people who aren't Clearon's. All now standing rules (CLAUDE.md §1, §5, §9; INSIGHTS; QA_RUBRIC).
+- Blur cause: the files were sharp and Buffer sends them unchanged; small text (24-28 px) and enlarged 1600 px photos went soft after platform compression, and colour was untagged. Fixed in make_video.py / render_kit.py: 34 px minimum, no enlarged photos, one higher-bitrate export, bt709 tag.
+- 23 A and B videos rebuilt as short scenes and swapped in (IG, TikTok): `posters/videos/2026-12-23_a_farm-machinery_v3.mp4` (tabla; photo opening; pan, iris, stack, cut; paper end; photos tractor-aerial-field_01, tractors-field-harvest_01, port-cranes-sunset_01), `posters/videos/2026-12-23_b_gym-equipment_v3.mp4` (industrial; dark opening; doors, slide, cut, iris; navy end; photos gym-commercial-rows_01, treadmills-row_01, ship-cranes-dusk_01). Both 20.8 s, offset 4300. QA: fixed after r1 (timing, commas, grainy photo, snow); r2 self-reviewed because the reviewer hit the account's weekly usage limit.
+- Music: 6 new styles (15 in all): coastal, tabla, guzheng, industrial, afrobeat, synthwave. New transition: pan.
+- Photos added: 9 (last table in CREDITS.md). Blocked for showing people: tractor-field_01, mangoes-crates_01, air-night-apron_01, water-pumps_01, caliper-measuring_01.
+- TikTok photo posts published again on 22 Dec (10:00, 13:00): the outage looks over.
+- Note: the weekly usage limit resets 24 Dec 06:00 EAT, so the 23 Dec main run may fail; the next run should fill any gaps on 24 Dec.

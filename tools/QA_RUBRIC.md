@@ -40,7 +40,7 @@ Anything below 4 comes back with a specific, actionable fix ("headline wraps to 
 - Any fact, figure, date, fee, transit time or rule that is not from a Clearon article read this run or from the stable facts the task allows; any invented statistic, testimonial or client result; an example scenario presented as a real client.
 - Wrong or missing phone number, email or WhatsApp link.
 - Text clipped, overlapping, off the canvas or over the logo; a blank, black or broken frame in a video.
-- Another company's logo or branding, a real person's face, copyrighted music or imagery.
+- Another company's logo or branding, a clearly visible person who isn't part of Clearon (face or not), copyrighted music or imagery.
 - An image that looks amateur next to a professional logistics brand's feed.
 
 ## Verdict format (reviewer returns this, one line per asset)

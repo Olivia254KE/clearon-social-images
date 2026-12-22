@@ -36,9 +36,13 @@ def log_lines():
     return out
 
 
+# owner, 22 Dec 2026: no photos with clearly visible people who are not part of Clearon
+HAS_PEOPLE = {'tractor-field_01', 'mangoes-crates_01', 'air-night-apron_01', 'water-pumps_01', 'caliper-measuring_01'}
+
+
 def recent_usage(days_photo=7, days_page=28):
     log = log_lines()
-    photos = {os.path.basename(p)[:-4] for p in glob.glob(os.path.join(REPO, 'brand/backgrounds/*.jpg'))}
+    photos = {os.path.basename(p)[:-4] for p in glob.glob(os.path.join(REPO, 'brand/backgrounds/*.jpg'))} - HAS_PEOPLE
     today = now_eat().date()
     used_photos, used_pages = {}, {}
     # each section (from one heading to the next) is dated by the newest date anywhere in it, because

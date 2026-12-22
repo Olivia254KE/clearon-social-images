@@ -701,3 +701,8 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 6. Seasonal: none today (greeting cards due 25 and 26 Dec).
 7. Empty in the next 2 days: Wed 23 Dec only the 6 held posts (cap). Thu 24 Dec is left for the 23 Dec main run (one day ahead only).
 8. Owner action: none new. Still open: issue #1.
+
+### Owner feedback session, 22 Dec 2026 (16:00-16:30 EAT)
+- Owner: teal backgrounds look bad; videos too monotonous (audio, transitions). Audit of 124 images, 12-23 Dec: 16 were 12% teal or more, 8 of them about half; hard scrim edge on 21 B; smudge behind the logo on 22 D and 23 D slide 1. Last 24 videos: only wipe/wipe_up, one drum pattern, 104-116 bpm, frozen posters.
+- Remade for 23 Dec and swapped into 12 scheduled posts (held.json updated for IG B): `posters/2026-12-23_c_craft-blank_v2.jpg` (off-white panel), `posters/2026-12-23_d_stuck-cargo_v2_01..05.jpg` + PDF v2 (full-width top fade; 2-5 unchanged), `posters/videos/2026-12-23_a_farm-machinery_v2.mp4` (highlife, light opening, cut/stack, navy end; offset 6500), `posters/videos/2026-12-23_b_gym-equipment_v2.mp4` (funk, photo opening, doors/slide, paper end; offset 6500). QA: reviewer passed C, D, Stories and covers; both videos fixed after r1 (pale first frame, logo over photo detail, music dropout) and re-checked by the author + qa_check, not re-reviewed.
+- Tools: music.py (9 styles), make_video.py (animated layers, new transitions/openings/end cards, least-recently-used look), render_kit.py (scrim_top, render_layers, scrim-edge check), qa_check.py (12% teal limit, music dropout, repeated look), build.py (skips superseded _vN files). Rules in CLAUDE.md section 9, QA_RUBRIC.md and INSIGHTS.md.

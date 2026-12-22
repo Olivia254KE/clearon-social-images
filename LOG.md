@@ -649,3 +649,55 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 - instagram 2026-12-22T08:00 22 A Story: 6b2967397a792a6c599d2080
 - instagram 2026-12-22T18:30 22 B Story: 6b29673a7b445fa261067842
 - Evening check 21 Dec: held posts scheduled for 22 Dec (Instagram 4 via API; Facebook Stories A/B via MCP). Nothing held now.
+
+### Scheduled by publish.py (2026-12-22 07:01 EAT)
+- instagram 2026-12-23T07:30 23 A: 6b29f62d63db521ce11ef1e7
+- threads 2026-12-23T07:30 23 A: 6b29f62db3b57be55d186351
+- tiktok 2026-12-23T07:30 23 A: 6b29f62e8ce2727aa11c21f0
+- instagram 2026-12-23T10:00 23 C: 6b29f62eb73269c5661cd3f5
+- threads 2026-12-23T10:00 23 C: 6b29f62f63db521ce11ef1ee
+- tiktok 2026-12-23T10:00 23 C: 6b29f62fb3fbd43a63b05c51
+- instagram 2026-12-23T13:00 23 D: 6b29f62fb3b57be55d186358
+- tiktok 2026-12-23T13:00 23 D: 6b29f63063db521ce11ef319
+- threads 2026-12-23T18:00 23 B: 6b29f631b3b57be55d18635c
+- tiktok 2026-12-23T18:00 23 B: 6b29f631b3b57be55d186372
+- tiktok 2026-12-23T20:30 23 E: 6b29f632b3fbd43a63b05d72
+- x 2026-12-23T08:00 23 link (MCP): 6b29f697b73269c5661cfd26
+- facebook 2026-12-23T10:00 23 link (MCP): 6b29f6988ce2727aa11c4bbb
+- x 2026-12-23T10:30 23 A (MCP): 6b29f699b3b57be55d188eeb
+- linkedin 2026-12-23T11:00 23 link (MCP): 6b29f69a57f52dcb11f8d5c5
+- x 2026-12-23T12:00 23 C (MCP): 6b29f69ab73269c5661cfd38
+- facebook 2026-12-23T13:00 23 A (MCP): 6b29f69bb73269c5661cfd39
+- linkedin 2026-12-23T13:00 23 A (MCP): 6b29f69b63db521ce11f2767
+- facebook 2026-12-23T17:00 23 C (MCP): 6b29f69c57f52dcb11f8d5fe
+- linkedin 2026-12-23T17:00 23 D PDF (MCP): 6b29f69c57f52dcb11f8d60e
+- x 2026-12-23T17:00 23 B (MCP): 6b29f69db73269c5661d0410
+- facebook 2026-12-23T20:00 23 B (MCP): 6b29f69db3fbd43a63b082ed
+- x 2026-12-23T20:00 23 D slides 1, 2, 3, 5 (MCP): 6b29f69e57f52dcb11f8d610
+Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG 08:00 Story A, IG 18:30 Story B, FB 08:00 Story A, FB 18:30 Story B (held.json).
+
+## 2026-12-23 (Wed) set, built in the 22 Dec main run
+- 23 A `posters/2026-12-23_a_farm-machinery.jpg`: EDUCATIONAL "Not every farm machine is zero-rated": tractor-field_01 band (cab cropped out), white duty table: tractors/ploughs/harvesters largely zero-rated; pumps depend on product; mills/dryers/sorters may be general machinery; IDF and RDL still apply. Lane: India. Source: importing-agricultural-machinery-from-india-to-kenya/. QA: pass (spacing polished).
+- Story A `posters/stories/2026-12-23_a_farm-machinery_story.jpg` (IG sticker → farm machinery page, UTM instagram 2026-12-23_a). QA: fixed (r1 "tap the link" cue replaced by a WhatsApp ask that also works on Facebook).
+- 23 A video `posters/videos/2026-12-23_a_farm-machinery.mp4` (+ _cover.jpg): seed 20261224; wipe_up; pluck; 8 s; 14.6 s; offset 5600; headline "Farm machinery from India?". QA: pass.
+- 23 B `posters/2026-12-23_b_gym-equipment.jpg`: CTA "Heavy or bulky? Send weight and size": diagonal gym-equipment_01 photo over paper, drawn weight plate vs carton; strength machines/plates heavy, treadmills/bikes bulky; send invoice and packing list. Lane: China. Source: clearing-agent-for-gym-fitness-equipment-kenya/. QA: fixed (r1 headline, pill contrast; r2 pass).
+- Story B `posters/stories/2026-12-23_b_gym-equipment_story.jpg` (IG sticker → wa.me). QA: fixed (as B).
+- 23 B video `posters/videos/2026-12-23_b_gym-equipment.mp4` (+ _cover.jpg): seed 20261225; wipe; ambient; 8 s; 14.6 s; offset 5600; headline "Gym equipment from China?". QA: fixed (re-rendered from new B).
+- 23 C `posters/2026-12-23_c_craft-blank.jpg`: FILL IN THE BLANK "Exporting crafts? The ____ decides the paperwork" (answer: material): handicraft-baskets_01 over a teal panel; basket = plant product, carved bowl = wood product, beads may be imported. Lane: exports. Source: exporting-handicrafts-from-kenya/. QA: pass (caption fixed: no answer given away).
+- 23 D carousel 5 slides `posters/2026-12-23_d_stuck-cargo_01..05.jpg`, PDF `posters/docs/2026-12-23_d_stuck-cargo.pdf`: CHECKLIST "Cargo stuck at the port?": yard-lane-evergreen_01 hook; file to hand over (B/L or AWB, invoice + packing list, COO, KRA PIN); what the agent does first; written cost estimate before you commit; WhatsApp CTA. Lane: origin-neutral. Source: cargo-stuck-at-the-port-kenya/. QA: pass (LinkedIn caption opening fixed).
+- 23 E `posters/2026-12-23_e_korea-parts.jpg`: QUESTION OF THE DAY "Which parts are you buying from Korea?" (engines / filters / bearings; tell us the vehicle make and model each part fits): white, type-led, ship-open-sea_01 base strip. Lane: South Korea. Source: importing-spare-parts-from-south-korea-to-kenya/. QA: fixed (r1 EXW/FCA/FOB question repeated 25 Nov; r2 trademark fact repeated 19 Dec; redone simpler, final wording set by the reviewer and applied as written).
+- 23 link: air-freight-dubai-to-kenya (Dubai lane): batteries, power banks and perfumes need airline acceptance; DXB/DWC; tell us what is in the cartons before you book. X 08:00, FB 10:00, LinkedIn 11:00. QA: fixed (r1 chargeable-weight repeat).
+- New devices today: duty-status table with coloured tags, diagonal photo cut with plate-vs-carton icons, inline blank in a headline on teal, blue-band checklist slides with a blank cost estimate, three-colour type row over a ship strip.
+
+### Failures
+- TikTok 21 Dec 10:00 C (6b2754968853afb10b072b63), 13:00 D (6b275497cdca2b4c2a5adb27), 20:30 E (6b2754998853afb10b072b6c): "TikTok is currently experiencing issues with publishing photo posts" for the third day running (9 photo posts lost since 19 Dec; no A/B video errors). Not retried: TikTok is at its 10-post cap. Handled. If 22 Dec C/D/E fail too, make the TikTok C/D/E posts short videos until photo posts work again.
+
+### Summary (main run 2026-12-22 06:51)
+1. Push check: OK (main = origin/main; dry-run "Everything up-to-date"). Assets pushed after the gate; all 16 raw URLs returned 200.
+2. Quality gate: 9 feed images + PDF + 2 Stories + 2 videos + 29 captions; one fresh reviewer agent, 2 rounds plus an E confirmation. Passed first time: A, A video, C, D slides 1-5, A caption. Fixed: Story A, B, Story B, B video, E (redone), captions B/C/D (LinkedIn)/E/link. Dropped: none.
+3. Slots for Wed 23 Dec: 23 scheduled (IG 3, TikTok 5, Threads 3, X 5, FB 4, LinkedIn 3); 6 held for the 20:51 check (IG B Reel, IG E, IG/FB Stories A and B). Tue 22 Dec was already full.
+4. New creative: see the device line above. Photos added: none. tractor-field_01 shows two people (one a child) in the cab: cropped out here and noted in CREDITS.md.
+5. Failed posts: 3 TikTok photo posts on 21 Dec, see Failures. No new failures on LinkedIn, Facebook or X.
+6. Seasonal: none today (greeting cards due 25 and 26 Dec).
+7. Empty in the next 2 days: Wed 23 Dec only the 6 held posts (cap). Thu 24 Dec is left for the 23 Dec main run (one day ahead only).
+8. Owner action: none new. Still open: issue #1.

@@ -106,6 +106,8 @@ How to do it (set up 23 Dec from that request):
   Use them only as general topics for cost, question and document posts.
 - **No client shipment stories and no photos of client cargo (owner, 23 Dec: "take a reserved view").** A client may be buying for someone else.
   Rule in CLAUDE.md section 7.
+- [ ] General advice carousel made from this request: docs/series/5_urgent-air-cargo_01..04.jpg. Use it once as a card carousel in the week of 4 Jan
+  2027, in place of a card, after the usual checks and review (page: air-freight-india-to-kenya or exw-vs-fob-india-to-kenya). Tick when scheduled.
 - Rates for these goods in the EAC tariff (CET 2022, June 2023 version, kra.go.ke/images/publications/CET-2022-version-June-2023.pdf), with no
   Kenyan change in the June 2024, 2025 and 2026 Gazettes (checked 23 Dec 2026):
   lifts 8428.10.00, 0%; weighing machines over 30 kg 8423.82.00 and 8423.89.00, 0%; bakery machinery 8438.10.00 and bakery ovens 8417.20.00, 0%;

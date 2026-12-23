@@ -108,13 +108,14 @@ How to do it (set up 23 Dec from that request):
   Rule in CLAUDE.md section 7.
 - [ ] General advice carousel made from this request: docs/series/5_urgent-air-cargo_01..04.jpg. Use it once as a card carousel in the week of 4 Jan
   2027, in place of a card, after the usual checks and review (page: air-freight-india-to-kenya or exw-vs-fob-india-to-kenya). Tick when scheduled.
+- Wording (owner, 23 Dec): EPR is a **permit**, not a certificate. Write "NEMA EPR permit" in every post, even where a source page says certificate.
 - Rates for these goods in the EAC tariff (CET 2022, June 2023 version, kra.go.ke/images/publications/CET-2022-version-June-2023.pdf), with no
   Kenyan change in the June 2024, 2025 and 2026 Gazettes (checked 23 Dec 2026):
   lifts 8428.10.00, 0%; weighing machines over 30 kg 8423.82.00 and 8423.89.00, 0%; bakery machinery 8438.10.00 and bakery ovens 8417.20.00, 0%;
   laser cutting 8456.11.00, 0%; numerically controlled bending 8462.22 to 8462.26, 0%; musical boxes 9208.10.00, 10%.
   The exact code of the ice cream baking machine is not confirmed. 0% duty is not tax-free: IDF and RDL still apply. Lifts also pay 16% VAT (owner,
   23 Dec): on an example KSh 3,400,000 of lifts, duty 0, VAT 544,000, IDF 85,000, RDL 68,000, total 697,000. For other 0% goods confirm VAT first.
-- Lifts also needed a NEMA EPR certificate and a Certificate of Conformity (owner, 23 Dec).
+- Lifts also needed a NEMA EPR permit and a Certificate of Conformity (owner, 23 Dec).
 - Owner's real customer questions: none yet, asked 23 Dec.
 
 ## OWNER FEEDBACK, 23 Dec 2026: video test (keep in every weekly rewrite until decided)

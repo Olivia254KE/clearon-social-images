@@ -761,3 +761,6 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 
 ### Owner feedback session 10, 23 Dec 2026 (no votes or comment requests)
 - Owner: "Change all posts". From the 24 Dec main run no post asks for votes or comments; cards close with a useful next step. CLAUDE.md section 7, QA_RUBRIC.md item 16, captions.py help, qa_check.py (now fails such captions) and the TikTok retry closings updated. Posts already in the Buffer queues for 23 and 24 Dec were left as they are.
+
+### Owner feedback session 11, 23 Dec 2026 (products handled)
+- Owner listed products Clearon has handled: topics and official duty rates saved in INSIGHTS.md. A "Real shipment" sample was sent to the owner; do not use that format until the owner confirms it.

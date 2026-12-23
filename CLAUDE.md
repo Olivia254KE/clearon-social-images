@@ -157,7 +157,7 @@ Five pieces, each on a different topic:
 | Day | Series | Format |
 |---|---|---|
 | Monday (from 11 Jan) | **Follow the Container** | Carousel. One example 40ft container from China, six weekly episodes: Order, Factory, Loading, At sea, Mombasa, Your site. Each shows one decision, what the importer chose and why, then names the next episode. After episode 6 start a new container on another lane. |
-| Tuesday (from 12 Jan) | **Ask a Clearing Agent** | One image, numbered. One question, one plain answer, what to have ready. Use the owner's list of real customer questions in INSIGHTS.md first; until there is one, use a question from a Clearon page's FAQ and never say a customer asked it. |
+| Tuesday (from 12 Jan) | **Ask a Clearing Agent** | One image, numbered. One question, one plain answer, what to have ready. Start with the owner's list of what customers usually don't know in INSIGHTS.md; after that, use a question from a Clearon page's FAQ. Never say a customer asked it. |
 | Wednesday (from 13 Jan), answer Thursday | **Spot the Mistake** | Wednesday: an example document with one fault. Thursday: the same document, fault marked, with the fix. The Thursday answer is not a repeat. Never schedule the first without the second. |
 | Friday (from 8 Jan) | **What Will It Really Cost?** | Carousel. Duty, VAT, IDF and RDL worked out on an example order. |
 

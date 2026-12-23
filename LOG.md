@@ -767,3 +767,6 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 
 ### Owner feedback session 12, 23 Dec 2026 (client privacy)
 - Owner: no client shipment stories or cargo photos; general advice only. Rule in CLAUDE.md section 7. The "Real shipment" idea is dropped; nothing from it was posted.
+
+### Owner feedback session 13, 23 Dec 2026 (what customers don't know)
+- Owner described the gaps customers usually have: taxes seen as one fee, permits, PVoC, destination inspection at a penalty. Saved in INSIGHTS.md as the first topics for "Ask a Clearing Agent" (from Tue 12 Jan). Nothing was scheduled.

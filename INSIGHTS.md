@@ -117,7 +117,14 @@ How to do it (set up 23 Dec from that request):
   The exact code of the ice cream baking machine is not confirmed. 0% duty is not tax-free: IDF and RDL still apply. Lifts also pay 16% VAT (owner,
   23 Dec): on an example KSh 3,400,000 of lifts, duty 0, VAT 544,000, IDF 85,000, RDL 68,000, total 697,000. For other 0% goods confirm VAT first.
 - Lifts also needed a NEMA EPR permit and a Certificate of Conformity (owner, 23 Dec).
-- Owner's real customer questions: none yet, asked 23 Dec.
+- **What customers usually don't know (owner, 23 Dec 2026).** The owner says there is a big information gap about customs. Use these first for "Ask a Clearing Agent",
+  and as topics for other posts. The owner gave themes, not customers' own words: don't put them in quotation marks or say a customer asked them.
+  "Many importers think tax is one fee" is fine.
+  1. They don't know which taxes apply, and may think tax is a single fee. (Duty, VAT, IDF and RDL, each explained; rate rules in CLAUDE.md section 7.)
+  2. They don't know that some goods need permits. (Name the goods and the agency; never imply every cargo needs one.)
+  3. They don't know that some goods need PVoC inspection before shipping.
+  4. They are surprised by destination inspection at a penalty when PVoC was missed. (Page: what-happens-if-you-ship-goods-to-kenya-without-a-certificate-of-conformity-...)
+  Customers are inquisitive: explain plainly, one idea per post, never as if the reader should have known.
 
 ## OWNER FEEDBACK, 23 Dec 2026: video test (keep in every weekly rewrite until decided)
 - Owner approved: videos A and B on Facebook as Reels in place of the stills, video B on LinkedIn, no Facebook Stories.

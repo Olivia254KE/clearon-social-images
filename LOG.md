@@ -754,3 +754,7 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 
 ### Owner feedback session 8, 23 Dec 2026 (weekly series)
 - Owner approved four weekly series from Fri 8 Jan 2027, in place of existing cards, volume unchanged. Rules in CLAUDE.md section 7, notes in INSIGHTS.md, samples and design source in docs/series/. Owner's corrections: name the goods and duty rate in every tax example; no votes or comment requests. Nothing was scheduled in this session.
+
+### Owner feedback session 9, 23 Dec 2026 (duty rates)
+- Owner asked whether furniture is 35% or 45%: the EAC Gazette of 30 June 2026 sets 45% for Kenya on 9403.10 to 9403.70 for one year. Cost samples in docs/series/ remade (HS 9403.50, total KSh 2,471,800) with date, source and disclaimer on each slide. Rules in CLAUDE.md section 7. Nothing was scheduled.
+- For the owner: the website page clearing-agent-for-furniture-commercial-fittings-kenya still says "usually 35%".

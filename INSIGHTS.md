@@ -93,9 +93,14 @@ How to do it (set up 23 Dec from that request):
   account) had 1 comment in total, although more than half ended in a question or a choice. So the series do not depend on replies.
 - Judge the series after four weeks (first review after 5 Feb 2027) on views, saves, shares, follows and WhatsApp chats if known,
   against the other cards of the same weeks. Do not judge them on comments.
-- Duty rates usable now, from Clearon pages: furniture, usually 35% (clearing-agent-for-furniture-commercial-fittings-kenya; say nothing
-  about furniture from China, whose policy position is unclear); tractors, ploughs and harvesters, largely 0%, IDF and RDL still apply and VAT
-  depends on classification, so give no VAT figure (importing-agricultural-machinery-into-kenya).
+- Owner, 23 Dec: one rate never covers a whole category, rates change, and posts stay online for years. So: exact product and HS code,
+  date and source on the image, and an offer to check the reader's own goods (rules in CLAUDE.md section 7).
+- Duty rates checked in EAC Gazette Vol. AT 1 No. 16 of 30 June 2026, for Kenya, one year (re-check each time; new Gazette expected mid-2027):
+  - 9403.10.00 to 9403.70.00, furniture: 45% instead of 35% (item 219, page 30). Seats (94.01) are not in that item.
+  - 8304.00.00, desktop filing cabinets and desk trays of base metal: 35% or US$350 a tonne, whichever is higher (item 177).
+  - 9619.00.90, baby diapers: 35% instead of 25% (item 220).
+  - Say nothing about furniture from China: the policy position is unclear.
+- Farm tractors, ploughs, harvesters: Clearon's page says largely 0%, not yet checked in the tariff. Road tractors for semi-trailers are different.
 - Owner's rate list (product, rate): none yet, asked 23 Dec.
 - Owner's real customer questions: none yet, asked 23 Dec.
 

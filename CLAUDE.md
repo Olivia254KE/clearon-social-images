@@ -204,6 +204,7 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
   - transit to Uganda, Rwanda and the DRC; export clearing; anything else stated on Clearon's website.
   - Never: years in business, client counts, prices, transit times, sailing days, testimonials, results or statistics.
   - Never call a carrier a "partner".
+- **Never market containers for sale (owner, 23 Dec 2026).** Clearon supplies containers only on order, and advertising them attracts buyers who are not serious. No post may offer or promote containers for sale (new, used or converted), even if a Clearon page mentions it. Shipping cargo in containers and photos of containers stay fine.
 - **CFS nomination (owner, 12 and 13 Dec 2026):** the KPA/KRA directive to clear domestic containers at nominated CFSs (announced for 10 Dec 2025) was SUSPENDED; containers are still cleared at the port in Mombasa. Never say CFS nomination is required, mandatory or automatic, and never reuse the 3 Dec or 9 Dec 2026 CFS posts or their facts. Shipping-line notices online that call it in force do not override the owner.
 - **Words that need a source** (the caption check flags them): guarantee, cheapest, fastest and similar.
 - **Contact details on every post:**

@@ -692,3 +692,43 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 - Owner approves the videos and music; wants more creativity, long-form videos, a weekly trend review and more Kenyan sound. Now in CLAUDE.md §5 (Monday trend review), §7 (Thursday long-form B), §9 (Kenyan sound at least every second video) and INSIGHTS.md.
 - Tools: music.py +6 Kenyan styles (21 in all; 104 test tracks, no dropouts); make_video.py picks a Kenyan style at least every second video and allows long videos up to 60 MB (74 s test: 45 MB, sharp at 62 s); captions.py/publish.py send a long_video to Facebook and LinkedIn (format accepted in Buffer drafts, since deleted).
 - Reviewer checklist extended (owner, 22 Dec 2026): audience, no people, teal, blur, variety and Kenyan sound on every asset; source checks for trend posts; story checks for long-form (CLAUDE.md §10, QA_RUBRIC.md).
+
+### Scheduled by publish.py (2026-12-23 07:14 EAT)
+- instagram 2026-12-24T07:30 24 A: 6b2b4a86a30292cd8348208e
+- threads 2026-12-24T07:30 24 A: 6b2b4a870e2d6912eccf86f6
+- tiktok 2026-12-24T07:30 24 A: 6b2b4a8726d3a0dbe5644126
+- instagram 2026-12-24T10:00 24 C: 6b2b4a88a30292cd834820a0
+- threads 2026-12-24T10:00 24 C: 6b2b4a89a7f3c17585b886e2
+- tiktok 2026-12-24T10:00 24 C: 6b2b4a89c966e5f43c07c5bb
+- instagram 2026-12-24T13:00 24 D: 6b2b4a8a0e2d6912eccf872f
+- tiktok 2026-12-24T13:00 24 D: 6b2b4a8ae4cc67a486e50334
+- threads 2026-12-24T18:00 24 B: 6b2b4a8ba7f3c17585b88798
+- tiktok 2026-12-24T18:00 24 B: 6b2b4a8bc966e5f43c07c601
+- tiktok 2026-12-24T20:30 24 E: 6b2b4a8cc966e5f43c07c602
+- MCP (Buffer connector), 2026-12-24: x 08:00 link 6b2b4a9ba30292cd834823a2; facebook 10:00 link 6b2b4a9d0e2d6912eccf87d0; x 10:30 A 6b2b4a9a26d3a0dbe5644241; linkedin 11:00 link 6b2b4a9ec966e5f43c07c79f; x 12:00 C 6b2b4ac5a7f3c17585b8948a; facebook 13:00 A 6b2b4ac5c966e5f43c07ccc3; linkedin 13:00 D (PDF) 6b2b4ac6c966e5f43c07ccd7; facebook 17:00 C 6b2b4ac7a7f3c17585b895fb; linkedin 17:00 B 6b2b4ac8e4cc67a486e51543; x 17:00 B 6b2b4ac9a30292cd8348323e; facebook 20:00 B 6b2b4aca0e2d6912eccf9908; x 20:00 D 6b2b4acba7f3c17585b898ae.
+
+## 2026-12-24 (Thu) set, built in the 23 Dec main run
+- 24 A `posters/2026-12-24_a_measure-first.jpg`: EDUCATIONAL "Measure it before you buy it" (heavy cargo): excavator-lowloader_01 with length and height arrows; 2,000 kg can fit a container, 800 kg at 7 m x 3 m may be harder and cost more. Lane: worldwide project cargo. Source: how-to-ship-oversized-and-heavy-cargo-to-kenya-what-importers-need-to-know-before-shipping/. QA: pass.
+- Story A `posters/stories/2026-12-24_a_measure-first_story.jpg` (IG sticker: heavy cargo page). QA: fixed (space under the logo).
+- 24 A video `posters/videos/2026-12-24_a_measure-first.mp4` (+ _cover.jpg): isukuti; light opening, photo end; 30 s; offset 4300; photos excavator-lowloader_01, roro-ship-wallenius_01, loader-on-trailer_01, excavators-rows_01. QA: fixed (weight claim over the wrong machine, JCB lettering on the end card).
+- 24 B `posters/2026-12-24_b_transit-partner.jpg`: CTA "You book the ocean. We run the Kenyan leg." (freight forwarders; Uganda, Rwanda, DRC): three stepped hand-over cards on container-maersk-road_01; send B/L, destination, invoice, packing list. Lane: transit. Source: mombasa-transit-partner-for-freight-forwarders/. QA: fixed (contrast, orphan word).
+- Story B `posters/stories/2026-12-24_b_transit-partner_story.jpg` (IG sticker: wa.me). QA: fixed (as B).
+- 24 B video `posters/videos/2026-12-24_b_transit-partner.mp4` (+ _cover.jpg): chakacha; photo opening, paper end; 30 s; offset 4300; photos port-cranes-viaduct_01, truck-fog-highway_01, ship-cranes-night_01, container-maersk-road_01, truck-highway-hills_01. QA: fixed (cranes behind "Kampala" replaced by road photos).
+- 24 C `posters/2026-12-24_c_coffee-eudr.jpg`: QUICK TIP "Coffee for the EU? Map the farms": giant 30 DEC beside coffee-sack-kenya_01; EUDR applies 30 Dec 2026 (large and medium operators), 30 June 2027 (small and micro); farm GPS needed; dates confirmed on the European Commission page. Lane: exports. Source: exporting-coffee-tea-from-kenya/. QA: pass (TikTok title fixed).
+- 24 D carousel 6 slides `posters/2026-12-24_d_roofing-checks_01..06.jpg`, PDF `posters/docs/2026-12-24_d_roofing-checks.pdf`: CHECKLIST "Roofing sheets from China: 4 checks before they leave the factory" (thickness and coating in writing; 48 h on the draft CoC; dry packing; length then weight); roof-sheets-blue_01, steel-coils_01. Lane: China. Source: importing-roofing-sheets-from-china-to-kenya/. QA: fixed (slides 1, 2, 4, 6).
+- 24 E `posters/2026-12-24_e_line-stopper.jpg`: QUESTION OF THE DAY "Which missing input stops your line first?" (raw material / packaging / chemicals / spare part): 2x2 tiles on bagged-material-warehouse_01. Lane: manufacturers. Source: clearing-agent-for-manufacturers-raw-materials-kenya/. QA: pass.
+- 24 link: importing-food-processing-machinery-from-italy-to-kenya (Italy lane): ask what the quotation leaves out (panels, dies, conveyors, spares, installation). X 08:00, FB 10:00, LinkedIn 11:00. QA: fixed (X wording).
+- New devices today: dimension arrows on a real photo, stepped hand-over cards, giant stacked date beside a photo rail, strapped-bundle and container-fill drawings, 2x2 answer tiles.
+
+### Failures
+- None new. The 3 TikTok photo errors of 21 Dec were already handled (22 Dec run). No failed posts on LinkedIn, Facebook or X since 21 Dec.
+
+### Summary (main run 2026-12-23 06:51)
+1. Push check: OK ("Everything up-to-date"). 17 of 17 raw URLs returned 200.
+2. Quality gate: 10 feed images + PDF + 2 Stories + 2 videos + 29 captions; one fresh reviewer, 2 rounds, all pass. Passed first time: A, C, D slides 3 and 5, E. Fixed: both Stories, both videos, B, D slides 1/2/4/6, three captions. Dropped: none.
+3. Slots for Thu 24 Dec: 23 scheduled (IG 3, TikTok 5, Threads 3, X 5, FB 4, LinkedIn 3); 6 held for the 20:51 check (IG B Reel, IG E, IG and FB Stories A and B). Wed 23 Dec was already full.
+4. New creative: see the devices line; both videos use Kenyan styles. Photos added: 10 (CREDITS.md), all heavy cargo, steel, coffee, bagged material and trucks. The two road photos show right-hand traffic: replace when an East African road photo is found.
+5. Failed posts: none new.
+6. Seasonal: Chinese New Year date (6 Feb 2027) in the D caption. Greeting cards due 25 and 26 Dec.
+7. Empty in the next 2 days: Thu 24 Dec only the 6 held posts (cap); Fri 25 Dec is left for the 24 Dec main run (one day ahead only).
+8. Owner action: none new. Note: the Buffer connector lacks the permission for its new upload_asset tool, but image and PDF links in create_post still work. If Buffer ever stops accepting links, the connector must be reconnected.

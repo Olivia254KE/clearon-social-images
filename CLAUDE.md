@@ -199,7 +199,7 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
 - **Creative freedom (owner, 22 Dec 2026):** you have full creative control of posters, videos and music. Try new layouts, story shapes, camera moves, type treatments and sounds, and aim to surprise. Only these limits stay: true facts, the brand, real photos, the photo content rule, contact details, no teal backgrounds, and sharp, readable results.
 - **Tools:** HTML rendered with Playwright through `tools/render_kit.py`.
   - Fonts: @fontsource Anton (headlines, uppercase) and Poppins (body). Icons: lucide-static.
-  - Never use Canva, AI images, fake-realistic drawn scenes, grid or blueprint textures, or a blurred poster copy as a background.
+  - Never use AI images, fake-realistic drawn scenes, grid or blueprint textures, or a blurred poster copy as a background.
 - **Brand:** navy #002244, deep navy #001a35, teal #00b9ab, blue #3079ff, white, off-white #f5f1ea.
   - **Teal is an accent only (owner, 22 Dec 2026):** never a background, panel or large box. Use it for a thin line, an icon, a tag or one phrase on navy. On light backgrounds use the deeper teal #00857b for text. Backgrounds are navy, white, off-white or a real photo. `qa_check.py` fails an image that is more than 12% teal.
   - Logo: brand/logo_white.png (on dark) or brand/logo_color.png (on light), about 120 px wide in a top corner, class `logo`. Over a photo, shade it with `scrim_top()` (a full-width fade from the top), never a dark patch in the corner: on open sky that looks like a smudge. `render()` reports any see-through gradient that stops at the edge of its box. No boxes around the logo.
@@ -348,3 +348,19 @@ Append to LOG.md and print, briefly (the per-asset lines and the "Scheduled this
 6. Any seasonal post.
 7. Empty slots in the next 2 days, and why.
 8. Anything only the owner can fix (connector reconnect, blocked host). Raise this as an `[ACTION NEEDED]` issue too; otherwise stay silent.
+
+---
+
+## Long chats: hand over automatically (owner, 23 Dec 2026)
+Applies to chats the owner is talking in, not to scheduled runs (those start fresh every time).
+When this chat has been summarised (compacted) once, or its context passes about 150,000 tokens, finish the
+current job first, then hand over without being asked:
+1. Write a handover in Markdown, under 900 words: what this work is, the owner's decisions still in force, what is
+   done, open items and questions, known problems, where things are. No passwords, keys or private details.
+   This repository is public: do not save the handover here; give it as text only.
+2. If the `create_session` tool is available, start a new chat with this repository, a title of "<topic> (continued)",
+   the same tags, and the handover text as its first message, ending with: "Reply with a two-line summary of where
+   things stand, then wait for the owner. Start no work." Then give the owner the new chat's link and ask them to carry on there.
+3. If that tool is missing, or the call fails, give the handover as your final message. The daily watchdog check
+   ("Task watchdog" chat) looks for long chats and opens the new one from it.
+Hand over once only, and never in the middle of a job.

@@ -59,7 +59,7 @@ Last review: week of 14-20 Dec 2026 (fifth review). Anything not listed as a cha
 - X: keep the 08:00 article link with the tracked URL in the text; it is X's best-reaching slot.
 - Threads: stay at three posts a day (A, B, one card). Do not add slots on any platform.
 - Keep contact details on every post, JPG images only, confirmed claims about Clearon only, no invented statistics,
-  no Canva, no AI images, and stay within 10 scheduled posts per channel.
+  no AI images, and stay within 10 scheduled posts per channel.
 
 ## Watch (not enough evidence yet; no change)
 - Instagram: views per post have fallen several weeks at steady volume, and Reels reach least there while carousels

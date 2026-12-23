@@ -758,3 +758,6 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 ### Owner feedback session 9, 23 Dec 2026 (duty rates)
 - Owner asked whether furniture is 35% or 45%: the EAC Gazette of 30 June 2026 sets 45% for Kenya on 9403.10 to 9403.70 for one year. Cost samples in docs/series/ remade (HS 9403.50, total KSh 2,471,800) with date, source and disclaimer on each slide. Rules in CLAUDE.md section 7. Nothing was scheduled.
 - For the owner: the website page clearing-agent-for-furniture-commercial-fittings-kenya said "usually 35%"; corrected on the live page the same day, owner-approved.
+
+### Owner feedback session 10, 23 Dec 2026 (no votes or comment requests)
+- Owner: "Change all posts". From the 24 Dec main run no post asks for votes or comments; cards close with a useful next step. CLAUDE.md section 7, QA_RUBRIC.md item 16, captions.py help, qa_check.py (now fails such captions) and the TikTok retry closings updated. Posts already in the Buffer queues for 23 and 24 Dec were left as they are.

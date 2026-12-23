@@ -200,8 +200,12 @@ def check_caption(i, c):
                 fail(n, f'incomplete UTM: {u}')
     if re.search(r'wa\.me/\S*utm_', t): fail(n, 'UTM on a wa.me link')
     if pf in ('instagram', 'tiktok') and re.search(r'https?://', t): fail(n, 'URL in IG/TikTok caption (say "link in bio")')
-    if c.get('card') and '?' not in t.split('\n\n')[-1] + t[-400:]:
-        fail(n, 'card caption should end with a question or comment prompt')
+    # owner, 23 Dec 2026: no post asks for votes or comments; cards close with a useful next step instead
+    bait = re.search(r"\b(vote|votes|voting|poll|comments?)\b|tell us (below|which|your)|let us know below|(?<!Route )\bA(, B)*(, C)? or [BCD]\b|👇", t, re.I)
+    if bait: fail(n, f'asks for votes or comments ("{bait.group(0)}"): close with a useful next step instead')
+    if c.get('card') and pf != 'x':
+        last = [p for p in t.split('\n\n') if p.strip() and not re.fullmatch(r'(#\w+\s*)+', p.strip())][-1]
+        if '115007849' in last: fail(n, 'card has no closing line after the contact line (masters.json "question")')
     banned = ['guarantee', 'cheapest', 'best price', 'fastest', '#1', 'number one', 'clients say', 'testimonial']
     for b in banned:
         if b in t.lower(): fail(n, f'risky claim word: "{b}"')

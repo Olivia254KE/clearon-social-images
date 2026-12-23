@@ -35,7 +35,7 @@ Anything below 4 comes back with a specific, actionable fix ("headline wraps to 
 
 ## E. Captions (per platform)
 15. **Opening line**: the first line hooks (the feed cuts captions after 1 to 2 lines); emoji used sparingly and purposefully.
-16. **CTA**: one clear, specific ask (what to send, and that WhatsApp is the way); cards end with a question that invites comments; carousels invite swipe and save.
+16. **CTA**: one clear, specific ask (what to send, and that WhatsApp is the way); cards close with one useful next step (a WhatsApp offer, save, or share) and no post asks for votes or comments, on the image or in the caption; a question used as a hook is answered in the same post; carousels invite swipe and save.
 17. **Platform fit**: LinkedIn professional and fuller; Facebook friendly; X tight; IG/TikTok say "link in bio"; YouTube title says what a buyer would search for. Contact line present; UTM links correct (qa_check verifies).
 
 ## Hard fails (any one means redo, whatever the scores)

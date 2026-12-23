@@ -5,7 +5,7 @@
   python3 tools/captions.py show                            # print every built caption, for reading over
 
 Claude still writes every sentence: a long text (Instagram, Facebook, LinkedIn), a short text (TikTok),
-an X text, and the question for cards. The script only does the mechanical part the same way every time: tracked
+an X text, and the closing line for cards ("question"). The script only does the mechanical part the same way every time: tracked
 links, "link in bio", the contact line, hashtags per platform, alt text, the slot each asset goes to (CLAUDE.md §7,
 from plan.py's empty slots), videos on the A/B video slots (Instagram, TikTok, YouTube Shorts, Facebook Reels; B on LinkedIn), Stories, the LinkedIn PDF and X's 4-image limit.
 Any platform text can be replaced word for word with "override": {"<platform>": "<full caption>"}.
@@ -14,7 +14,7 @@ masters.json: a list of
   {"date": "2026-12-19", "letter": "a|b|c|d|e|link", "page": "importing-footwear-from-china-to-kenya",
    "long": "...", "short": "... (keep it under about 250 characters)", "x": "... (under about 200)",
    "linkedin": "... (optional, default: long)",
-   "question": "... ? (cards: required)", "hashtags": ["ChinaToKenya", "Footwear"],
+   "question": "closing line (cards: required): a useful next step, never a vote or a request for comments", "hashtags": ["ChinaToKenya", "Footwear"],
    "images": [{"path": "posters/...jpg", "alt": "..."}],            # carousel: every slide, in order
    "video": "posters/videos/...mp4", "title": "TikTok title (optional)",
    "yt_title": "YouTube title for A and B: the words a buyer would search for, under 100 characters",

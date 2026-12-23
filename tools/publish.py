@@ -157,7 +157,7 @@ def build_input(p, via):
         t = p.get('title', '').strip()
         if not p.get('video') or not t or len(t) > 100 or re.search('[<>]', t + inp['text']):
             raise ValueError(f'{p.get("label")} youtube: needs a video, a title of 1-100 characters, and no < or >')
-        md['youtube'] = {'title': t, 'type': 'short', 'categoryId': '27', 'privacy': 'public', 'madeForKids': False}
+        md['youtube'] = {'title': t, 'type': 'regularVideo' if p['video'].endswith('_wide.mp4') else 'short', 'categoryId': '27', 'privacy': 'public', 'madeForKids': False}
     if p.get('story'):
         if ch not in ('instagram', 'facebook'):
             raise ValueError(f'{p.get("label")} {ch}: Stories go only to Instagram and Facebook')

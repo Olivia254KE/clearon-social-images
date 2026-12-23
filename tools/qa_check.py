@@ -124,15 +124,18 @@ def check_video(p, sheet_dir, thumb_ms=None):
     v = v[0]
     if v['codec_name'] != 'h264': fail(n, f"codec {v['codec_name']}, must be h264")
     if v.get('pix_fmt') != 'yuv420p': fail(n, f"pix_fmt {v.get('pix_fmt')}, must be yuv420p")
-    if (v['width'], v['height']) != (1080, 1920): fail(n, f"{v['width']}x{v['height']}, expected 1080x1920")
+    wide = p.endswith('_wide.mp4')                         # narrated film for YouTube, Facebook and LinkedIn (tools/long_video.py)
+    want = (1920, 1080) if wide else (1080, 1920)
+    if (v['width'], v['height']) != want: fail(n, f"{v['width']}x{v['height']}, expected {want[0]}x{want[1]}")
     if v.get('color_space') != 'bt709' and check_variety_applies(p):
         fail(n, 'not tagged bt709: phones may show the brand colours wrongly')
     if not a: fail(n, 'no audio track')
     elif a[0]['codec_name'] != 'aac': fail(n, f"audio {a[0]['codec_name']}, must be aac")
     size = os.path.getsize(p)
-    cap = 15 if dur <= 40 else 60                          # long-form (owner, 22 Dec 2026): 60-120 s
+    cap = 15 if dur <= 40 else 90 if wide else 60                          # long-form (owner, 22 Dec 2026): 60-120 s
     if size > cap * 1024 * 1024: fail(n, f'{size/1e6:.1f} MB, must be under {cap} MB')
-    if dur < 9 or dur > 125: fail(n, f'duration {dur:.1f}s outside 9-125s')
+    top = 360 if wide else 125
+    if dur < 9 or dur > top: fail(n, f'duration {dur:.1f}s outside 9-{top}s')
     # first frame branded, not blank/black
     f0 = frame_at(p, 0.0)
     st = ImageStat.Stat(f0.convert('L'))
@@ -155,13 +158,13 @@ def check_video(p, sheet_dir, thumb_ms=None):
     # frame strip every 0.5 s for the visual review (transitions, overlaps, end card)
     if sheet_dir:
         os.makedirs(sheet_dir, exist_ok=True)
-        ts = [i * 0.5 for i in range(int(dur / 0.5))]
+        gap = 2 if wide else .5; ts = [i * gap for i in range(int(dur / gap))]; ch = 101 if wide else 320
         fr = [frame_at(p, t, 180) for t in ts]
         cols = 12
         rows = (len(fr) + cols - 1) // cols
-        sh = Image.new('RGB', (cols * 180, rows * 320), (40, 40, 40))
+        sh = Image.new('RGB', (cols * 180, rows * ch), (40, 40, 40))
         for i, f in enumerate(fr):
-            sh.paste(f.resize((180, 320)), ((i % cols) * 180, (i // cols) * 320))
+            sh.paste(f.resize((180, ch)), ((i % cols) * 180, (i // cols) * ch))
         out = os.path.join(sheet_dir, n.replace('.mp4', '_qa_sheet.jpg'))
         sh.save(out, quality=85)
         print(f'     frame sheet (every 0.5s, read left to right): {out}')

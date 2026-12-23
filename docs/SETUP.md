@@ -31,3 +31,7 @@ Moved out of CLAUDE.md (18 Dec 2026) so the daily runs do not load it. Read it o
 - **Watch:**
   - runs between 30 Nov and 3 Dec did not happen; check that the new schedule really fires;
   - in this session, probes of the photo search sites were refused, so no new photos were added.
+
+## Narrated long videos (added 23 Dec 2026)
+`python3 tools/long_video.py setup` installs the voice into the work folder, about 700 MB, once per cloud session: the packages kokoro-onnx,
+soundfile and faster-whisper from PyPI, and the Kokoro-82M model (Apache 2.0) from huggingface.co. If either host is blocked, make a normal Thursday video.

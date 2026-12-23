@@ -313,7 +313,8 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
 
 - **Video covers:** every Instagram and TikTok video sets thumbnailOffset (Facebook and LinkedIn don't take one) (the middle of the first slide, as printed by the template). If Buffer rejects it, schedule the still instead.
 - **Rejections:** if a platform rejects a multi-image post, post slide 1 only and say the full version is on Instagram. If it rejects a video, post the still. Record every error and keep scheduling the other channels.
-- **Captions:** the first line hooks; emoji are sparing; there is one specific ask; carousel captions invite swiping and saving.
+- **Follow line (owner, 23 Dec 2026):** one post per channel per day asks people to follow (YouTube: subscribe). `captions.py build` adds it above the contact line; don't write it yourself, and don't add a second one. If it reports a channel without one (usually X, when the text is too long), shorten that day's `x` text for A or B and build again. The correct X account is **@ClearonKenya** (owner, 23 Dec 2026).
+- **Captions:** the first line hooks; emoji are sparing; there is one specific ask (the follow line does not count as one); carousel captions invite swiping and saving.
 
 ## 12. Repository (memory and image host)
 - **Repo:** `Olivia254KE/clearon-social-images` (public); commit and push straight to main.
@@ -347,3 +348,4 @@ Append to LOG.md and print, briefly (the per-asset lines and the "Scheduled this
 6. Any seasonal post.
 7. Empty slots in the next 2 days, and why.
 8. Anything only the owner can fix (connector reconnect, blocked host). Raise this as an `[ACTION NEEDED]` issue too; otherwise stay silent.
+9. **Mondays only: follower count (owner, 23 Dec 2026).** Read the public pages once each with the web-fetch agent: LinkedIn (linkedin.com/company/clearon-logistics), TikTok (@clearonlogistics), Instagram (@clearonlogistics), Facebook (facebook.com/391910561420006), X (@ClearonKenya) and the YouTube channel. Give each count and date in the **final message only**, never in LOG.md, INSIGHTS.md or an issue: this repository is public. If the Claude Docs tools are available, also add the counts with the date to the content plan doc's "Weekly performance reviews" section and state the change since the last count there. A page that needs a login or fails is "not visible": don't retry, work around it, estimate or reuse an old number.

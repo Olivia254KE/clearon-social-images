@@ -25,7 +25,8 @@ masters.json: a list of
    "linkedin_slot": "a",                                             # a C/D/E carousel replaces A (default) or B on LinkedIn
    "story": {"path": "posters/stories/...jpg", "alt": "..."},        # A and B
    "x_slides": [1, 2, 6, 7]}                                         # optional, carousel slides for X
-Texts carry no contact line, URL or "link in bio": the script adds them.
+Texts carry no contact line, URL, "link in bio" or follow line: the script adds them. The follow line goes on one post
+per channel per day (see add_follow_lines).
 """
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -162,6 +163,41 @@ def build_post(m, kind, ch, due):
     return p
 
 
+# Follow line (owner, 23 Dec 2026): one post per channel per day asks people to follow. Wording rotates by date.
+FOLLOW = ['Follow Clearon Logistics for practical tips on importing to and exporting from Kenya.',
+          'Follow Clearon Logistics for clear guidance on shipping and customs clearance in Kenya.',
+          'Import or export through Kenya? Follow Clearon Logistics for tips you can use on your next shipment.']
+FOLLOW_X = 'Follow @ClearonKenya for import tips.'
+
+
+def add_follow_lines(posts, masters):
+    """Add the line just above the contact line of one post per channel and day: A first, then B, a card, the article
+    link. Skipped: Stories, holiday greetings, "override" captions (word for word) and X posts it would push over 280."""
+    skip = {(m['date'], m['letter']) for m in masters if m.get('greeting')}
+    over = {(m['date'], m['letter'], ch) for m in masters for ch in (m.get('override') or {})}
+    days, done = {}, []
+    for p in posts:
+        days.setdefault((p['channel'], p['due'][:10]), []).append(p)
+    for (ch, d), group in sorted(days.items()):
+        def letter(p):
+            return p['label'].split()[1].lower()
+        contact = CONTACT_X if ch == 'x' else CONTACT
+        line = FOLLOW_X if ch == 'x' else FOLLOW[int(d[8:]) % len(FOLLOW)]
+        if ch == 'youtube':
+            line = line.replace('Follow Clearon', 'Subscribe to Clearon')
+        for p in sorted(group, key=lambda p: 'abcde'.find(letter(p)) if letter(p) != 'link' else 9):
+            text = p.get('text') or ''
+            if (d, letter(p)) in skip or (d, letter(p), ch) in over or contact not in text:
+                continue
+            new = text.replace(contact, line + ('\n' if ch == 'x' else '\n\n') + contact, 1)
+            if ch == 'x' and len(re.sub(r'https?://\S+', 'x' * 23, new)) > 280:
+                continue
+            p['text'] = new
+            done.append((ch, d))
+            break
+    return [f'{ch} {d}' for ch, d in sorted(days) if (ch, d) not in done]
+
+
 def cmd_build(dates):
     masters = load_json(MASTERS)
     if not masters:
@@ -181,9 +217,12 @@ def cmd_build(dates):
             missing.append(f"{e['channel']} {e['due']} {e['what']}")
             continue
         built.append(build_post(got[0], got[1], e['channel'], e['due']))
+    no_follow = add_follow_lines(built, masters)
     old = [p for p in (load_json(POSTS, []) or []) if p['due'][:10] not in dates]
     save_json(POSTS, old + built)
     print(f'{len(built)} posts built for {", ".join(dates)} ({len(old)} other posts kept) -> {POSTS}')
+    if no_follow:
+        print('No follow line on (no post had room or qualified): ' + '; '.join(no_follow))
     if missing:
         print('No asset for (left empty): ' + '; '.join(missing))
 

@@ -42,5 +42,33 @@
 "cut",
 "iris"
 ]
+},
+{
+"file": "2026-12-24_a_measure-first.mp4",
+"mood": "isukuti",
+"intro": "light",
+"end": "photo",
+"transitions": [
+"pan",
+"stack",
+"cut",
+"iris",
+"slide",
+"doors"
+]
+},
+{
+"file": "2026-12-24_b_transit-partner.mp4",
+"mood": "chakacha",
+"intro": "photo",
+"end": "paper",
+"transitions": [
+"pan",
+"iris",
+"cut",
+"stack",
+"slide",
+"doors"
+]
 }
 ]

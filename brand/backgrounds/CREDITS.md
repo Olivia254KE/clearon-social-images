@@ -123,3 +123,18 @@ All photos: Unsplash License (https://unsplash.com/license): free for commercial
 | tractors-field-harvest_01.jpg | NC Farm Bureau (Mark) | https://www.pexels.com/photo/tractors-harvesting-peanuts-9799044/ | 3400x2200 | Pexels License; two John Deere tractors harvesting peanuts, green field, dust | NOTE: indistinct driver in the left cab; keep it shaded, don't crop in on the cab |
 | treadmills-row_01.jpg | Pexels user 724211268 | https://www.pexels.com/photo/modern-gym-interior-with-treadmill-row-40371862/ | 3296x2200 | Pexels License; long row of treadmills, bright commercial gym, no people |
 | tractor-aerial-field_01.jpg | Tom Fisk | https://www.pexels.com/photo/a-tractor-on-brown-agricultural-land-10838603/ | 3302x2200 | Pexels License; tractor and cultivator from the air on a golden field | NOTE: driver barely visible through the windscreen; don't enlarge the cab |
+
+## Added 23 Dec 2026 (no people; heavy equipment, coffee, steel, bagged material)
+
+| File | Photographer | Source page | Size | Notes |
+|---|---|---|---|---|
+| excavator-lowloader_01.jpg | Unsplash (name not shown to automated access) | https://unsplash.com/photos/yellow-excavator-loaded-on-a-flatbed-trailer-8f8OYBy3z4U | 3554x2200 | Unsplash License; excavator on a low-loader |
+| excavators-pair_01.jpg | Gowtham AGM | https://www.pexels.com/photo/heavy-excavators-on-sandy-beach-construction-site-34229742/ | 3300x2200 | Pexels License; JCB and XCMG excavators on sand |
+| excavators-rows_01.jpg | Elizabethcoded | https://www.pexels.com/photo/colorful-construction-vehicles-with-mountain-view-36523976/ | 3300x2200 | Pexels License; rows of excavators in a dealer yard |
+| container-maersk-road_01.jpg | Mauro Lima | https://unsplash.com/photos/i3FY2ELKqOg | 1845x2600 | Unsplash License; Maersk container on a road; the haulier's cab is cropped out, never use the original framing |
+| coffee-sack-kenya_01.jpg | Diego Catto | https://unsplash.com/photos/1JRQNpbakjM | 2200x2840 | Unsplash License; jute coffee sack marked "Produce of Kenya", cropped from a wider shot |
+| steel-coils_01.jpg | Morteza Mohammadi | https://unsplash.com/photos/rolls-of-steel-are-lined-up-in-a-warehouse--kWkoUkFyp0 | 3300x2200 | Unsplash License; steel coils, black and white |
+| roof-sheets-blue_01.jpg | Jan van der Wolf | https://www.pexels.com/photo/steel-construction-of-a-building-against-a-blue-sky-23849209/ | 3300x2200 | Pexels License; corrugated metal wall and blue sky |
+| bagged-material-warehouse_01.jpg | Zemos | https://unsplash.com/photos/qHo65Xyzcvo | 3300x2200 | Unsplash License; pallets of white bags in a warehouse |
+| truck-highway-hills_01.jpg | Alireza Hashemi | https://unsplash.com/photos/Eko_kxIBjlg | 2720x2812 | Unsplash License; container trucks on a highway through dry hills; Persian road sign cropped out; number plate and small speed sign are still in Persian script, so don't use it large for an East African scene; right-hand traffic |
+| truck-fog-highway_01.jpg | Tuan Nguyen | https://unsplash.com/photos/jBPUR0Xn7O4 | 3300x2200 | Unsplash License; container truck on a misty highway; teal cast reduced (colour at 35%); right-hand traffic |

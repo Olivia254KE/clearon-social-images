@@ -96,7 +96,7 @@ How to do it (set up 23 Dec from that request):
 - Owner, 23 Dec: one rate never covers a whole category, rates change, and posts stay online for years. So: exact product and HS code,
   date and source on the image, and an offer to check the reader's own goods (rules in CLAUDE.md section 7).
 - Duty rates checked in EAC Gazette Vol. AT 1 No. 16 of 30 June 2026, for Kenya, one year (re-check each time; new Gazette expected mid-2027):
-  - 9403.10.00 to 9403.70.00, furniture: 45% instead of 35% (item 219, page 30). Seats (94.01) are not in that item.
+  - 9403.10.00 to 9403.70.00, furniture: 45% instead of the standard EAC 35% (item 219, page 30). Also 45% in the 2025 Gazette, so never say it rose this year. Seats (94.01) are not in that item.
   - 8304.00.00, desktop filing cabinets and desk trays of base metal: 35% or US$350 a tonne, whichever is higher (item 177).
   - 9619.00.90, baby diapers: 35% instead of 25% (item 220).
   - Say nothing about furniture from China: the policy position is unclear.

@@ -751,3 +751,6 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 
 ### Owner feedback session 7, 23 Dec 2026 (holiday greetings go out early)
 - Owner: holiday greeting cards must not go out late in the day. Now card C with `"greeting": true` opens the day on every platform (captions.py, CLAUDE.md section 7), first used for 25 Dec in the 24 Dec main run, then 26 Dec and 1 Jan. The TikTok retries of 26 Dec and 1 Jan moved to 20:30.
+
+### Owner feedback session 8, 23 Dec 2026 (weekly series)
+- Owner approved four weekly series from Fri 8 Jan 2027, in place of existing cards, volume unchanged. Rules in CLAUDE.md section 7, notes in INSIGHTS.md, samples and design source in docs/series/. Owner's corrections: name the goods and duty rate in every tax example; no votes or comment requests. Nothing was scheduled in this session.

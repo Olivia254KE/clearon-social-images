@@ -84,6 +84,21 @@ How to do it (set up 23 Dec from that request):
   Text: Did you know? A honey export lab report checks 4 things 🍯 Moisture, HMF, diastase activity, and antibiotic residues and pesticides. Some markets want extra tests.
   Question: Which market are you selling your honey to? 👇 Hashtags: #ExportFromKenya #Honey #ClearonLogistics
 
+## OWNER FEEDBACK, 23 Dec 2026: weekly series and volume (keep in every weekly rewrite)
+- Volume: the owner says it is too early to judge. Keep the number of posts on every channel as it is. Do not recommend or make cuts
+  until the owner reopens it.
+- Four weekly series start 8 Jan 2027, in place of existing cards: CLAUDE.md section 7, samples in docs/series/.
+- Tax examples always name the goods and their duty rate, and say that the rate changes with the product.
+- Voting and "tell us in the comments": the owner doubted they work. Checked in Buffer: the last 200 posts (14-23 Dec, 100 per
+  account) had 1 comment in total, although more than half ended in a question or a choice. So the series do not depend on replies.
+- Judge the series after four weeks (first review after 5 Feb 2027) on views, saves, shares, follows and WhatsApp chats if known,
+  against the other cards of the same weeks. Do not judge them on comments.
+- Duty rates usable now, from Clearon pages: furniture, usually 35% (clearing-agent-for-furniture-commercial-fittings-kenya; say nothing
+  about furniture from China, whose policy position is unclear); tractors, ploughs and harvesters, largely 0%, IDF and RDL still apply and VAT
+  depends on classification, so give no VAT figure (importing-agricultural-machinery-into-kenya).
+- Owner's rate list (product, rate): none yet, asked 23 Dec.
+- Owner's real customer questions: none yet, asked 23 Dec.
+
 ## OWNER FEEDBACK, 23 Dec 2026: video test (keep in every weekly rewrite until decided)
 - Owner approved: videos A and B on Facebook as Reels in place of the stills, video B on LinkedIn, no Facebook Stories.
 - Two-week test: Facebook from 24 Dec 2026, LinkedIn from 25 Dec 2026, to 7 Jan 2027. In the weekly review, compare reach

@@ -169,8 +169,8 @@ def check_video(p, sheet_dir, thumb_ms=None):
         ok(n, f'{dur:.1f}s {size/1e6:.1f}MB h264/aac 1080x1920')
 
 # ---------------------------------------------------------------- captions
-LIMITS = {'x': 280, 'threads': 500, 'instagram': 2200, 'tiktok': 2200, 'facebook': 5000, 'linkedin': 3000}
-HASHTAGS = {'instagram': 6, 'threads': 3, 'x': 2, 'tiktok': 6, 'facebook': 3, 'linkedin': 5}
+LIMITS = {'x': 280, 'youtube': 5000, 'instagram': 2200, 'tiktok': 2200, 'facebook': 5000, 'linkedin': 3000}
+HASHTAGS = {'instagram': 6, 'youtube': 3, 'x': 2, 'tiktok': 6, 'facebook': 3, 'linkedin': 5}
 
 def x_len(t):
     return len(re.sub(r'https?://\S+', 'x' * 23, t))

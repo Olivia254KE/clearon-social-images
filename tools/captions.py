@@ -4,19 +4,21 @@
   python3 tools/captions.py build 2026-12-19 [more dates]   # reads <work>/masters.json and <work>/plan.json
   python3 tools/captions.py show                            # print every built caption, for reading over
 
-Claude still writes every sentence: a long text (Instagram, Facebook, LinkedIn), a short text (TikTok, Threads),
+Claude still writes every sentence: a long text (Instagram, Facebook, LinkedIn), a short text (TikTok),
 an X text, and the question for cards. The script only does the mechanical part the same way every time: tracked
 links, "link in bio", the contact line, hashtags per platform, alt text, the slot each asset goes to (CLAUDE.md §7,
-from plan.py's empty slots), videos on the A/B video slots (Instagram, TikTok, Facebook Reels; B on LinkedIn), Stories, the LinkedIn PDF and X's 4-image limit.
+from plan.py's empty slots), videos on the A/B video slots (Instagram, TikTok, YouTube Shorts, Facebook Reels; B on LinkedIn), Stories, the LinkedIn PDF and X's 4-image limit.
 Any platform text can be replaced word for word with "override": {"<platform>": "<full caption>"}.
 
 masters.json: a list of
   {"date": "2026-12-19", "letter": "a|b|c|d|e|link", "page": "importing-footwear-from-china-to-kenya",
-   "long": "...", "short": "... (Threads too: keep it under about 250 characters)", "x": "... (under about 200)",
+   "long": "...", "short": "... (keep it under about 250 characters)", "x": "... (under about 200)",
    "linkedin": "... (optional, default: long)",
    "question": "... ? (cards: required)", "hashtags": ["ChinaToKenya", "Footwear"],
    "images": [{"path": "posters/...jpg", "alt": "..."}],            # carousel: every slide, in order
    "video": "posters/videos/...mp4", "title": "TikTok title (optional)",
+   "yt_title": "YouTube title for A and B: the words a buyer would search for, under 100 characters",
+   "youtube": true,                                                  # on B: use it for the day's one Short instead of A
    "long_video": true,                                               # weekly long-form: a normal Facebook video post instead of a Reel
    "pdf": "posters/docs/...pdf", "pdf_title": "...",                 # carousel: LinkedIn document
    "linkedin_slot": "a",                                             # a C/D/E carousel replaces A (default) or B on LinkedIn
@@ -30,8 +32,7 @@ from autopilot_common import *
 
 MASTERS = os.path.join(WORK, 'masters.json')
 POSTS = os.path.join(WORK, 'posts.json')
-CONTACT_SHORT = '📞/💬 WhatsApp +254 115007849 · ✉️ info@clearonlogistics.co.ke'
-TAGS = {'instagram': 6, 'tiktok': 4, 'threads': 2, 'linkedin': 0, 'facebook': 0, 'x': 0}
+TAGS = {'instagram': 6, 'tiktok': 4, 'youtube': 3, 'linkedin': 0, 'facebook': 0, 'x': 0}
 
 
 def tags(m, ch):
@@ -58,8 +59,8 @@ def caption(m, ch):
         return join(m['long'] + (' Guide: link in bio.' if url else ''), CONTACT, q, tags(m, ch))
     if ch == 'tiktok':
         return join(m['short'] + (' Guide: link in bio.' if url else ''), CONTACT, q, tags(m, ch))
-    if ch == 'threads':
-        return join(m['short'], url, CONTACT_SHORT, q, tags(m, ch))
+    if ch == 'youtube':
+        return join(m['long'], url and '📖 ' + url, CONTACT, tags(m, ch))
     if ch == 'facebook':
         link_post = m['letter'] == 'link'
         return join(m['long'], None if link_post else (url and '📖 ' + url), CONTACT, q)
@@ -91,6 +92,11 @@ def pick(slot_what, ch, by_letter, day_masters):
     m = by_letter.get(letter)
     if not m:
         return None
+    if ch == 'youtube':                         # videos only: no still to fall back on
+        b = by_letter.get('b') or {}
+        if b.get('video') and (b.get('long_video') or b.get('youtube')):
+            m = b                               # the weekly long-form, or B when it is the better search topic
+        return (m, 'video') if m.get('video') else None
     if m.get('long_video') and m.get('video') and ch in ('facebook', 'linkedin'):
         return m, 'video'                       # the weekly long-form video also replaces the still here
     return (m, 'video') if len(w) > 1 and w[1] == 'video' and m.get('video') else (m, 'feed')
@@ -140,6 +146,8 @@ def build_post(m, kind, ch, due):
             idx = m.get('x_slides') or [1, 2, 3, len(imgs)]
             imgs = [imgs[i - 1] for i in idx]
         p['images'] = imgs[:10]
+    if ch == 'youtube':
+        p['title'] = m.get('yt_title') or m.get('title') or tiktok_title(m['short'])
     if ch == 'tiktok':
         p['title'] = m.get('title') or tiktok_title(m['short'])
     return p

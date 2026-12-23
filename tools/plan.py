@@ -157,9 +157,10 @@ def main():
 
 
 def evening(sched, plan, now):
-    """Tomorrow is full when every channel has at least one post tomorrow and no held post is waiting."""
+    """Tomorrow is full when every channel except YouTube has at least one post tomorrow and no held post is waiting."""
     tomorrow = (now + timedelta(days=1)).date()
-    missing = [ch for ch in SLOTS if not any(s['channel'] == ch and s['t'].date() == tomorrow for s in sched)]
+    # YouTube may stay empty: it only takes a video, one a day
+    missing = [ch for ch in SLOTS if ch != 'youtube' and not any(s['channel'] == ch and s['t'].date() == tomorrow for s in sched)]
     held = [h for h in load_json(HELD, []) if parse_dt(h['due']) > now]
     save_json(os.path.join(WORK, 'plan.json'), plan)
     if not missing and not held:

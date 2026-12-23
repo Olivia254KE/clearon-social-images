@@ -24,7 +24,7 @@ CHANNELS = {
     'x':         {'acct': 'main', 'id': '6aa15a02cd8b9c702c37883d'},
     'instagram': {'acct': 'ig',   'id': '6af1ae8d62b70b94b0ce6f76'},
     'tiktok':    {'acct': 'ig',   'id': '6af1b02e62b70b94b0ce7c97'},
-    'threads':   {'acct': 'ig',   'id': '6b0318128541f09ecb6621e2'},
+    'youtube':   {'acct': 'ig',   'id': '6b2b9d6101be4a856cc5279a'},   # replaced Threads on 23 Dec 2026 (owner)
 }
 ID2CH = {v['id']: k for k, v in CHANNELS.items()}
 
@@ -34,7 +34,7 @@ SLOTS = {
     'instagram': [('07:30', 'A video'), ('08:00', 'Story A'), ('10:00', 'C'), ('13:00', 'D'),
                   ('18:00', 'B video'), ('18:30', 'Story B'), ('20:30', 'E')],
     'tiktok':    [('07:30', 'A video'), ('10:00', 'C'), ('13:00', 'D'), ('18:00', 'B video'), ('20:30', 'E')],
-    'threads':   [('07:30', 'A'), ('10:00', 'C'), ('18:00', 'B')],   # INSIGHTS: max 3 a day
+    'youtube':   [('07:30', 'A video')],         # one Short a day (YouTube limit reported by Buffer, 23 Dec 2026)
     'x':         [('08:00', 'link'), ('10:30', 'A'), ('12:00', 'C'), ('17:00', 'B'), ('20:00', 'D')],
     'facebook':  [('10:00', 'link'), ('13:00', 'A video'), ('17:00', 'C'), ('20:00', 'B video')],
     'linkedin':  [('11:00', 'link'), ('13:00', 'A'), ('17:00', 'B video')],

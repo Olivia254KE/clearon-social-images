@@ -8,7 +8,7 @@ Moved out of CLAUDE.md (18 Dec 2026) so the daily runs do not load it. Read it o
   - a GitHub Actions schedule using `anthropics/claude-code-action`.
 - **Environment variables** (keep them secret, never commit them):
   - `BUFFER_KEY_MAIN`: Buffer API key for info@clearonlogistics.co.ke (LinkedIn, Facebook, X);
-  - `BUFFER_KEY_IG`: Buffer API key for olivia.grace.studynotes@gmail.com (Instagram, TikTok, Threads);
+  - `BUFFER_KEY_IG`: Buffer API key for olivia.grace.studynotes@gmail.com (Instagram, TikTok, YouTube);
   - `CLEARON_NODE_MODULES`: folder with the npm packages;
   - `CLEARON_WORK`: scratch folder, default `../clearon-work`.
   - Keys are made in Buffer at Settings → API → Personal Access → "+ New Key" (one per account; the free plan allows 1). Choose the 1-year expiry and renew it before it lapses.

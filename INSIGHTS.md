@@ -89,7 +89,9 @@ How to do it (set up 23 Dec from that request):
 - Two-week test: Facebook from 24 Dec 2026, LinkedIn from 25 Dec 2026, to 7 Jan 2027. In the weekly review, compare reach
   and interactions per post with the A and B stills of 10-23 Dec on the same platform; allow for the holiday weeks.
   In the first review after 7 Jan, recommend to the owner which format to keep on each platform.
-- Suggested to the owner, not decided: YouTube Shorts (needs a YouTube channel connected to Buffer). X videos: maybe later.
+- YouTube Shorts (owner, 23 Dec 2026): Threads disconnected (94 posts, 153 views, 25 Nov-22 Dec) and YouTube connected in
+  its place. One Short a day from 24 Dec, the most Buffer accepts. Judge it after four weeks (new channel), and test
+  each week whether a second post a day is accepted yet. X videos: maybe later.
 
 # Posting insights (written weekly by the performance review)
 Last review: week of 14-20 Dec 2026 (fifth review). Anything not listed as a change means "keep current mix".
@@ -114,7 +116,7 @@ Last review: week of 14-20 Dec 2026 (fifth review). Anything not listed as a cha
 - Term of the day at most once a week (still weak). Keep at least one direct question a day.
 - LinkedIn: keep the daily article link and the PDF carousel (most impressions, even with few interactions).
 - X: keep the 08:00 article link with the tracked URL in the text; it is X's best-reaching slot.
-- Threads: stay at three posts a day (A, B, one card). Do not add slots on any platform.
+- Do not add slots on any platform. (Threads was replaced by YouTube on 23 Dec 2026, owner.)
 - Keep contact details on every post, JPG images only, confirmed claims about Clearon only, no invented statistics,
   no AI images, and stay within 10 scheduled posts per channel.
 
@@ -128,4 +130,4 @@ Last review: week of 14-20 Dec 2026 (fifth review). Anything not listed as a cha
 ## Habits
 - Put tracked (UTM) links in the main caption text: first comments need a paid plan on both Buffer accounts.
 - Make every call to action specific about what to send (documents, product, origin) and how to reach us.
-- If Instagram or Threads rejects an image, re-encode it as a baseline JPG without an ICC profile and retry once.
+- If Instagram rejects an image, re-encode it as a baseline JPG without an ICC profile and retry once.

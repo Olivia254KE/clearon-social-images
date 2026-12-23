@@ -36,7 +36,7 @@ Anything below 4 comes back with a specific, actionable fix ("headline wraps to 
 ## E. Captions (per platform)
 15. **Opening line**: the first line hooks (the feed cuts captions after 1 to 2 lines); emoji used sparingly and purposefully.
 16. **CTA**: one clear, specific ask (what to send, and that WhatsApp is the way); cards end with a question that invites comments; carousels invite swipe and save.
-17. **Platform fit**: LinkedIn professional and fuller; Facebook friendly; X tight; IG/TikTok say "link in bio"; Threads ≤500 characters. Contact line present; UTM links correct (qa_check verifies).
+17. **Platform fit**: LinkedIn professional and fuller; Facebook friendly; X tight; IG/TikTok say "link in bio"; YouTube title says what a buyer would search for. Contact line present; UTM links correct (qa_check verifies).
 
 ## Hard fails (any one means redo, whatever the scores)
 - Any fact, figure, date, fee, transit time or rule that is not from a Clearon article read this run or from the stable facts the task allows; any invented statistic, testimonial or client result; an example scenario presented as a real client.

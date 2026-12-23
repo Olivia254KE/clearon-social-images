@@ -30,7 +30,7 @@ The scripts in `tools/` cost almost no tokens. Never do their jobs by hand.
 
 | Script | What it does |
 |---|---|
-| `plan.py [--days 3]` | Reads both Buffer queues and failed posts (last 48 h) via the API and lists every empty slot (45-minute rule, 2-hour lead, 10-per-channel cap, Threads 3 a day, Instagram Stories counted). Also lists photos free to use (not in the last 7 days; same-photo twins handled) and pages used in the last 28 days. Writes `plan.json`. Without API keys: `--scheduled FILE`, a JSON list of `{"channel","dueAt"}` saved from the MCP `list_posts`. |
+| `plan.py [--days 3]` | Reads both Buffer queues and failed posts (last 48 h) via the API and lists every empty slot (45-minute rule, 2-hour lead, 10-per-channel cap, YouTube 1 a day, Instagram Stories counted). Also lists photos free to use (not in the last 7 days; same-photo twins handled) and pages used in the last 28 days. Writes `plan.json`. Without API keys: `--scheduled FILE`, a JSON list of `{"channel","dueAt"}` saved from the MCP `list_posts`. |
 | `render_kit.py` | Design helpers: `page()`, `render()` (with the qa_dom layout check), `photo()`, `photo_crop()`, `icon()`, fonts, logo, footer. Claude writes only each asset's body HTML and CSS. |
 | `build.py video <make_video args>` | Makes a video and records its thumbnail offset, cover and style in `videos.json`. It also adds the look to `posters/videos/styles.json`, which is committed. |
 | `build.py check <dates>` | Makes or refreshes carousel PDFs, runs the file checks on images, Stories and videos, makes the review sheets, and runs the caption checks on `posts.json`. Prints ALL CHECKS PASSED. |
@@ -43,14 +43,14 @@ The scripts in `tools/` cost almost no tokens. Never do their jobs by hand.
 | `captions.py build <dates>` | Builds `posts.json` from `masters.json` and `plan.json` (see below). `captions.py show` prints every built caption. |
 | `publish.py apitest` | One-off check of the API keys (saves a draft per account). |
 
-**`masters.json`** (in the work folder) is what Claude writes for scheduling: one entry per asset with every sentence written once (`long` for Instagram/Facebook/LinkedIn, `short` for TikTok/Threads, `x`, the card `question`, `hashtags`, images with alt text, video, Story, PDF). `captions.py build <dates>` turns it into **`posts.json`**: it adds the tracked links, "link in bio", contact lines and per-platform hashtags, and places each asset in the empty slots `plan.py` found, following §7 (videos on the A/B video slots, Stories, the LinkedIn PDF, X's 4-image limit). `captions.py`'s help text shows the format. To word one platform differently, add `"override": {"<platform>": "<full caption>"}`; for anything unusual (a failed-post retry), add entries to `posts.json` directly:
+**`masters.json`** (in the work folder) is what Claude writes for scheduling: one entry per asset with every sentence written once (`long` for Instagram/Facebook/LinkedIn, `short` for TikTok, `yt_title` for the YouTube title, `x`, the card `question`, `hashtags`, images with alt text, video, Story, PDF). `captions.py build <dates>` turns it into **`posts.json`**: it adds the tracked links, "link in bio", contact lines and per-platform hashtags, and places each asset in the empty slots `plan.py` found, following §7 (videos on the A/B video slots, Stories, the LinkedIn PDF, X's 4-image limit). `captions.py`'s help text shows the format. To word one platform differently, add `"override": {"<platform>": "<full caption>"}`; for anything unusual (a failed-post retry), add entries to `posts.json` directly:
 ```
-{"label":"5 A","channel":"instagram|tiktok|threads|x|facebook|linkedin","due":"2026-12-05T07:30",
+{"label":"5 A","channel":"instagram|tiktok|youtube|x|facebook|linkedin","due":"2026-12-05T07:30",
  "text":"…","images":[{"path":"posters/…jpg","alt":"…"}],"video":"posters/videos/…mp4","story":true,
  "link":"https://…(link preview, or Story sticker)","pdf":"posters/docs/…pdf","pdf_title":"…","thumb":"posters/…_01.jpg",
  "title":"TikTok title","card":true,"fact_source":"https://clearonlogistics.co.ke/<page>/"}
 ```
-`publish.py` fills in channel IDs, metadata (Facebook type, Instagram post/reel/story, TikTok title, Threads type, link previews), UTC times, raw URLs and video offsets.
+`publish.py` fills in channel IDs, metadata (Facebook type, Instagram post/reel/story, TikTok title, YouTube title and category, link previews), UTC times, raw URLs and video offsets.
 
 **Other token-saving rules (quality stays the same):**
 1. Read Clearon pages as text: fetch with curl, strip to text with BeautifulSoup (cut at "Connecting Kenya to the world"), save to scratch files and grep. Never paste whole pages into context.
@@ -61,7 +61,7 @@ The scripts in `tools/` cost almost no tokens. Never do their jobs by hand.
 6. Don't read LOG.md or LOG_ARCHIVE.md whole. Use `log_tools.py digest` and `plan.py`; grep LOG.md for one specific thing when needed.
 7. Without Buffer API keys, call `list_posts` only as `plan.py --scheduled` needs, and keep only channel and dueAt from it.
 
-**API note (18 Dec 2026):** the Instagram/TikTok/Threads account (`ig`) has a Buffer API key, saved as a network secret for api.buffer.com, so no environment variable is needed: the scripts detect it with one probe query. `apitest` saved and read back a correct Instagram draft through it (image by URL, alt text, post type). The cloud proxy holds one key per host, so the LinkedIn/Facebook/X account (`main`) stays on the Buffer MCP connector: `plan.py` reads `ig` from the API and `main` from `--scheduled FILE`, and `publish.py schedule` sends `ig` posts through the API and writes only the `main` posts to `mcp_calls.json`. Reels, Stories, carousels and TikTok videos have not yet gone through the API: if it rejects a field, fix it in `publish.py` (https://developers.buffer.com/explorer.html) or use `--via mcp` for that run, and log it.
+**API note (18 Dec 2026):** the Instagram/TikTok/YouTube account (`ig`) has a Buffer API key, saved as a network secret for api.buffer.com, so no environment variable is needed: the scripts detect it with one probe query. `apitest` saved and read back a correct Instagram draft through it (image by URL, alt text, post type). The cloud proxy holds one key per host, so the LinkedIn/Facebook/X account (`main`) stays on the Buffer MCP connector: `plan.py` reads `ig` from the API and `main` from `--scheduled FILE`, and `publish.py schedule` sends `ig` posts through the API and writes only the `main` posts to `mcp_calls.json`. Reels, Stories, carousels and TikTok videos have not yet gone through the API: if it rejects a field, fix it in `publish.py` (https://developers.buffer.com/explorer.html) or use `--via mcp` for that run, and log it.
 
 ## 4. Run order
 1. **Repo:**
@@ -121,7 +121,7 @@ The scripts in `tools/` cost almost no tokens. Never do their jobs by hand.
 |---|---|---|
 | Instagram | 6af1ae8d62b70b94b0ce6f76 | feed 07:30, 10:00, 13:00, 18:00, 20:30; Stories 08:00 (A) and 18:30 (B) |
 | TikTok | 6af1b02e62b70b94b0ce7c97 | the 5 feed times |
-| Threads | 6b0318128541f09ecb6621e2 | at most 3 a day (INSIGHTS): A, B and one card |
+| YouTube | 6b2b9d6101be4a856cc5279a | one Short a day at 07:30 (video A). Replaced Threads on 23 Dec 2026 (owner) |
 
 **Rules for both accounts:**
 - Never use a channel ID with the other connector. If a connector is missing or a channel is disconnected, skip those channels this run and report it in one line.
@@ -145,15 +145,15 @@ Five pieces, each on a different topic:
   - facts only from Clearon pages or the allowed stable facts.
 - **Carousels:** about 1 a day, at most 2, only where a sequence reads better than one image (steps, checklists, comparisons, "5 mistakes", myth-vs-fact series, scenarios).
 - **Sunday:** Poster A is a carousel, "This week's 5 import tips". It restates the 5 most useful tips from Mon–Sat exactly as first posted, with the same sources, plus a hook slide and a WhatsApp CTA slide. Its caption asks people to save it. The repeat rule does not apply to it.
-- **Videos:** A and B become videos every day. On Instagram and TikTok, the 07:30 slot (A) and the 18:00 slot (B) carry the video (Instagram Reel, TikTok video). **Since 23 Dec 2026 (owner):** Facebook carries both as Reels (A at 13:00, B at 20:00) and LinkedIn carries video B at 17:00; Facebook Stories are stopped. X and Threads keep the still or carousel. This is a two-week test, see INSIGHTS.md "OWNER FEEDBACK, 23 Dec 2026: video test". If a video fails or is rejected, post the still.
-- **Weekly long-form video (owner, 22 Dec 2026):** the **Thursday B** video is a 60–100 second story in 10–16 scenes instead of a short one. Pick a subject with a real narrative for a large shipper: a container's journey from factory to site, what happens between vessel arrival and delivery, how to plan a project shipment, one mistake and its consequences, the week's big industry change. Open with the strongest line, change photo or layout every scene, and give it chapters. In `masters.json` set `"long_video": true`: on Facebook it then goes out as an ordinary video post instead of a Reel (X and Threads keep the still). First one: Thursday 31 Dec 2026. If a week's isn't ready or doesn't pass the gate, post a normal short one.
+- **Videos:** A and B become videos every day. On Instagram and TikTok, the 07:30 slot (A) and the 18:00 slot (B) carry the video (Instagram Reel, TikTok video). **Since 23 Dec 2026 (owner):** Facebook carries both as Reels (A at 13:00, B at 20:00) and LinkedIn carries video B at 17:00; Facebook Stories are stopped. X keeps the still or carousel. This is a two-week test, see INSIGHTS.md "OWNER FEEDBACK, 23 Dec 2026: video test". If a video fails or is rejected, post the still.
+- **Weekly long-form video (owner, 22 Dec 2026):** the **Thursday B** video is a 60–100 second story in 10–16 scenes instead of a short one. Pick a subject with a real narrative for a large shipper: a container's journey from factory to site, what happens between vessel arrival and delivery, how to plan a project shipment, one mistake and its consequences, the week's big industry change. Open with the strongest line, change photo or layout every scene, and give it chapters. In `masters.json` set `"long_video": true`: on Facebook it then goes out as an ordinary video post instead of a Reel (X keeps the still). First one: Thursday 31 Dec 2026. If a week's isn't ready or doesn't pass the gate, post a normal short one.
 
 **Who gets what:**
 
 | Platform | Posts, in slot order |
 |---|---|
 | Instagram, TikTok | A, C, B, D, E; Instagram Stories: A at 08:00, B at 18:30 |
-| Threads | A, B and one card |
+| YouTube | One Short a day: video A; on Thursdays the long-form B; or B when it is the better search topic (`"youtube": true` on B in masters.json). No video that day: leave the slot empty. |
 | X | article link (no image, URL in the text), A, C, B, D |
 | Facebook | article link (link preview only), video A (Reel), C, video B (Reel). No Stories. |
 | LinkedIn | article link (link preview only), A, video B. When the day has a carousel, it replaces A on LinkedIn as a PDF document (set `"linkedin_slot": "b"` only if the still of A matters more than video B). |
@@ -191,7 +191,7 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
   - Standard caption line: `📞 +254 115007849 · 💬 WhatsApp: wa.me/254115007849 · ✉️ info@clearonlogistics.co.ke`. On X: `📞/💬 WhatsApp +254 115007849`.
   - Prefer "Chat with us on WhatsApp" as the main ask, and make each ask specific about what to send.
   - Image footers: the phone number with a WhatsApp chat-bubble icon, plus the email.
-- **Tracking links:** every clearonlogistics.co.ke link (text, link preview, Story sticker) carries `?utm_source=<linkedin|facebook|x|instagram|tiktok|threads>&utm_medium=social&utm_campaign=autopilot&utm_content=<YYYY-MM-DD>_<a–e|link>`.
+- **Tracking links:** every clearonlogistics.co.ke link (text, link preview, Story sticker) carries `?utm_source=<linkedin|facebook|x|instagram|tiktok|youtube>&utm_medium=social&utm_campaign=autopilot&utm_content=<YYYY-MM-DD>_<a–e|link>`.
   - Keep the trailing "/" before the "?". No parameters on wa.me links.
   - Instagram and TikTok captions carry no URL: write "link in bio".
 
@@ -309,7 +309,7 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
 | Instagram feed | Image or carousel assets (up to 10), `{type:"post",shouldShareToFeed:true}`. Reel: `{video:{url, metadata:{thumbnailOffset}}}` with `{type:"reel",shouldShareToFeed:true}`. Up to 6 hashtags; "link in bio". |
 | Instagram Story | One 9:16 image, no text, `{type:"story",shouldShareToFeed:false, link:<url>}`. |
 | TikTok | JPG image(s) or a video with thumbnailOffset; `metadata.tiktok.title` under 90 characters; hashtags; "link in bio". |
-| Threads | Image(s) only, never video; `{type:"post"}`; at most 500 characters including the contact line; at most 3 hashtags; the tracked URL is allowed. |
+| YouTube | Shorts only: one vertical video, `metadata.youtube` with `type:"short"`, `title` (under 100 characters, the words a buyer would search for, no < or >), `categoryId:"27"`, public, not made for kids. Description = the long text, tracked URL, contact line, 3 hashtags. Buffer refuses a second post on the same day ("maximum number of posts YouTube allows in a day (1)"). |
 
 - **Video covers:** every Instagram and TikTok video sets thumbnailOffset (Facebook and LinkedIn don't take one) (the middle of the first slide, as printed by the template). If Buffer rejects it, schedule the still instead.
 - **Rejections:** if a platform rejects a multi-image post, post slide 1 only and say the full version is on Instagram. If it rejects a video, post the still. Record every error and keep scheduling the other channels.

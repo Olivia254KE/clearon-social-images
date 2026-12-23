@@ -9,7 +9,7 @@
   python3 tools/publish.py apitest             # one-off: checks the Buffer API keys by saving a draft per account
 
 posts.json (in the work folder, CLEARON_WORK) is the single source for the run's posts. A list of:
-  {"label": "5 A", "channel": "instagram|tiktok|threads|x|facebook|linkedin",
+  {"label": "5 A", "channel": "instagram|tiktok|youtube|x|facebook|linkedin",
    "due": "2026-12-05T07:30",                      # Nairobi time
    "text": "caption",                              # not needed for Stories
    "images": [{"path": "posters/..jpg", "alt": "..."}],   # one or more (carousel), in order
@@ -17,14 +17,14 @@ posts.json (in the work folder, CLEARON_WORK) is the single source for the run's
    "story": true,                                  # Instagram or Facebook Story (one 9:16 image in images)
    "link": "https://...",                          # FB/LinkedIn link-preview post (no media), or Story sticker
    "pdf": "posters/docs/..pdf", "pdf_title": "...", "thumb": "posters/.._01.jpg",   # LinkedIn document
-   "title": "TikTok title",
+   "title": "TikTok or YouTube title",
    "card": true, "fact_source": "https://clearonlogistics.co.ke/<page>/"}   # for the caption check
 
 --via api uses the Buffer public API (env BUFFER_KEY_MAIN for info@clearonlogistics.co.ke,
-BUFFER_KEY_IG for the Instagram/TikTok/Threads account). --via mcp (or no keys) writes mcp_calls.json:
+BUFFER_KEY_IG for the Instagram/TikTok/YouTube account). --via mcp (or no keys) writes mcp_calls.json:
 the exact create_post arguments for Claude to send through the Buffer MCP tools, one call each.
 """
-import argparse, os, sys, time, json, subprocess, urllib.request, urllib.error
+import argparse, os, re, sys, time, json, subprocess, urllib.request, urllib.error
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from autopilot_common import *
 
@@ -153,8 +153,11 @@ def build_input(p, via):
             md['instagram'] = {'type': 'reel' if p.get('video') else 'post', 'shouldShareToFeed': True}
     elif ch == 'tiktok':
         md['tiktok'] = {'title': p.get('title', '')[:89]}
-    elif ch == 'threads':
-        md['threads'] = {'type': 'post'}
+    elif ch == 'youtube':
+        t = p.get('title', '').strip()
+        if not p.get('video') or not t or len(t) > 100 or re.search('[<>]', t + inp['text']):
+            raise ValueError(f'{p.get("label")} youtube: needs a video, a title of 1-100 characters, and no < or >')
+        md['youtube'] = {'title': t, 'type': 'short', 'categoryId': '27', 'privacy': 'public', 'madeForKids': False}
     if p.get('story'):
         if ch not in ('instagram', 'facebook'):
             raise ValueError(f'{p.get("label")} {ch}: Stories go only to Instagram and Facebook')
@@ -162,9 +165,8 @@ def build_input(p, via):
             raise ValueError(f'{p.get("label")} {ch}: a Story needs exactly one 9:16 image')
     if md:
         inp['metadata'] = md
-    if ch in ('instagram', 'tiktok', 'threads') and not assets and not p.get('story'):
-        if ch != 'threads':
-            raise ValueError(f'{p.get("label")} {ch}: needs an image or video')
+    if ch in ('instagram', 'tiktok') and not assets and not p.get('story'):
+        raise ValueError(f'{p.get("label")} {ch}: needs an image or video')
     return inp
 
 

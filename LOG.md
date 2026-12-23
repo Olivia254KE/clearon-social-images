@@ -740,3 +740,11 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 - Owner approved a two-week test: videos A and B as Facebook Reels, video B on LinkedIn, no Facebook Stories. Rules in CLAUDE.md sections 6, 7, 9 and 11, test in INSIGHTS.md; scripts updated (autopilot_common.py slots, captions.py, publish.py), checked by building every channel's Buffer arguments for a normal and a long-form day.
 - 24 Dec swapped in Buffer from still to Reel, same captions and times: facebook 13:00 A 6b2b4ac5c966e5f43c07ccc3, facebook 20:00 B 6b2b4aca0e2d6912eccf9908. LinkedIn 24 Dec unchanged (carousel PDF and B still); video B starts there on 25 Dec.
 - held.json: the two Facebook Stories for 24 Dec removed; 4 Instagram posts still wait for the 20:51 check.
+
+### Scheduled by publish.py (2026-12-23 13:08 EAT)
+- youtube 2026-12-24T07:30 24 A: 6b2b9d98bb9e79a598e5bc6d
+- youtube 2026-12-24T18:00 24 B: ERROR You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.
+
+### Owner feedback session 6, 23 Dec 2026 (YouTube replaces Threads)
+- Owner disconnected Threads in Buffer and connected the new YouTube channel (Clearon Logistics, 6b2b9d6101be4a856cc5279a). The Threads posts still queued for 23 and 24 Dec went with it.
+- First Short: 24 Dec 07:30, video A (heavy cargo), 6b2b9d98bb9e79a598e5bc6d. Video B at 18:00 was refused (one YouTube post a day): not a failure to retry. Rules and scripts now plan one Short a day (CLAUDE.md sections 3, 6, 7, 8, 11; autopilot_common.py, captions.py, publish.py, qa_check.py).

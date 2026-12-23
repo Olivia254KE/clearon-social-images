@@ -732,3 +732,6 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 6. Seasonal: Chinese New Year date (6 Feb 2027) in the D caption. Greeting cards due 25 and 26 Dec.
 7. Empty in the next 2 days: Thu 24 Dec only the 6 held posts (cap); Fri 25 Dec is left for the 24 Dec main run (one day ahead only).
 8. Owner action: none new. Note: the Buffer connector lacks the permission for its new upload_asset tool, but image and PDF links in create_post still work. If Buffer ever stops accepting links, the connector must be reconnected.
+
+### Owner feedback session 4, 23 Dec 2026 (failed posts)
+- Owner: work the failed posts of 19-21 Dec into future runs. Checked in Buffer: 9 TikTok photo posts and 1 X post failed; none resent. 8 TikTok posts carried over in INSIGHTS.md ("OWNER FEEDBACK, 23 Dec 2026"), one a day in place of that day's TikTok card, first in the 24 Dec main run. Left out: the Christmas poll (date passed) and the X Sunday recap (tied to its week). Source pages re-read, facts unchanged. Two carousels need slide 06 remade (teal). Nothing was scheduled in this session.

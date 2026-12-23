@@ -33,6 +33,57 @@
   (9) Weekly trend review every Monday and one long-form video a week, Thursday B (CLAUDE.md sections 5 and 7). In the
   weekly performance review, compare trend posts, long-form videos and Kenyan-music videos with the rest.
 
+## OWNER FEEDBACK, 23 Dec 2026: failed posts to work into future runs (keep in every weekly rewrite until all are ticked)
+Owner: "About the failed post, maybe we can integrate them in future runs." TikTok rejected these 8 photo posts on
+19-21 Dec (a TikTok fault, fixed since 22 Dec), so they never appeared there. Use each ONCE, on TIKTOK ONLY.
+How to do it (set up 23 Dec from that request):
+- One a day, IN PLACE OF that day's TikTok card in the slot shown: still 5 TikTok posts a day, never an extra one. The
+  day's new card still runs on the other platforms. How: after `captions.py build`, change that slot's TikTok entry in
+  posts.json (text, images with alt text, title, fact_source; label "RETRY <name>"), then run the checks and review.
+- They never appeared on TikTok, so there they do not count as repeats (8-week fact and 7-day photo rules) or as
+  failures "already handled" in LOG.md. Tell the reviewer. Every other rule applies: re-read the source page in the run; if a fact changed or the page
+  is gone, drop the post and tick it "dropped (reason)".
+- Before using one, check that it is still unticked. When it is scheduled or held, change [ ] to [x] with the date and
+  commit INSIGHTS.md with LOG.md. If a day is missed or its slot is taken, use the next day's free TikTok card slot,
+  still one a day. If TikTok rejects one again, do not retry it.
+- Caption = the text below + " Guide: link in bio." + the standard contact line + the question + the hashtags.
+- Left out for good: 21 Dec E Christmas poll (date passed) and the X 20 Dec Sunday recap (tied to that week).
+
+- [ ] Fri 25 Dec, 13:00 D: `posters/2026-12-19_d_cny-dates_01..07.jpg (7 slides)`. Source: q1-2027-import-planning-checklist-kenya/
+  FIX FIRST: slide 06 has a large teal card and fails qa_check; remake it with a navy or white card as `_v2`. Do not post after 15 Jan 2027.
+  Title: Chinese New Year is 6 Feb 2027: 4 dates to ask every supplier
+  Text: Chinese New Year is 6 Feb 2027 📅 Ask every supplier for 4 dates: last order day, last production day, last cargo-ready day, first production day after. Swipe and save.
+  Question: Which date is hardest to get? 👇 Hashtags: #ChinaToKenya #ChineseNewYear #ClearonLogistics
+- [ ] Sat 26 Dec, 10:00 C: `posters/2026-12-21_c_eei-filing.jpg`. Source: air-freight-usa-to-kenya/
+  Title: Buying from the USA? Agree who files the EEI
+  Text: Buying from the USA? EEI must be filed in AES when the value under a single Schedule B or HTS code is over US$2,500. Agree with your supplier who files it before the goods leave.
+  Question: Has a US supplier ever asked you who files the export paperwork? Hashtags: #USAToKenya #AirFreight #ImportKenya #ExportCompliance
+- [ ] Sun 27 Dec, 20:30 E: `posters/2026-12-20_e_cold-chain.jpg`. Source: exporting-cut-flowers-from-kenya/
+  Title: Exporting flowers: where could your cold chain break?
+  Text: Exporting flowers: from greenhouse to aircraft hold, the cold chain cannot break at any point. A break is a quality failure and a compliance failure at once.
+  Question: Which handover is hardest for you: greenhouse, packhouse, the road to JKIA or the aircraft hold? Hashtags: #KenyaExports #CutFlowers #ColdChain #JKIA
+- [ ] Mon 28 Dec, 13:00 D: `posters/2026-12-20_d_sealed-route.jpg`. Source: importing-sanitary-ware-from-china-to-kenya/
+  Title: Sanitary ware from China: the inspector seals the container
+  Text: Did you know? Under PVoC Route A, containerised cargo from China must be sealed by the PVoC contractor, with the seal and container numbers on the certificate.
+  Question: Has your supplier told you which PVoC route they use? Hashtags: #ChinaToKenya #SanitaryWare #PVoC #KEBS
+- [ ] Tue 29 Dec, 13:00 D: `posters/2026-12-21_d_mango-papers_01..06.jpg (6 slides)`. Source: exporting-mangoes-from-kenya/
+  FIX FIRST: slide 06 has a teal background; remake it on navy as `_v2`.
+  Title: Picture this: an EU buyer wants your mangoes. Four papers come first
+  Text: Picture this: an EU buyer wants your mangoes. Four papers come first: AFA export licence, KEPHIS registration, a phytosanitary certificate with the EU fruit-fly statement, and an AFA export certificate per consignment.
+  Question: Which of the four papers takes you longest to get? Hashtags: #KenyaExports #Mangoes #Horticulture #KEPHIS
+- [ ] Wed 30 Dec, 20:30 E: `posters/2026-12-19_e_perfume-kebs-ppb.jpg`. Source: importing-perfumes-from-dubai-to-kenya/
+  Title: Perfume stock from Dubai: KEBS or PPB?
+  Text: Perfume from Dubai: KEBS or PPB? 🧴 Plain fragrances sit on the cosmetic side (KEBS). Medicinal claims or active ingredients can cross into Pharmacy and Poisons Board territory. Read every box.
+  Question: A or B: which describes your stock? 👇 Hashtags: #DubaiToKenya #Perfume #ClearonLogistics
+- [ ] Thu 31 Dec, 10:00 C: `posters/2026-12-20_c_bag-ban.jpg`. Source: importing-packaging-materials-from-india-to-kenya/
+  Title: Packaging from India? Check every plastic bag before you order
+  Text: Packaging from India? Plastic carrier bags, and flat bags for household and commercial packaging, have been banned in Kenya since 28 August 2017. Check every bag first.
+  Question: What packaging do you buy from India: cartons, labels, pouches or film? Hashtags: #IndiaToKenya #Packaging #NEMA #KenyaImports
+- [ ] Fri 1 Jan, 10:00 C: `posters/2026-12-19_c_honey-lab.jpg`. Source: exporting-honey-from-kenya/
+  Title: Exporting honey? The lab report checks 4 things
+  Text: Did you know? A honey export lab report checks 4 things 🍯 Moisture, HMF, diastase activity, and antibiotic residues and pesticides. Some markets want extra tests.
+  Question: Which market are you selling your honey to? 👇 Hashtags: #ExportFromKenya #Honey #ClearonLogistics
+
 # Posting insights (written weekly by the performance review)
 Last review: week of 14-20 Dec 2026 (fifth review). Anything not listed as a change means "keep current mix".
 

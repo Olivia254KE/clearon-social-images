@@ -28,16 +28,16 @@ CHANNELS = {
 }
 ID2CH = {v['id']: k for k, v in CHANNELS.items()}
 
-# daily slots: (HH:MM, what goes there). "Story A"/"Story B" are Instagram and Facebook Stories (same 9:16 image).
+# daily slots: (HH:MM, what goes there). "Story A"/"Story B" are Instagram Stories. Owner, 23 Dec 2026:
+# Facebook carries videos A and B as Reels (no Facebook Stories) and LinkedIn carries video B.
 SLOTS = {
     'instagram': [('07:30', 'A video'), ('08:00', 'Story A'), ('10:00', 'C'), ('13:00', 'D'),
                   ('18:00', 'B video'), ('18:30', 'Story B'), ('20:30', 'E')],
     'tiktok':    [('07:30', 'A video'), ('10:00', 'C'), ('13:00', 'D'), ('18:00', 'B video'), ('20:30', 'E')],
     'threads':   [('07:30', 'A'), ('10:00', 'C'), ('18:00', 'B')],   # INSIGHTS: max 3 a day
     'x':         [('08:00', 'link'), ('10:30', 'A'), ('12:00', 'C'), ('17:00', 'B'), ('20:00', 'D')],
-    'facebook':  [('08:00', 'Story A'), ('10:00', 'link'), ('13:00', 'A'), ('17:00', 'C'),
-                  ('18:30', 'Story B'), ('20:00', 'B')],
-    'linkedin':  [('11:00', 'link'), ('13:00', 'A'), ('17:00', 'B')],
+    'facebook':  [('10:00', 'link'), ('13:00', 'A video'), ('17:00', 'C'), ('20:00', 'B video')],
+    'linkedin':  [('11:00', 'link'), ('13:00', 'A'), ('17:00', 'B video')],
 }
 MAX_PER_CHANNEL = 10
 FILLED_WINDOW_MIN = 45

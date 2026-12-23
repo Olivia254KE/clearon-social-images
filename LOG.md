@@ -735,3 +735,8 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 
 ### Owner feedback session 4, 23 Dec 2026 (failed posts)
 - Owner: work the failed posts of 19-21 Dec into future runs. Checked in Buffer: 9 TikTok photo posts and 1 X post failed; none resent. 8 TikTok posts carried over in INSIGHTS.md ("OWNER FEEDBACK, 23 Dec 2026"), one a day in place of that day's TikTok card, first in the 24 Dec main run. Left out: the Christmas poll (date passed) and the X Sunday recap (tied to its week). Source pages re-read, facts unchanged. Two carousels need slide 06 remade (teal). Nothing was scheduled in this session.
+
+### Owner feedback session 5, 23 Dec 2026 (videos on Facebook and LinkedIn)
+- Owner approved a two-week test: videos A and B as Facebook Reels, video B on LinkedIn, no Facebook Stories. Rules in CLAUDE.md sections 6, 7, 9 and 11, test in INSIGHTS.md; scripts updated (autopilot_common.py slots, captions.py, publish.py), checked by building every channel's Buffer arguments for a normal and a long-form day.
+- 24 Dec swapped in Buffer from still to Reel, same captions and times: facebook 13:00 A 6b2b4ac5c966e5f43c07ccc3, facebook 20:00 B 6b2b4aca0e2d6912eccf9908. LinkedIn 24 Dec unchanged (carousel PDF and B still); video B starts there on 25 Dec.
+- held.json: the two Facebook Stories for 24 Dec removed; 4 Instagram posts still wait for the 20:51 check.

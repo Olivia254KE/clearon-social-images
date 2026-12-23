@@ -7,7 +7,7 @@
 Claude still writes every sentence: a long text (Instagram, Facebook, LinkedIn), a short text (TikTok, Threads),
 an X text, and the question for cards. The script only does the mechanical part the same way every time: tracked
 links, "link in bio", the contact line, hashtags per platform, alt text, the slot each asset goes to (CLAUDE.md §7,
-from plan.py's empty slots), videos on the A/B video slots, Stories, the LinkedIn PDF and X's 4-image limit.
+from plan.py's empty slots), videos on the A/B video slots (Instagram, TikTok, Facebook Reels; B on LinkedIn), Stories, the LinkedIn PDF and X's 4-image limit.
 Any platform text can be replaced word for word with "override": {"<platform>": "<full caption>"}.
 
 masters.json: a list of
@@ -17,9 +17,9 @@ masters.json: a list of
    "question": "... ? (cards: required)", "hashtags": ["ChinaToKenya", "Footwear"],
    "images": [{"path": "posters/...jpg", "alt": "..."}],            # carousel: every slide, in order
    "video": "posters/videos/...mp4", "title": "TikTok title (optional)",
-   "long_video": true,                                               # weekly long-form: Facebook and LinkedIn get the video too
+   "long_video": true,                                               # weekly long-form: a normal Facebook video post instead of a Reel
    "pdf": "posters/docs/...pdf", "pdf_title": "...",                 # carousel: LinkedIn document
-   "linkedin_slot": "b",                                             # a C/D/E carousel replaces A or B on LinkedIn
+   "linkedin_slot": "a",                                             # a C/D/E carousel replaces A (default) or B on LinkedIn
    "story": {"path": "posters/stories/...jpg", "alt": "..."},        # A and B
    "x_slides": [1, 2, 6, 7]}                                         # optional, carousel slides for X
 Texts carry no contact line, URL or "link in bio": the script adds them.
@@ -83,9 +83,9 @@ def pick(slot_what, ch, by_letter, day_masters):
         return (m, 'link') if m else None
     letter = w[0].lower()
     if ch == 'linkedin':
-        # a carousel of the day goes to LinkedIn as a PDF, in its own slot (A/B) or the one it replaces (default B)
+        # a carousel of the day goes to LinkedIn as a PDF, in its own slot (A/B) or the one it replaces (default A, so video B keeps its slot)
         for cm in day_masters:
-            if cm.get('pdf') and (cm['letter'] == letter or cm.get('linkedin_slot', 'b') == letter
+            if cm.get('pdf') and (cm['letter'] == letter or cm.get('linkedin_slot', 'a') == letter
                                   and cm['letter'] not in 'ab'):
                 return cm, 'pdf'
     m = by_letter.get(letter)
@@ -132,6 +132,8 @@ def build_post(m, kind, ch, due):
         return p
     if kind == 'video':
         p['video'] = m['video']
+        if m.get('long_video'):
+            p['long_video'] = True              # on Facebook: an ordinary video post, not a Reel
     else:
         imgs = m['images']
         if ch == 'x' and len(imgs) > 4:

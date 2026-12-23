@@ -84,6 +84,13 @@ How to do it (set up 23 Dec from that request):
   Text: Did you know? A honey export lab report checks 4 things 🍯 Moisture, HMF, diastase activity, and antibiotic residues and pesticides. Some markets want extra tests.
   Question: Which market are you selling your honey to? 👇 Hashtags: #ExportFromKenya #Honey #ClearonLogistics
 
+## OWNER FEEDBACK, 23 Dec 2026: video test (keep in every weekly rewrite until decided)
+- Owner approved: videos A and B on Facebook as Reels in place of the stills, video B on LinkedIn, no Facebook Stories.
+- Two-week test: Facebook from 24 Dec 2026, LinkedIn from 25 Dec 2026, to 7 Jan 2027. In the weekly review, compare reach
+  and interactions per post with the A and B stills of 10-23 Dec on the same platform; allow for the holiday weeks.
+  In the first review after 7 Jan, recommend to the owner which format to keep on each platform.
+- Suggested to the owner, not decided: YouTube Shorts (needs a YouTube channel connected to Buffer). X videos: maybe later.
+
 # Posting insights (written weekly by the performance review)
 Last review: week of 14-20 Dec 2026 (fifth review). Anything not listed as a change means "keep current mix".
 
@@ -92,8 +99,7 @@ Last review: week of 14-20 Dec 2026 (fifth review). Anything not listed as a cha
   a concrete consequence in the first line (not a general rule).
 - Poster hooks: lead with the product and the money or delay risk, then name the regulator in the body. Posts that
   opened with a regulator (EPRA, KEBS standards) or a contract clause reached the fewest people this week.
-- Facebook Stories: Buffer has shown no reach at all for three weeks (possibly a reporting gap). Keep them only
-  while they cost nothing extra; they are the first thing to skip when time or the cap is tight.
+- Facebook Stories: stopped on 23 Dec 2026 (owner) after three weeks with no reach shown in Buffer.
 
 ## Keep doing
 - Lanes: China and India together at about half, as now; do not push above half. Dubai/UAE and transit posts

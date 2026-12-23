@@ -24,19 +24,6 @@
  },
  {
   "label": "24 A Story",
-  "channel": "facebook",
-  "due": "2026-12-24T08:00",
-  "fact_source": "https://clearonlogistics.co.ke/how-to-ship-oversized-and-heavy-cargo-to-kenya-what-importers-need-to-know-before-shipping/",
-  "story": true,
-  "images": [
-   {
-    "path": "posters/stories/2026-12-24_a_measure-first_story.jpg",
-    "alt": "Heavy cargo: measure it before you buy it. WhatsApp us the size, weight and delivery site on +254 115007849. Photo of an excavator on a low-loader with length and height arrows."
-   }
-  ]
- },
- {
-  "label": "24 A Story",
   "channel": "instagram",
   "due": "2026-12-24T08:00",
   "fact_source": "https://clearonlogistics.co.ke/how-to-ship-oversized-and-heavy-cargo-to-kenya-what-importers-need-to-know-before-shipping/",
@@ -48,19 +35,6 @@
    }
   ],
   "link": "https://clearonlogistics.co.ke/how-to-ship-oversized-and-heavy-cargo-to-kenya-what-importers-need-to-know-before-shipping/?utm_source=instagram&utm_medium=social&utm_campaign=autopilot&utm_content=2026-12-24_a"
- },
- {
-  "label": "24 B Story",
-  "channel": "facebook",
-  "due": "2026-12-24T18:30",
-  "fact_source": "https://clearonlogistics.co.ke/mombasa-transit-partner-for-freight-forwarders/",
-  "story": true,
-  "images": [
-   {
-    "path": "posters/stories/2026-12-24_b_transit-partner_story.jpg",
-    "alt": "For freight forwarders: you book the ocean, we run the Kenyan leg to Uganda, Rwanda and the DRC. WhatsApp us the Bill of Lading and the final destination on +254 115007849."
-   }
-  ]
  },
  {
   "label": "24 B Story",

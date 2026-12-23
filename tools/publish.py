@@ -13,7 +13,7 @@ posts.json (in the work folder, CLEARON_WORK) is the single source for the run's
    "due": "2026-12-05T07:30",                      # Nairobi time
    "text": "caption",                              # not needed for Stories
    "images": [{"path": "posters/..jpg", "alt": "..."}],   # one or more (carousel), in order
-   "video": "posters/videos/..mp4",                # Instagram reel / TikTok video (offset read from videos.json)
+   "video": "posters/videos/..mp4",                # Instagram or Facebook Reel, TikTok or LinkedIn video (offset read from videos.json)
    "story": true,                                  # Instagram or Facebook Story (one 9:16 image in images)
    "link": "https://...",                          # FB/LinkedIn link-preview post (no media), or Story sticker
    "pdf": "posters/docs/..pdf", "pdf_title": "...", "thumb": "posters/.._01.jpg",   # LinkedIn document
@@ -137,7 +137,8 @@ def build_input(p, via):
         if p.get('story'):
             md['facebook'] = {'type': 'story'}   # same 9:16 image as the Instagram Story; no link sticker
         else:
-            md['facebook'] = {'type': 'post'}
+            # short videos go out as Reels; the weekly long-form stays an ordinary video post
+            md['facebook'] = {'type': 'reel' if p.get('video') and not p.get('long_video') else 'post'}
         if p.get('link') and not assets:
             md['facebook']['linkAttachment'] = {'url': p['link']}
     elif ch == 'linkedin':

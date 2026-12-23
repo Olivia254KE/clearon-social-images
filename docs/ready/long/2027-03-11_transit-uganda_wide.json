@@ -1,0 +1,256 @@
+{
+ "name": "transit-uganda",
+ "size": "wide",
+ "mood": "benga",
+ "seed": 20270311,
+ "steps": 5,
+ "max_mb": 60,
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "hook",
+   "say": [
+    "Your container is going to Uganda, but it lands in Kenya first.",
+    "Who moves it across?"
+   ],
+   "photo": "ship-aerial_01",
+   "lines": [
+    "Bound for Uganda.",
+    "Landing in Kenya first."
+   ]
+  },
+  {
+   "id": "title",
+   "type": "title",
+   "say": [
+    "This is the journey from Mombasa to Uganda, in five steps."
+   ],
+   "photo": "terminal-aerial_01",
+   "text": "Mombasa to Uganda: your container’s journey",
+   "tag": "Transit in 5 steps"
+  },
+  {
+   "id": "c1",
+   "type": "chapter",
+   "say": [
+    "Step one: the papers."
+   ],
+   "n": 1,
+   "step": 1,
+   "text": "The papers",
+   "photo": "containers-topdown_01"
+  },
+  {
+   "id": "d1",
+   "type": "points",
+   "say": [
+    "Transit cargo is not imported into Kenya.",
+    "So the bill of lading must show Uganda as the final destination.",
+    "The invoice, the packing list and the consignee must all agree with it.",
+    "Send them before the ship arrives, not after."
+   ],
+   "step": 1,
+   "photo": "ship-hapag-one-sea_01",
+   "head": "It is not a Kenyan import",
+   "points": [
+    "Bill of lading shows Uganda",
+    "Same consignee on every paper",
+    "Send them before arrival"
+   ]
+  },
+  {
+   "id": "c2",
+   "type": "chapter",
+   "say": [
+    "Step two: the declaration and the bond."
+   ],
+   "n": 2,
+   "step": 2,
+   "text": "Declaration and bond",
+   "photo": "cranes-ships-red_01:0,200,2000,1325"
+  },
+  {
+   "id": "d2",
+   "type": "versus",
+   "say": [
+    "Two things must be in place. The transit declaration tells customs what is passing through.",
+    "The bond covers the duty while the goods are in Kenya.",
+    "Without the bond, the container waits."
+   ],
+   "step": 2,
+   "photo": "port-dusk-ships_01",
+   "head": "Two things customs needs",
+   "left": [
+    "Transit declaration",
+    "What is passing through"
+   ],
+   "right": [
+    "The bond",
+    "Covers the duty while in Kenya"
+   ],
+   "note": "No bond, no movement.",
+   "cues": [
+    "declaration",
+    "bond",
+    "waits"
+   ]
+  },
+  {
+   "id": "d2b",
+   "type": "points",
+   "say": [
+    "So do you pay Kenyan import duty?",
+    "No, as long as the goods move under transit, and leave Kenya as declared."
+   ],
+   "step": 2,
+   "photo": "container-trailer-sky_01:1000,0,2300,1560",
+   "head": "Kenyan import duty?",
+   "points": [
+    "Not on true transit cargo",
+    "If it leaves as declared"
+   ],
+   "cues": [
+    "duty",
+    "no",
+    "leave"
+   ]
+  },
+  {
+   "id": "c3",
+   "type": "chapter",
+   "say": [
+    "Step three: out of the port."
+   ],
+   "n": 3,
+   "step": 3,
+   "text": "Out of the port",
+   "photo": "cranes-row-quay_01"
+  },
+  {
+   "id": "d3",
+   "type": "points",
+   "say": [
+    "Once customs releases it, the container is collected.",
+    "It may be sealed electronically, and tracked.",
+    "Some transit cargo is routed through the Naivasha depot, so confirm the arrangement for your shipment."
+   ],
+   "step": 3,
+   "stamp": "Rules: December 2026",
+   "photo": "crane-containers-sky_01",
+   "head": "Release and seal",
+   "points": [
+    "Sealed and tracked",
+    "Naivasha may apply: confirm first"
+   ]
+  },
+  {
+   "id": "c4",
+   "type": "chapter",
+   "say": [
+    "Step four: the road."
+   ],
+   "n": 4,
+   "step": 4,
+   "text": "The road",
+   "photo": "truck-road-motion_01:0,200,2209,1442"
+  },
+  {
+   "id": "d4",
+   "type": "list",
+   "say": [
+    "The truck leaves Mombasa.",
+    "It passes through Nairobi.",
+    "It crosses at Malaba, or Busia.",
+    "And it must stay on the approved route all the way. Leaving it can stop the whole consignment."
+   ],
+   "step": 4,
+   "photo": "trucks-aerial_01",
+   "head": "Stay on the approved route",
+   "items": [
+    [
+     "anchor",
+     "Mombasa"
+    ],
+    [
+     "map-pin",
+     "Nairobi"
+    ],
+    [
+     "milestone",
+     "Malaba or Busia"
+    ],
+    [
+     "route",
+     "No detours"
+    ]
+   ]
+  },
+  {
+   "id": "c5",
+   "type": "chapter",
+   "say": [
+    "Step five: arrival in Uganda."
+   ],
+   "n": 5,
+   "step": 5,
+   "text": "Arrival in Uganda",
+   "photo": "container-doors-colour_01:0,250,2133,1450"
+  },
+  {
+   "id": "d5",
+   "type": "points",
+   "say": [
+    "At the border, the papers are handed over.",
+    "Clearance in Uganda is done by the importer, or their customs agent there.",
+    "So agree who that is before the ship lands in Mombasa."
+   ],
+   "step": 5,
+   "photo": "factory-process-line_01",
+   "head": "Who clears it there?",
+   "points": [
+    "The importer’s agent in Uganda",
+    "Agree it before the ship lands"
+   ]
+  },
+  {
+   "id": "sum",
+   "type": "three",
+   "say": [
+    "So before the ship lands, have three things ready: matching papers, the bond, and an agent in Uganda."
+   ],
+   "photo": "port-aerial-berth_01",
+   "head": "Before the ship lands",
+   "tiles": [
+    [
+     "files",
+     "Papers"
+    ],
+    [
+     "shield-check",
+     "Bond"
+    ],
+    [
+     "user-check",
+     "Agent"
+    ]
+   ],
+   "cues": [
+    "before",
+    "papers",
+    "bond",
+    "agent"
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end",
+   "say": [
+    "Clear-On Logistics runs the Kenyan side: the transit process, the port collection and the trucking.",
+    "Send us the bill of lading and the final destination on WhatsApp. The number is on your screen."
+   ],
+   "photo": "ship-maersk-eurogate_01",
+   "head": "Cargo for Uganda, Rwanda or the DRC?",
+   "ask": "WhatsApp us the bill of lading and destination"
+  }
+ ]
+}

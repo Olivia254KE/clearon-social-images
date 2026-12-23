@@ -1,0 +1,112 @@
+{
+ "name": "transit-uganda",
+ "size": "tall",
+ "mood": "coastal",
+ "seed": 20270312,
+ "max_mb": 40,
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "hook",
+   "say": [
+    "Cargo for Uganda, landing in Mombasa?",
+    "Get these three things right first."
+   ],
+   "photo": "container-maersk-road_01",
+   "lines": [
+    "Cargo for Uganda?",
+    "Get 3 things right first."
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "points",
+   "say": [
+    "One. The bill of lading must show Uganda.",
+    "It is transit cargo, not a Kenyan import."
+   ],
+   "photo": "ship-cranes-dusk_01",
+   "head": "1. The bill of lading",
+   "points": [
+    "Final destination: Uganda"
+   ],
+   "cues": [
+    "one",
+    "transit"
+   ]
+  },
+  {
+   "id": "p2",
+   "type": "points",
+   "say": [
+    "Two. The bond.",
+    "It covers the duty while your goods are in Kenya. Until it is in place, the container waits."
+   ],
+   "photo": "port-cranes-viaduct_01",
+   "head": "2. The bond",
+   "points": [
+    "No bond, no movement"
+   ]
+  },
+  {
+   "id": "p3",
+   "type": "points",
+   "say": [
+    "Three. Your agent in Uganda.",
+    "They clear the goods there, so agree who it is before the ship lands."
+   ],
+   "photo": "containers-msc-stack_01",
+   "head": "3. An agent in Uganda",
+   "points": [
+    "Agreed before the ship lands"
+   ]
+  },
+  {
+   "id": "p4",
+   "type": "list",
+   "say": [
+    "Then the road. Mombasa.",
+    "Nairobi.",
+    "Malaba, or Busia.",
+    "And Kampala."
+   ],
+   "photo": "truck-fog-highway_01",
+   "head": "Then the road",
+   "items": [
+    [
+     "anchor",
+     "Mombasa"
+    ],
+    [
+     "map-pin",
+     "Nairobi"
+    ],
+    [
+     "milestone",
+     "Malaba or Busia"
+    ],
+    [
+     "flag",
+     "Kampala"
+    ]
+   ],
+   "cues": [
+    "mombasa",
+    "nairobi",
+    "malaba",
+    "kampala"
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end",
+   "say": [
+    "Clear-On Logistics runs the Kenyan side.",
+    "Send us the bill of lading and the destination on WhatsApp."
+   ],
+   "photo": "sts-crane-portrait_01:200,0,2220,3592",
+   "head": "We run the Kenyan side",
+   "ask": "Bill of lading and final destination"
+  }
+ ]
+}

@@ -216,6 +216,8 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
   - Never call a carrier a "partner".
 - **Never market containers for sale (owner, 23 Dec 2026).** Clearon supplies containers only on order, and advertising them attracts buyers who are not serious. No post may offer or promote containers for sale (new, used or converted), even if a Clearon page mentions it. Shipping cargo in containers and photos of containers stay fine.
 - **Clearon does not offer warehousing (owner, 23 Dec 2026).** Never list or imply warehousing or storage as a Clearon service. Delivery to a client's warehouse and warehouse photos stay fine.
+- **What the owner states is fact (owner, 23 Dec 2026)** until the owner changes it. A reviewer, a news report or a website never overrules it. If something new seems to contradict it, use the owner's version and report the source to the owner; don't drop or soften the statement on your own.
+- **Marine insurance (owner, 23 Dec 2026): the requirement is in place.** Imports need marine cargo insurance from a Kenya-licensed insurer, enforced since 1 November 2026. A news report of 18 Dec about a court order on the digital insurance platform does not change this.
 - **CFS nomination (owner, 12 and 13 Dec 2026):** the KPA/KRA directive to clear domestic containers at nominated CFSs (announced for 10 Dec 2025) was SUSPENDED; containers are still cleared at the port in Mombasa. Never say CFS nomination is required, mandatory or automatic, and never reuse the 3 Dec or 9 Dec 2026 CFS posts or their facts. Shipping-line notices online that call it in force do not override the owner.
 - **Words that need a source** (the caption check flags them): guarantee, cheapest, fastest and similar.
 - **Contact details on every post:**
@@ -353,7 +355,7 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
 - **Allowed in the repo, nothing else:**
   - posters/ (and its videos/, stories/ and docs/ folders), brand/ (logos, backgrounds/ with CREDITS.md, music/ if the owner adds it);
   - tools/: make_video.py, long_video.py, music.py, qa_check.py, qa_dom.js, QA_RUBRIC.md, render_kit.py, autopilot_common.py, plan.py, build.py, publish.py, log_tools.py, captions.py;
-  - LOG.md, LOG_ARCHIVE.md (sections over 14 days old), held.json (posts waiting for room under the cap), docs/SETUP.md, INSIGHTS.md, and this file as CLAUDE.md.
+  - docs/ready/ (work built ahead: scripts of narrated videos and masters of prebuilt days), LOG.md, LOG_ARCHIVE.md (sections over 14 days old), held.json (posts waiting for room under the cap), docs/SETUP.md, INSIGHTS.md, and this file as CLAUDE.md.
 - **LOG.md:** per date, the day's set (file names, formats, photo used, carousel slide count, video names with style and mood, topic, lane, each fact with its source page, QA result), the channels each post was scheduled on, and a "Failures" list.
   - Reuse earlier images for that day's remaining slots.
   - Don't repeat a fact, quote, question or scenario used in the last 8 weeks (except in the Sunday recap).

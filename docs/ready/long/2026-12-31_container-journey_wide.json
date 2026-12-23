@@ -1,0 +1,372 @@
+{
+ "name": "container-journey",
+ "size": "wide",
+ "mood": "coastal",
+ "seed": 20261231,
+ "steps": 6,
+ "max_mb": 78,
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "hook",
+   "photo": "ship-tugs-wide_01:0,130,2400,1480",
+   "lines": [
+    "Your container is almost here.",
+    "Are your papers ready?"
+   ],
+   "say": [
+    "Your container is about to land in Mombasa.",
+    "If one paper is missing, it can stop right there, while your free storage days run out."
+   ]
+  },
+  {
+   "id": "title",
+   "type": "title",
+   "photo": "terminal-aerial_02",
+   "text": "What happens after your container lands in Mombasa",
+   "tag": "6 steps, and the main papers",
+   "say": [
+    "This is what really happens, from before it ships to the day it reaches your site, in six steps, with the main papers you need."
+   ]
+  },
+  {
+   "id": "c1",
+   "type": "chapter",
+   "n": 1,
+   "step": 1,
+   "text": "Before it ships",
+   "photo": "container-wall-colour_01",
+   "say": [
+    "Step one starts before the cargo ships."
+   ]
+  },
+  {
+   "id": "d1",
+   "type": "points",
+   "step": 1,
+   "stamp": "Rules and rates: December 2026",
+   "photo": "sts-crane-portrait_01:0,300,2400,3000",
+   "head": "Settle these before it ships",
+   "points": [
+    "Import Declaration Form: file it before the goods ship",
+    "By sea: Advance Cargo Declaration code before loading",
+    "Regulated product? Get its certificate or permit first"
+   ],
+   "cues": [
+    "the",
+    "import",
+    "container",
+    "product"
+   ],
+   "say": [
+    "The Import Declaration Form should be filed before the goods ship, not after they arrive.",
+    "A container coming by sea also needs an Advance Cargo Declaration. Its code goes on the final bill of lading, and since September, shipping lines have to check it before loading.",
+    "And if your product needs a certificate of conformity, or a permit, arrange that before shipping too."
+   ]
+  },
+  {
+   "id": "c2",
+   "type": "chapter",
+   "n": 2,
+   "step": 2,
+   "text": "The customs papers",
+   "photo": "docs-files_01",
+   "say": [
+    "Step two: the papers for customs."
+   ]
+  },
+  {
+   "id": "d2",
+   "type": "list",
+   "step": 2,
+   "stamp": "Rules and rates: December 2026",
+   "head": "Have all six ready",
+   "items": [
+    [
+     "receipt",
+     "Commercial invoice"
+    ],
+    [
+     "list-checks",
+     "Packing list"
+    ],
+    [
+     "ship",
+     "Bill of lading"
+    ],
+    [
+     "badge-check",
+     "Certificate of origin"
+    ],
+    [
+     "file-output",
+     "Export declaration",
+     "new"
+    ],
+    [
+     "shield-check",
+     "Marine insurance (Kenyan)",
+     "new"
+    ]
+   ],
+   "cues": [
+    "commercial",
+    "packing",
+    "bill",
+    "origin",
+    "export",
+    "marine"
+   ],
+   "say": [
+    "Have your commercial invoice, your packing list, and your bill of lading.",
+    "The certificate of origin is now mandatory for almost every import.",
+    "The export declaration is new. The law has required it since the first of September, twenty twenty-six.",
+    "And you need marine cargo insurance from an insurer licensed in Kenya. That has been enforced since the first of November."
+   ]
+  },
+  {
+   "id": "d2b",
+   "type": "versus",
+   "step": 2,
+   "photo": "containers-sky-lowangle_01",
+   "head": "Two papers people mix up",
+   "left": [
+    "Certificate of origin",
+    "Shows where the goods were produced"
+   ],
+   "right": [
+    "Export declaration",
+    "Shows they were lawfully exported. Keep it at least 5 years"
+   ],
+   "note": "You need both. Ask your supplier before the goods ship.",
+   "cues": [
+    "origin",
+    "declaration",
+    "both"
+   ],
+   "say": [
+    "Don't mix up these two. The certificate of origin shows where your goods were produced.",
+    "The export declaration comes from customs in the country of export, and shows the goods left lawfully. Keep it for at least five years.",
+    "You need both, so ask your supplier before the goods ship."
+   ]
+  },
+  {
+   "id": "d2c",
+   "type": "hook",
+   "photo": "container-doors-colour_01:0,250,2133,1450",
+   "lines": [
+    "Every paper, the same story.",
+    "Description. Value. Quantity."
+   ],
+   "say": [
+    "And every paper must tell the same story.",
+    "Wrong descriptions, values or quantities are common causes of delay."
+   ]
+  },
+  {
+   "id": "c3",
+   "type": "chapter",
+   "n": 3,
+   "step": 3,
+   "text": "The ship arrives",
+   "photo": "cranes-container-stacks_01:0,200,2133,1400",
+   "say": [
+    "Step three. Your ship has arrived."
+   ]
+  },
+  {
+   "id": "d3",
+   "type": "points",
+   "step": 3,
+   "photo": "ship-one-cranes_01",
+   "head": "Arrival is not release",
+   "head_lines": 2,
+   "points": [
+    "Your container is held for clearance",
+    "The free storage days are short, and already running",
+    "After that, charges build up daily"
+   ],
+   "cues": [
+    "container",
+    "release",
+    "free",
+    "after"
+   ],
+   "say": [
+    "Your container is lifted off, and held for clearance.",
+    "Arrival does not mean release. The free storage days are short, and they are already running. After that, charges build up every day."
+   ]
+  },
+  {
+   "id": "c4",
+   "type": "chapter",
+   "n": 4,
+   "step": 4,
+   "text": "Entry and taxes",
+   "photo": "terminal-carriers_01",
+   "say": [
+    "Step four: the customs entry, and the taxes."
+   ]
+  },
+  {
+   "id": "d4",
+   "type": "cards",
+   "step": 4,
+   "stamp": "General guide. Rates: December 2026",
+   "head": "What you pay",
+   "cards": [
+    [
+     "By HS code",
+     "Import duty"
+    ],
+    [
+     "16%",
+     "VAT, on most goods"
+    ],
+    [
+     "2.5%",
+     "Import Declaration Fee, of CIF value"
+    ],
+    [
+     "2%",
+     "Railway Development Levy, of CIF value"
+    ]
+   ],
+   "note": "Some goods are exempt, or also carry excise duty. Get your own goods checked.",
+   "cues": [
+    "duty",
+    "16",
+    "fee",
+    "levy",
+    "excise"
+   ],
+   "say": [
+    "Your clearing agent lodges the entry, and customs works out what you owe. Import duty depends on how the goods are classified.",
+    "Then there is V.A.T. at sixteen percent on most goods, the Import Declaration Fee at two and a half percent, and the Railway Development Levy at two percent.",
+    "Some goods carry excise duty too. Nothing is released until everything required is paid, so arrange the money early."
+   ]
+  },
+  {
+   "id": "c5",
+   "type": "chapter",
+   "n": 5,
+   "step": 5,
+   "text": "The checks",
+   "photo": "containers-hapag-lloyd_01:0,300,2133,1500",
+   "say": [
+    "Step five. Customs may check your cargo."
+   ]
+  },
+  {
+   "id": "d5",
+   "type": "points",
+   "step": 5,
+   "photo": "crane-containers-sky_01",
+   "head": "Some cargo is inspected",
+   "points": [
+    "Other agencies may need to approve it",
+    "No agent can promise “no inspection”",
+    "You control the paperwork"
+   ],
+   "say": [
+    "Some shipments are selected for inspection.",
+    "Depending on the product, other agencies, such as the Bureau of Standards, may also need to approve the cargo.",
+    "No agent can promise that you won't be inspected.",
+    "What you can control is your paperwork."
+   ]
+  },
+  {
+   "id": "c6",
+   "type": "chapter",
+   "n": 6,
+   "step": 6,
+   "text": "Release and delivery",
+   "photo": "container-canyon_01:0,150,2400,1500",
+   "say": [
+    "Step six: release and delivery."
+   ]
+  },
+  {
+   "id": "d6",
+   "type": "list",
+   "step": 6,
+   "photo": "container-trailer-sky_01:1000,0,2300,1560",
+   "head": "From port to site",
+   "items": [
+    [
+     "truck",
+     "Book the truck in advance"
+    ],
+    [
+     "scale",
+     "Heavy? Check axle load limits"
+    ],
+    [
+     "clipboard-check",
+     "Check goods against papers"
+    ],
+    [
+     "shield-alert",
+     "Report damage promptly"
+    ],
+    [
+     "folder-archive",
+     "Keep the file at least 5 years"
+    ]
+   ],
+   "cues": [
+    "truck",
+    "heavy",
+    "check",
+    "damage",
+    "file"
+   ],
+   "say": [
+    "Once it is cleared, your container can leave the port. Book the truck in advance, because collecting late can mean storage and demurrage charges.",
+    "If the cargo is heavy, plan for the axle load limits on the road.",
+    "At your site, check the goods against your documents, and report any damage to your insurer promptly.",
+    "Then keep the full file for at least five years, because customs can still audit the import."
+   ]
+  },
+  {
+   "id": "sum",
+   "type": "three",
+   "photo": "port-sea-panorama_01",
+   "head": "Before your ship docks",
+   "tiles": [
+    [
+     "files",
+     "Papers"
+    ],
+    [
+     "wallet",
+     "Payment"
+    ],
+    [
+     "truck",
+     "Truck"
+    ]
+   ],
+   "cues": [
+    "before",
+    "papers",
+    "payment",
+    "truck"
+   ],
+   "say": [
+    "So before your ship docks, have three things ready: complete papers, your payment, and your truck."
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end",
+   "photo": "ship-hapag-one-sea_01",
+   "head": "Cleared in Mombasa. Delivered to your site.",
+   "ask": "WhatsApp us your invoice and packing list",
+   "say": [
+    "Clear-On Logistics clears your cargo in Mombasa, and coordinates delivery to your site.",
+    "Send us your invoice and packing list on WhatsApp, before the goods ship. The number is on your screen."
+   ]
+  }
+ ]
+}

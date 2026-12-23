@@ -1,0 +1,112 @@
+{
+ "name": "oversized-cargo",
+ "size": "tall",
+ "mood": "amapiano",
+ "seed": 20270326,
+ "max_mb": 40,
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "hook",
+   "say": [
+    "Your machine is too big for a container.",
+    "Now what?"
+   ],
+   "photo": "excavator-lowloader_01:1500,0,2737,2200",
+   "lines": [
+    "Too big for a container?",
+    "You have 4 options."
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "list",
+   "say": [
+    "Too tall? An open-top container may work.",
+    "Too wide? A flat rack.",
+    "Does it drive? A roll-on roll-off ship.",
+    "None of these? Breakbulk, piece by piece."
+   ],
+   "photo": "roro-ship-wallenius_01:1200,0,2969,3146",
+   "head": "Four ways to sail",
+   "items": [
+    [
+     "arrow-up",
+     "Too tall: open-top"
+    ],
+    [
+     "move-horizontal",
+     "Too wide: flat rack"
+    ],
+    [
+     "tractor",
+     "It drives: RoRo"
+    ],
+    [
+     "package",
+     "None of these: breakbulk"
+    ]
+   ]
+  },
+  {
+   "id": "p2",
+   "type": "points",
+   "say": [
+    "But the ship is only half the plan.",
+    "You may need a low-loader for the road, and a crane at your site."
+   ],
+   "photo": "loader-on-trailer_01",
+   "head": "Then comes the road",
+   "points": [
+    "Low-loader, and a crane at your site"
+   ]
+  },
+  {
+   "id": "p3",
+   "type": "list",
+   "say": [
+    "Before you buy, ask for four numbers. The length.",
+    "The width.",
+    "The height.",
+    "And the gross weight."
+   ],
+   "photo": "excavators-rows_01",
+   "head": "Ask before you buy",
+   "items": [
+    [
+     "move-horizontal",
+     "Length"
+    ],
+    [
+     "move-diagonal",
+     "Width"
+    ],
+    [
+     "move-vertical",
+     "Height"
+    ],
+    [
+     "weight",
+     "Gross weight"
+    ]
+   ],
+   "cues": [
+    "length",
+    "width",
+    "height",
+    "weight"
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end",
+   "say": [
+    "Send those numbers to Clear-On Logistics on WhatsApp.",
+    "We'll tell you how it can sail, before you pay."
+   ],
+   "photo": "ship-cranes-night_01",
+   "head": "Plan it before you pay",
+   "ask": "Size, weight and delivery site"
+  }
+ ]
+}

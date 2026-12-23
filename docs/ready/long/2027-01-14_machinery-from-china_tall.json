@@ -1,0 +1,122 @@
+{
+ "name": "machinery-from-china",
+ "size": "tall",
+ "mood": "guzheng",
+ "seed": 20270115,
+ "max_mb": 40,
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "hook",
+   "say": [
+    "Buying a machine in China?",
+    "Miss this one check, and the penalty can be five percent of its customs value."
+   ],
+   "photo": "steel-coils_01",
+   "lines": [
+    "Buying a machine in China?",
+    "One missed check can cost 5%."
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "points",
+   "say": [
+    "The check is called a certificate of conformity.",
+    "Many products need it, and the inspection happens in China, before the ship leaves."
+   ],
+   "photo": "excavator-lowloader_01:1080,0,3240,1720",
+   "stamp": "December 2026",
+   "head": "Certificate of conformity",
+   "points": [
+    "Inspected in China, before it sails"
+   ],
+   "cues": [
+    "check",
+    "inspection"
+   ]
+  },
+  {
+   "id": "p2",
+   "type": "list",
+   "say": [
+    "Before you pay, ask your supplier three things. Does this machine need the certificate?",
+    "Who will arrange the inspection?",
+    "And will the invoice show the exact model and specification?"
+   ],
+   "photo": "containers-teal-sky_01",
+   "head": "Ask your supplier",
+   "items": [
+    [
+     "badge-check",
+     "Is a certificate needed?"
+    ],
+    [
+     "user-check",
+     "Who arranges it?"
+    ],
+    [
+     "receipt",
+     "Exact model on the invoice?"
+    ]
+   ],
+   "cues": [
+    "need",
+    "who",
+    "invoice"
+   ]
+  },
+  {
+   "id": "p3",
+   "type": "versus",
+   "say": [
+    "Don't rely on your own quality check. That only shows the machine matches your order.",
+    "The certificate shows it meets Kenya's requirements.",
+    "You may need both."
+   ],
+   "photo": "ship-bow-portrait_01",
+   "head": "Not the same check",
+   "left": [
+    "Your quality check",
+    "Is it what you ordered?"
+   ],
+   "right": [
+    "The certificate",
+    "Does it meet Kenya’s requirements?"
+   ],
+   "note": "You may need both.",
+   "cues": [
+    "quality",
+    "certificate",
+    "both"
+   ]
+  },
+  {
+   "id": "p4",
+   "type": "points",
+   "say": [
+    "Once the ship has sailed, it can't be fixed in China."
+   ],
+   "photo": "ship-one-cranes_01",
+   "head": "After sailing, it’s too late",
+   "points": [
+    "The origin check can’t be done any more"
+   ],
+   "cues": [
+    "once",
+    "fixed"
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end",
+   "say": [
+    "Clear-On Logistics can check it with you before the machine ships.",
+    "Send us your invoice and packing list on WhatsApp."
+   ],
+   "photo": "warehouse-racks_01:400,0,2193,3188",
+   "head": "Check before it sails",
+   "ask": "Invoice and packing list, before you pay"
+  }
+ ]
+}

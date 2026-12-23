@@ -1,0 +1,160 @@
+{
+ "name": "eight-papers",
+ "size": "tall",
+ "mood": "benga",
+ "seed": 20261232,
+ "max_mb": 55,
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "hook",
+   "photo": "cranes-sky_01:0,0,2025,3600",
+   "lines": [
+    "8 papers.",
+    "Miss one and your container can get stuck."
+   ],
+   "say": [
+    "Shipping a container to Kenya?",
+    "Miss one of these eight papers, and it can get stuck."
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "list",
+   "photo": "sts-crane-portrait_01:200,0,2220,3592",
+   "stamp": "December 2026",
+   "head": "Before it ships",
+   "items": [
+    [
+     "file-check-2",
+     "1. Import Declaration Form"
+    ],
+    [
+     "qr-code",
+     "2. Advance Cargo Declaration"
+    ]
+   ],
+   "cues": [
+    "import",
+    "advance"
+   ],
+   "say": [
+    "Before it ships: the Import Declaration Form, and the Advance Cargo Declaration. That code goes on your final bill of lading."
+   ]
+  },
+  {
+   "id": "p2",
+   "type": "list",
+   "photo": "ship-bow-portrait_01",
+   "head": "The shipping set",
+   "items": [
+    [
+     "receipt",
+     "3. Commercial invoice"
+    ],
+    [
+     "list-checks",
+     "4. Packing list"
+    ],
+    [
+     "ship",
+     "5. Bill of lading"
+    ]
+   ],
+   "cues": [
+    "invoice",
+    "packing",
+    "bill"
+   ],
+   "say": [
+    "Then your commercial invoice, your packing list, and your bill of lading. They must all say the same thing."
+   ]
+  },
+  {
+   "id": "p3",
+   "type": "list",
+   "photo": "containers-dark-sky_01",
+   "stamp": "December 2026",
+   "head": "Now required",
+   "items": [
+    [
+     "badge-check",
+     "6. Certificate of origin"
+    ],
+    [
+     "file-output",
+     "7. Export declaration",
+     "new"
+    ],
+    [
+     "shield-check",
+     "8. Marine insurance",
+     "new"
+    ]
+   ],
+   "cues": [
+    "certificate",
+    "export",
+    "marine"
+   ],
+   "say": [
+    "Now the ones people miss. The certificate of origin, for almost every import.",
+    "The export declaration, required since September.",
+    "And marine insurance, from an insurer licensed in Kenya."
+   ]
+  },
+  {
+   "id": "v",
+   "type": "versus",
+   "photo": "containers-teal-sky_01",
+   "head": "Not the same paper",
+   "left": [
+    "Certificate of origin",
+    "Shows where the goods were produced"
+   ],
+   "right": [
+    "Export declaration",
+    "Shows they were lawfully exported. Keep it at least 5 years"
+   ],
+   "note": "You need both.",
+   "cues": [
+    "origin",
+    "declaration",
+    "both"
+   ],
+   "say": [
+    "Don't mix these two up. The certificate of origin shows where the goods were produced.",
+    "The export declaration shows they were lawfully exported. Keep it for at least five years.",
+    "You need both."
+   ]
+  },
+  {
+   "id": "q",
+   "type": "points",
+   "photo": "container-stack-yellow_01",
+   "head": "Regulated product?",
+   "head_lines": 2,
+   "points": [
+    "You may also need a certificate of conformity or a permit"
+   ],
+   "cues": [
+    "regulated",
+    "certificate"
+   ],
+   "say": [
+    "Is your product regulated? Then you may also need a certificate of conformity, or a permit."
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end",
+   "photo": "warehouse-racks_01:400,0,2193,3188",
+   "head": "Send us your papers first",
+   "ask": "Invoice and packing list, before the goods ship",
+   "say": [
+    "Send us your papers on WhatsApp before the goods ship.",
+    "Clear-On Logistics will check them with you."
+   ]
+  }
+ ]
+}

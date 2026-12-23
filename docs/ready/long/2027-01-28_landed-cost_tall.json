@@ -1,0 +1,92 @@
+{
+ "name": "landed-cost",
+ "size": "tall",
+ "mood": "gengetone",
+ "seed": 20270129,
+ "max_mb": 40,
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "hook",
+   "say": [
+    "Zero import duty. So you pay no tax, right?",
+    "Not quite. Look at this example."
+   ],
+   "photo": "port-cranes-sunset_01",
+   "lines": [
+    "Zero duty?",
+    "You still pay tax."
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "points",
+   "say": [
+    "Picture an order of passenger lifts.",
+    "Their C.I.F. value is three million, four hundred thousand shillings. Goods, insurance and freight."
+   ],
+   "photo": "containers-msc-stack_01",
+   "stamp": "Example",
+   "head": "An order of passenger lifts",
+   "points": [
+    "CIF value: KSh 3,400,000"
+   ]
+  },
+  {
+   "id": "p2",
+   "type": "cards",
+   "say": [
+    "The import duty is zero.",
+    "But V.A.T. is five hundred and forty-four thousand.",
+    "The declaration fee, eighty-five thousand.",
+    "And the railway levy, sixty-eight thousand.",
+    "In total, six hundred and ninety-seven thousand shillings."
+   ],
+   "stamp": "Checked December 2026",
+   "head": "HS 8428.10.00",
+   "cards": [
+    [
+     "0",
+     "Import duty, 0%"
+    ],
+    [
+     "544,000",
+     "VAT, KSh"
+    ],
+    [
+     "85,000",
+     "IDF, KSh"
+    ],
+    [
+     "68,000",
+     "RDL, KSh"
+    ]
+   ],
+   "note": "Total: KSh 697,000 in taxes."
+  },
+  {
+   "id": "p3",
+   "type": "points",
+   "say": [
+    "Your goods will have their own number.",
+    "Even similar products can pay different duty, and rates change."
+   ],
+   "photo": "port-cranes-viaduct_01",
+   "head": "Your goods are different",
+   "points": [
+    "Another HS code, another rate"
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end",
+   "say": [
+    "So get the number before you order.",
+    "Send Clear-On Logistics your invoice and packing list on WhatsApp, and we'll work it out for your exact goods."
+   ],
+   "photo": "cranes-sky_01:0,0,2025,3600",
+   "head": "Get your real number",
+   "ask": "Send your invoice and packing list"
+  }
+ ]
+}

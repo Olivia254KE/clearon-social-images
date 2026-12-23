@@ -1,0 +1,290 @@
+{
+ "name": "machinery-from-china",
+ "size": "wide",
+ "mood": "industrial",
+ "seed": 20270114,
+ "steps": 5,
+ "max_mb": 60,
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "hook",
+   "say": [
+    "Your supplier in China says the machine is ready to ship.",
+    "But ready to ship is not the same as ready to enter Kenya."
+   ],
+   "photo": "factory-assembly-line_01",
+   "lines": [
+    "The machine is ready.",
+    "Is it ready for Kenya?"
+   ]
+  },
+  {
+   "id": "title",
+   "type": "title",
+   "say": [
+    "Here is what to check before a machine leaves China, in five steps."
+   ],
+   "photo": "port-cranes-sunset_01",
+   "text": "Importing a machine from China to Kenya",
+   "tag": "5 checks before it sails"
+  },
+  {
+   "id": "c1",
+   "type": "chapter",
+   "say": [
+    "Check one: the inspection."
+   ],
+   "n": 1,
+   "step": 1,
+   "text": "The inspection",
+   "photo": "machine-shop_01"
+  },
+  {
+   "id": "d1",
+   "type": "points",
+   "say": [
+    "Many products must be checked before they are exported to Kenya.",
+    "An inspection body, appointed by the Kenya Bureau of Standards, verifies the goods in China, and issues a certificate of conformity.",
+    "Once the ship has sailed, it is too late to do it there.",
+    "The machine then goes through inspection in Kenya, where the penalty can be five percent of its customs value."
+   ],
+   "step": 1,
+   "stamp": "Rules: December 2026",
+   "photo": "factory-process-line_01",
+   "head": "Inspect it in China",
+   "points": [
+    "Certificate of conformity, before shipping",
+    "After sailing, it is too late",
+    "Missed it? The penalty can be 5% of customs value"
+   ]
+  },
+  {
+   "id": "d1b",
+   "type": "versus",
+   "say": [
+    "This is not the same as a quality inspection. The standards check looks at Kenya's requirements.",
+    "Your own quality check confirms that the machine matches your order.",
+    "One does not replace the other."
+   ],
+   "step": 1,
+   "photo": "generator-set_01",
+   "head": "Two different inspections",
+   "left": [
+    "The standards check",
+    "Does it meet Kenya’s requirements?"
+   ],
+   "right": [
+    "Your quality check",
+    "Is it the machine you ordered?"
+   ],
+   "note": "One does not replace the other.",
+   "cues": [
+    "standards",
+    "quality",
+    "replace"
+   ]
+  },
+  {
+   "id": "c2",
+   "type": "chapter",
+   "say": [
+    "Check two: the papers."
+   ],
+   "n": 2,
+   "step": 2,
+   "text": "The papers",
+   "photo": "docs-files_01"
+  },
+  {
+   "id": "d2",
+   "type": "list",
+   "say": [
+    "The Import Declaration Form, filed before the goods ship.",
+    "The commercial invoice, with the exact model and specification.",
+    "The packing list.",
+    "The bill of lading, which must carry the Advance Cargo Declaration code when a container comes by sea.",
+    "The certificate of origin.",
+    "The export declaration, from customs in the country of export. It has been required since September twenty twenty-six.",
+    "And marine insurance from an insurer licensed in Kenya."
+   ],
+   "step": 2,
+   "stamp": "Rules: December 2026",
+   "head": "Seven papers for a container",
+   "items": [
+    [
+     "file-check-2",
+     "Import Declaration Form"
+    ],
+    [
+     "receipt",
+     "Commercial invoice"
+    ],
+    [
+     "list-checks",
+     "Packing list"
+    ],
+    [
+     "ship",
+     "Bill of lading, with the ACD code"
+    ],
+    [
+     "badge-check",
+     "Certificate of origin"
+    ],
+    [
+     "file-output",
+     "Export declaration",
+     "new"
+    ],
+    [
+     "shield-check",
+     "Marine insurance, Kenyan insurer",
+     "new"
+    ]
+   ],
+   "fs": 42
+  },
+  {
+   "id": "c3",
+   "type": "chapter",
+   "say": [
+    "Check three: duty and taxes."
+   ],
+   "n": 3,
+   "step": 3,
+   "text": "Duty and taxes",
+   "photo": "container-wall-colour_01"
+  },
+  {
+   "id": "d3",
+   "type": "points",
+   "say": [
+    "Zero duty does not mean zero tax.",
+    "Many industrial machines pay no import duty, but never assume it. It depends on the exact tariff code.",
+    "V.A.T. at sixteen percent, the railway levy at two percent, and the import declaration fee at two and a half percent can still apply.",
+    "Setting up a factory? Check incentive schemes before you order. Afterwards, you generally can't claim the exemption back."
+   ],
+   "step": 3,
+   "stamp": "General guide. Rates: December 2026",
+   "photo": "steel-coils_01",
+   "head": "Zero duty is not zero tax",
+   "points": [
+    "The HS code decides the duty",
+    "VAT 16%, RDL 2%, IDF 2.5% can still apply",
+    "Check incentive schemes before you order"
+   ]
+  },
+  {
+   "id": "c4",
+   "type": "chapter",
+   "say": [
+    "Check four: is it new, or used?"
+   ],
+   "n": 4,
+   "step": 4,
+   "text": "New or used?",
+   "photo": "excavators-pair_01"
+  },
+  {
+   "id": "d4",
+   "type": "points",
+   "say": [
+    "Used machines get a closer look.",
+    "Customs will question the value, so keep the purchase records.",
+    "Have a credible condition report ready.",
+    "And tell your clearing agent before you pay, not after it lands."
+   ],
+   "step": 4,
+   "photo": "excavators-rows_01",
+   "head": "Used machines get a closer look",
+   "points": [
+    "Keep the purchase records",
+    "Get a condition report",
+    "Tell your agent before you pay"
+   ]
+  },
+  {
+   "id": "c5",
+   "type": "chapter",
+   "say": [
+    "Check five: from the port to your factory."
+   ],
+   "n": 5,
+   "step": 5,
+   "text": "Port to factory",
+   "photo": "container-canyon_01"
+  },
+  {
+   "id": "d5",
+   "type": "list",
+   "say": [
+    "Give the exact size and weight of every crate.",
+    "Book the right truck before the ship arrives.",
+    "Decide what will lift the machine off at your site.",
+    "And remember, every extra day at the port can add storage and demurrage charges."
+   ],
+   "step": 5,
+   "photo": "loader-on-trailer_01",
+   "head": "Plan the last stretch",
+   "items": [
+    [
+     "ruler",
+     "Size and weight of each crate"
+    ],
+    [
+     "truck",
+     "Truck booked early"
+    ],
+    [
+     "anchor",
+     "Lifting ready at your site"
+    ],
+    [
+     "clock",
+     "Every extra day can cost you"
+    ]
+   ]
+  },
+  {
+   "id": "sum",
+   "type": "three",
+   "say": [
+    "So before you pay for a machine, settle three things: the inspection, the papers, and the route to your site."
+   ],
+   "photo": "ship-one-cranes_01",
+   "head": "Before you pay",
+   "tiles": [
+    [
+     "search-check",
+     "Inspection"
+    ],
+    [
+     "files",
+     "Papers"
+    ],
+    [
+     "route",
+     "Route"
+    ]
+   ],
+   "cues": [
+    "before",
+    "inspection",
+    "papers",
+    "route"
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end",
+   "say": [
+    "Buying a machine in China? Clear-On Logistics can check the inspection, the classification and the duty before it sails.",
+    "Send us your invoice and packing list on WhatsApp. The number is on your screen."
+   ],
+   "photo": "ship-maersk-eurogate_01",
+   "head": "Check it before it sails",
+   "ask": "WhatsApp us your invoice and packing list"
+  }
+ ]
+}

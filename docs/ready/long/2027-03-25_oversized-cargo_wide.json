@@ -1,0 +1,241 @@
+{
+ "name": "oversized-cargo",
+ "size": "wide",
+ "mood": "cinematic",
+ "seed": 20270325,
+ "steps": 4,
+ "max_mb": 60,
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "hook",
+   "say": [
+    "Two machines. One weighs two thousand kilos. The other, only eight hundred.",
+    "The lighter one may be the harder one to ship."
+   ],
+   "photo": "excavator-lowloader_01",
+   "lines": [
+    "2,000 kg or 800 kg?",
+    "The lighter one may be harder."
+   ]
+  },
+  {
+   "id": "title",
+   "type": "title",
+   "say": [
+    "This is how to plan heavy and oversized cargo to Kenya, in four steps."
+   ],
+   "photo": "roro-ship-wallenius_01",
+   "text": "Shipping heavy and oversized cargo to Kenya",
+   "tag": "4 steps, before you buy"
+  },
+  {
+   "id": "c1",
+   "type": "chapter",
+   "say": [
+    "Step one: measure it."
+   ],
+   "n": 1,
+   "step": 1,
+   "text": "Measure it",
+   "photo": "excavators-rows_01"
+  },
+  {
+   "id": "d1",
+   "type": "versus",
+   "say": [
+    "The two thousand kilo machine can fit inside a standard container.",
+    "The eight hundred kilo piece is seven metres long, and three metres wide. It can't go in the same way.",
+    "So size matters as much as weight."
+   ],
+   "step": 1,
+   "photo": "steel-pipes-yard_01",
+   "head": "Size matters as much as weight",
+   "left": [
+    "2,000 kg",
+    "Fits a standard container"
+   ],
+   "right": [
+    "800 kg",
+    "7 m long, 3 m wide"
+   ],
+   "note": "Ask for the size before the price.",
+   "cues": [
+    "thousand",
+    "eight",
+    "size"
+   ]
+  },
+  {
+   "id": "d1b",
+   "type": "list",
+   "say": [
+    "Ask the supplier for the length, width and height.",
+    "The gross weight, with the packaging.",
+    "The lifting points.",
+    "And the centre of gravity, so nobody lifts it the wrong way."
+   ],
+   "step": 1,
+   "photo": "generator-set_01:500,0,1833,1600",
+   "head": "Ask the supplier for",
+   "items": [
+    [
+     "ruler",
+     "Length, width, height"
+    ],
+    [
+     "weight",
+     "Gross weight"
+    ],
+    [
+     "anchor",
+     "Lifting points"
+    ],
+    [
+     "crosshair",
+     "Centre of gravity"
+    ]
+   ]
+  },
+  {
+   "id": "c2",
+   "type": "chapter",
+   "say": [
+    "Step two: choose how it sails."
+   ],
+   "n": 2,
+   "step": 2,
+   "text": "How it sails",
+   "photo": "roro-ship-aerial_01"
+  },
+  {
+   "id": "d2",
+   "type": "list",
+   "say": [
+    "If it is too tall, an open-top container may work.",
+    "If it is too wide, a flat rack.",
+    "If it drives on its own wheels or tracks, a roll-on roll-off ship.",
+    "And if it fits none of these, it can travel as breakbulk, piece by piece."
+   ],
+   "step": 2,
+   "photo": "roro-ship-wallenius_01:300,0,2915,3146",
+   "head": "Four ways to sail",
+   "items": [
+    [
+     "arrow-up",
+     "Too tall: open-top"
+    ],
+    [
+     "move-horizontal",
+     "Too wide: flat rack"
+    ],
+    [
+     "tractor",
+     "It drives: RoRo"
+    ],
+    [
+     "package",
+     "None of these: breakbulk"
+    ]
+   ]
+  },
+  {
+   "id": "c3",
+   "type": "chapter",
+   "say": [
+    "Step three: the road in Kenya."
+   ],
+   "n": 3,
+   "step": 3,
+   "text": "The road in Kenya",
+   "photo": "loader-on-trailer_01"
+  },
+  {
+   "id": "d3",
+   "type": "points",
+   "say": [
+    "The port is not the end of the journey.",
+    "Heavy pieces may need a low-loader, not a container truck.",
+    "Kenya checks the weight on every axle, not only the total.",
+    "And the route must suit the load, all the way to your site."
+   ],
+   "step": 3,
+   "photo": "excavators-pair_01",
+   "head": "The port is not the end",
+   "points": [
+    "Low-loader, not a container truck",
+    "Weight is checked on each axle",
+    "Check the route to your site"
+   ]
+  },
+  {
+   "id": "c4",
+   "type": "chapter",
+   "say": [
+    "Step four: your site."
+   ],
+   "n": 4,
+   "step": 4,
+   "text": "Your site",
+   "photo": "factory-assembly-line_01"
+  },
+  {
+   "id": "d4",
+   "type": "points",
+   "say": [
+    "Who will lift it off the truck?",
+    "Book the crane or the forklift before delivery day.",
+    "Measure the gate, the doors and the turning space.",
+    "A plan that ends at the truck is not finished."
+   ],
+   "step": 4,
+   "photo": "machine-shop_01",
+   "head": "Who lifts it off the truck?",
+   "points": [
+    "Crane or forklift booked",
+    "Gate, doors and turning space measured",
+    "Plan past the truck"
+   ]
+  },
+  {
+   "id": "sum",
+   "type": "three",
+   "say": [
+    "So before you buy, know three things: the size, the way it sails, and how it comes off the truck."
+   ],
+   "photo": "bulker-golden-hour_01",
+   "head": "Before you buy",
+   "tiles": [
+    [
+     "ruler",
+     "Size"
+    ],
+    [
+     "ship",
+     "Sailing"
+    ],
+    [
+     "anchor",
+     "Lifting"
+    ]
+   ],
+   "cues": [
+    "before",
+    "size",
+    "sails",
+    "truck"
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end",
+   "say": [
+    "Clear-On Logistics can plan the move with you, before you pay for the machine.",
+    "Send us the size, the weight and the delivery site on WhatsApp. The number is on your screen."
+   ],
+   "photo": "ship-cranes-dusk_01",
+   "head": "Heavy cargo? Plan it first",
+   "ask": "WhatsApp us the size, weight and delivery site"
+  }
+ ]
+}

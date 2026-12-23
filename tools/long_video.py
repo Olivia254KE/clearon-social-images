@@ -108,7 +108,16 @@ def pictures(spec):
         veil('linear-gradient(180deg,rgba(0,26,53,.96) 0,rgba(0,26,53,.9) 40%,rgba(0,26,53,.25) 66%,rgba(0,26,53,0) 100%)')
     def bar(s, light=False):
         if not N or not s.get('step'): return ''
-        seg = ''.join(f'<i style="flex:1;height:12px;border-radius:6px;background:{"#3079ff" if k < s["step"] else ("#cfd9e6" if light else "rgba(255,255,255,.25)")}"></i>' for k in range(N))
+        seg = ''.join(f'<i style="flex:1;height:12px;border-radius:6px;background:{"#3079ff" if k < s["step"] else ("#a9b9cc" if light else "rgba(255,255,255,.35)")}"></i>' for k in range(N))
+        if wide and s['type'] == 'chapter':
+            names = [c['text'] for c in spec['scenes'] if c['type'] == 'chapter']; w = (W - 2 * M) / len(names); o = ''
+            for k, nm in enumerate(names):
+                on, done = k + 1 == s['step'], k + 1 < s['step']; x = M + k * w
+                if k < len(names) - 1: o += f'<i class="x" style="left:{x + 18:.0f}px;top:899px;width:{w:.0f}px;height:6px;background:{"#3079ff" if done else "rgba(255,255,255,.4)"}"></i>'
+                d = 44 if on else 28
+                o += (f'<i class="x" style="left:{x + 18 - d / 2:.0f}px;top:{902 - d / 2:.0f}px;width:{d}px;height:{d}px;border-radius:50%;background:{"#fff" if on else "#3079ff" if done else "#7f93ac"};border:{10 if on else 0}px solid #3079ff;box-sizing:border-box"></i>'
+                      f'<div class="x" style="left:{x:.0f}px;top:944px;width:{w - 16:.0f}px;font-size:34px;line-height:1.2;font-weight:{700 if on else 500};opacity:{1 if on else .8}">{nm}</div>')
+            return f'<div class="x" style="left:0;right:0;bottom:0;height:330px;background:linear-gradient(0deg,rgba(0,26,53,.95) 0,rgba(0,26,53,.8) 55%,rgba(0,26,53,0) 100%)"></div>' + o
         y = 'bottom:34px' if wide else 'top:206px'
         return f'<div class="x" style="left:{M}px;right:{M}px;{y};display:flex;gap:12px">{seg}</div>'
     stamp = lambda s, c='#fff': f'<div class="x" style="right:{1000 if wide and s["type"] == "points" else M}px;{"top:64px" if wide else "top:300px"};font-size:34px;font-weight:600;color:{c}">{s["stamp"]}</div>' if s.get('stamp') else ''
@@ -122,9 +131,15 @@ def pictures(spec):
             inner = lambda bg, op: (f'position:absolute;left:{left}px;top:{top + i * gap}px;width:{w}px;height:{gap - 18}px;background:{bg};opacity:{op};color:#002244;border-radius:16px;'
                                     f'display:flex;align-items:center;gap:26px;padding:0 32px')
             new = '<span style="margin-left:auto;background:#1f63e0;color:#fff;font-size:34px;font-weight:700;border-radius:10px;padding:4px 18px">NEW</span>' if len(it) > 2 else ''
-            c = f'{ic(it[0], 58, "#1f63e0")}<span style="font-size:{fs}px;font-weight:700;line-height:1.15">{it[1]}</span>{new}'
-            o += f'<div style="{inner("#fff", ".34")}">{c}</div><div class="b{i + first}" style="{inner("#fff", "1")}">{c}</div>'
+            c = f'<span style="flex:none;display:flex">{ic(it[0], 58, "#1f63e0")}</span><span style="font-size:{fs}px;font-weight:700;line-height:1.15">{it[1]}</span>{new}'
+            o += f'<div style="{inner("#8c9fb8", "1")}"><span style="display:contents;opacity:.6">{c}</span></div><div class="b{i + first}" style="{inner("#fff", "1")}">{c}</div>'
         return o
+    def wrap(t, n):                                             # lines a text takes at about n characters a line
+        k, l = 1, 0
+        for w in t.split():
+            if l and l + 1 + len(w) > n: k, l = k + 1, len(w)
+            else: l += len(w) + (1 if l else 0)
+        return k
     out = {}
     for s in spec['scenes']:
         t, logo, bg = s['type'], 'white', '#002244'
@@ -136,13 +151,14 @@ def pictures(spec):
             b = img(s['photo']) + veil('rgba(0,26,53,.78)') + txt(s['text'], 0, 330 if wide else 620, 134 if wide else 122, extra='text-align:center;text-wrap:balance')
             b += f'<div class="x b1" style="left:0;width:{W}px;top:{720 if wide else 1180}px;text-align:center"><span style="background:#fff;color:#002244;border-radius:16px;font-size:54px;font-weight:700;padding:20px 48px">{s["tag"]}</span></div>'
         elif t == 'chapter':
-            b = img(s['photo']) + side + txt(s['n'], 0, 320 if wide else 520, 420, c='#3079ff', extra='line-height:.95')
-            b += f'<div class="x b1" style="left:{400 if wide else M}px;top:{410 if wide else 960}px;width:{1400 if wide else 950}px"><div style="font-size:38px;font-weight:700;letter-spacing:6px">STEP {s["n"]} OF {N}</div><div class="big" style="font-size:{134 if wide else 128}px;margin-top:8px;text-shadow:0 2px 26px rgba(0,26,53,.9)">{s["text"]}</div></div>'
+            b = img(s['photo']) + side + txt(s['n'], 0, 230 if wide else 520, 420, c='#3079ff', extra='line-height:.95')
+            b += f'<div class="x b1" style="left:{400 if wide else M}px;top:{320 if wide else 960}px;width:{1400 if wide else 950}px"><div style="font-size:38px;font-weight:700;letter-spacing:6px">STEP {s["n"]} OF {N}</div><div class="big" style="font-size:{134 if wide else 128}px;margin-top:8px;text-shadow:0 2px 26px rgba(0,26,53,.9)">{s["text"]}</div></div>'
         elif t == 'points':                                     # photo on one side, statements on the other
-            b = (img(s['photo'], 960, 0, 960, H) if wide else img(s['photo'], 0, 1060, W, 860)); y = 230 if wide else 440; k = 1
-            b += txt(s['head'], 1, y, 104 if wide else 118, w=820 if wide else 950); y += s.get('head_lines', 2) * (112 if wide else 128) + 34
+            b = (img(s['photo'], 960, 0, 960, H) if wide else img(s['photo'], 0, 1060, W, 860)); y = 230 if wide else 462; k = 1
+            b += txt(s['head'], 1, y, 104 if wide else 118, w=820 if wide else 950); y += s.get('head_lines', wrap(s['head'], 18)) * (112 if wide else 128) + 34
             for p in s['points']:
-                k += 1; b += f'<div class="x b{k}" style="left:{M}px;top:{y}px;width:{800 if wide else 950}px;display:flex;gap:24px;font-size:{46 if wide else 48}px;font-weight:700;line-height:1.28"><i style="flex:none;width:10px;border-radius:5px;background:#3079ff"></i><span>{p}</span></div>'; y += (62 if wide else 64) * (2 if len(p) > (31 if wide else 34) else 1) + 34
+                k += 1; b += f'<div class="x b{k}" style="left:{M}px;top:{y}px;width:{800 if wide else 950}px;display:flex;gap:24px;font-size:{46 if wide else 48}px;font-weight:700;line-height:1.28"><i style="flex:none;width:10px;border-radius:5px;background:#3079ff"></i><span>{p}</span></div>'; y += (62 if wide else 64) * wrap(p, 33 if wide else 35) + 34
+            if y > (1010 if wide else 1050) + 30: sys.exit(f'{s["id"]}: too much text for one screen (shorten a point or split the scene)')
         elif t == 'list':
             n = len(s['items']); light = s.get('photo') is None
             if wide:
@@ -150,24 +166,28 @@ def pictures(spec):
                 g = min(150, 760 // n); b += txt(s['head'], 0, 330, 118, w=760) + rows(s['items'], 960, (1010 - g * n) // 2 + 30, 880, g, s.get('fs', 46)); bg = '#dfe6ef'
             else:
                 b = (img(s['photo']) + veil('linear-gradient(180deg,rgba(0,26,53,.95) 0,rgba(0,26,53,.86) 42%,rgba(0,26,53,.2) 66%,rgba(0,26,53,.35) 100%)') if s.get('photo') else ''); g = min(170, 800 // n)
-                b += txt(s['head'], 0, 440, 122) + rows(s['items'], M, 1480 - g * n, W - 2 * M - 60, g, s.get('fs', 48))
+                b += txt(s['head'], 0, 466, 122) + rows(s['items'], M, 1480 - g * n, W - 2 * M - 60, g, s.get('fs', 48))
         elif t == 'versus':
-            b = img(s['photo']) + veil('rgba(0,26,53,.84)') + txt(s['head'], 0, 200 if wide else 440, 104 if wide else 112, extra='text-align:center' if wide else '')
+            b = img(s['photo']) + veil('rgba(0,26,53,.72)') + txt(s['head'], 0, 200 if wide else 466, 104 if wide else 112, extra='text-align:center' if wide else '')
             for k, (h, p) in enumerate((s['left'], s['right'])):
                 l, tp, w, h2 = ((M + k * 900, 430, 860, 380) if wide else (M, 740 + k * 370, 950, 340))
+                b += f'<div class="x" style="left:{l}px;top:{tp}px;width:{w}px;height:{h2}px;background:rgba(140,159,184,.4);border-radius:22px"></div>'
                 b += f'<div class="x b{k + 1}" style="left:{l}px;top:{tp}px;width:{w}px;height:{h2}px;background:{["#fff", "#1f63e0"][k]};color:{["#002244", "#fff"][k]};border-radius:22px;padding:40px 44px"><div class="big" style="font-size:{72 if wide else 68}px">{h}</div><div style="font-size:{46 if wide else 44}px;font-weight:600;line-height:1.3;margin-top:22px">{p}</div></div>'
             b += txt(s['note'], 3, 870 if wide else 1490, 60 if wide else 54, cls='', extra='font-weight:700;' + ('text-align:center' if wide else ''))
         elif t == 'cards':
-            b = txt(s['head'], 0, 120 if wide else 440, 108 if wide else 118, left=330 if wide else M, w=1300 if wide else 950, c='#002244'); n = len(s['cards'])
+            b = txt(s['head'], 0, 120 if wide else 466, 108 if wide else 118, left=330 if wide else M, w=1300 if wide else 950, c='#002244'); n = len(s['cards'])
             for k, (v, l) in enumerate(s['cards']):
                 w = (1760 - 32 * (n - 1)) // n if wide else 460
                 x, y, h = (M + k * (w + 32), 330, 430) if wide else (M + (k % 2) * 490, 640 + (k // 2) * 350, 325)
+                b += (f'<div class="x" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:#e3e9f1;color:#5c6f88;border-radius:22px;padding:32px 34px"><div style="height:{165 if wide else 130}px"></div>'
+                      f'<div style="font-size:40px;font-weight:700;line-height:1.25;margin-top:12px">{l}</div></div>')
                 b += f'<div class="x b{k + 1}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:{["#002244", "#1f63e0"][k % 2]};color:#fff;border-radius:22px;padding:32px 34px"><div class="big" style="font-size:{(140 if len(v) < 5 else 70) if wide else (120 if len(v) < 5 else 68)}px;height:{165 if wide else 130}px;display:flex;align-items:center">{v}</div><div style="font-size:40px;font-weight:700;line-height:1.25;margin-top:12px">{l}</div></div>'
             b += txt(s['note'], n + 1, 830 if wide else 1370, 54, cls='', c='#002244', extra='font-weight:700;' + ('text-align:center' if wide else '')); bg, logo = '#ffffff', 'color'
         elif t == 'three':
-            b = img(s['photo']) + veil('rgba(0,26,53,.84)') + txt(s['head'], 1, 190 if wide else 440, 118, extra='text-align:center' if wide else '')
+            b = img(s['photo']) + veil('rgba(0,26,53,.72)') + txt(s['head'], 1, 190 if wide else 466, 118, extra='text-align:center' if wide else '')
             for k, (i, l) in enumerate(s['tiles']):
                 l_, tp, w, h, d = ((190 + k * 530, 460, 480, 380, 'column') if wide else (M, 720 + k * 250, 950, 220, 'row'))
+                b += f'<div class="x" style="left:{l_}px;top:{tp}px;width:{w}px;height:{h}px;background:rgba(140,159,184,.4);border-radius:22px"></div>'
                 b += f'<div class="x b{k + 2}" style="left:{l_}px;top:{tp}px;width:{w}px;height:{h}px;background:#fff;color:#002244;border-radius:22px;display:flex;flex-direction:{d};align-items:center;justify-content:{"center" if wide else "flex-start"};gap:28px;padding:0 44px">{ic(i, 120, "#1f63e0")}<span class="big" style="font-size:74px">{l}</span></div>'
         elif t == 'end':
             y = [230, 560, 760, 850] if wide else [600, 960, 1180, 1420]
@@ -205,7 +225,8 @@ def timeline(spec, d, sr):
             else: at.append(x)
             voice.append((t + x, a)); srt.append((t + x, t + x + len(a) / sr, say)); x += len(a) / sr + .32
         if n == 0: at[0] = -1                                     # the first words are on screen from the first frame
-        dur = x + (.2 if s['type'] == 'chapter' else .45) + (3.5 if s['type'] == 'end' else 0)
+        # every part stays readable: at least 2.8 s after the last one appears (chapter cards are one short line)
+        dur = max(x + (.2 if s['type'] == 'chapter' else .45), 0 if s['type'] == 'chapter' else at[-1] + 3.1) + (3.5 if s['type'] == 'end' else 0)
         segs.append((s, t, dur, at)); t += dur
     return segs, voice, srt, t
 

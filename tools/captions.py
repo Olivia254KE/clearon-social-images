@@ -22,6 +22,7 @@ masters.json: a list of
    "video_wide": "posters/videos/..._wide.mp4",                      # narrated film (long_video.py): YouTube, Facebook and LinkedIn
                                                                      # get this one, Instagram and TikTok the vertical "video"
    "chapters": "0:00 Start\n0:14 ...",                               # added to the YouTube description
+   "video_offset": 4300,                                             # days built ahead (docs/ready): cover time in ms
    "greeting": true,                                                 # on C: holiday greeting, first post of the day everywhere
    "long_video": true,                                               # weekly long-form: a normal Facebook video post instead of a Reel
    "pdf": "posters/docs/...pdf", "pdf_title": "...",                 # carousel: LinkedIn document
@@ -150,6 +151,8 @@ def build_post(m, kind, ch, due):
         p['text'] = 'Swipe through %d pages 👉 ' % len(m['images']) + p['text']
         return p
     if kind == 'video':
+        if m.get('video_offset') is not None and not (m.get('video_wide') and ch in ('youtube', 'facebook', 'linkedin')):
+            p['video_offset'] = m['video_offset']     # days built ahead: the cover time travels with the masters
         p['video'] = m['video_wide'] if m.get('video_wide') and ch in ('youtube', 'facebook', 'linkedin') else m['video']
         if m.get('long_video'):
             p['long_video'] = True              # on Facebook: an ordinary video post, not a Reel

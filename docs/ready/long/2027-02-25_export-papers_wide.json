@@ -1,0 +1,262 @@
+{
+ "name": "export-papers",
+ "size": "wide",
+ "mood": "afrobeat",
+ "seed": 20270225,
+ "steps": 4,
+ "max_mb": 60,
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "hook",
+   "say": [
+    "Your buyer overseas is ready. Your goods are packed.",
+    "Are your export papers ready too?"
+   ],
+   "photo": "coffee-sack-kenya_01:0,900,2200,2137",
+   "lines": [
+    "Your buyer is ready.",
+    "Are your export papers?"
+   ]
+  },
+  {
+   "id": "title",
+   "type": "title",
+   "say": [
+    "This is what you need before cargo leaves Kenya, in four steps."
+   ],
+   "photo": "ship-tugs-wide_01",
+   "text": "Exporting from Kenya: the papers you need",
+   "tag": "4 steps before your cargo leaves"
+  },
+  {
+   "id": "c1",
+   "type": "chapter",
+   "say": [
+    "Step one: agree the papers with your buyer."
+   ],
+   "n": 1,
+   "step": 1,
+   "text": "Ask your buyer first",
+   "photo": "dhows-sharjah-harbour_01"
+  },
+  {
+   "id": "d1",
+   "type": "points",
+   "say": [
+    "Your buyer's country has its own rules.",
+    "Ask which certificates their customs agent needs.",
+    "Agree one product description, and use it on every paper.",
+    "And check which certificate of origin their market accepts."
+   ],
+   "step": 1,
+   "photo": "avocados-tree_01",
+   "head": "Ask before you pack",
+   "points": [
+    "Which certificates do they need?",
+    "One description on every paper",
+    "Which certificate of origin?"
+   ]
+  },
+  {
+   "id": "c2",
+   "type": "chapter",
+   "say": [
+    "Step two: the core papers."
+   ],
+   "n": 2,
+   "step": 2,
+   "text": "The core papers",
+   "photo": "docs-files_01"
+  },
+  {
+   "id": "d2",
+   "type": "list",
+   "say": [
+    "The export entry. Your clearing agent lodges it with Kenyan customs before the goods leave.",
+    "The commercial invoice, with a valid electronic tax invoice behind it.",
+    "The packing list.",
+    "The bill of lading by sea, or the air waybill by air.",
+    "And the certificate of origin."
+   ],
+   "step": 2,
+   "stamp": "Rules: December 2026",
+   "head": "Every export needs these",
+   "items": [
+    [
+     "file-output",
+     "Export entry"
+    ],
+    [
+     "receipt",
+     "Commercial and eTIMS invoice"
+    ],
+    [
+     "list-checks",
+     "Packing list"
+    ],
+    [
+     "ship",
+     "Bill of lading or air waybill"
+    ],
+    [
+     "badge-check",
+     "Certificate of origin"
+    ]
+   ]
+  },
+  {
+   "id": "d2b",
+   "type": "points",
+   "say": [
+    "Don't skip the certificate of origin.",
+    "Your goods can still leave without it.",
+    "But your buyer may pay full duty, instead of a lower rate under a trade agreement."
+   ],
+   "step": 2,
+   "photo": "port-kochi-india_01",
+   "head": "The paper that saves your buyer money",
+   "points": [
+    "Goods can leave without it",
+    "But your buyer may pay full duty"
+   ]
+  },
+  {
+   "id": "c3",
+   "type": "chapter",
+   "say": [
+    "Step three: papers for your product."
+   ],
+   "n": 3,
+   "step": 3,
+   "text": "Your product’s papers",
+   "photo": "macadamia-nuts_01:0,200,2133,1400"
+  },
+  {
+   "id": "d3",
+   "type": "list",
+   "say": [
+    "Plants, flowers and fresh produce need a phytosanitary certificate, from the plant health inspectorate.",
+    "Coffee needs its permit from the Coffee Board.",
+    "Tea needs one from the Tea Board.",
+    "Honey and eggs need a health certificate.",
+    "These take time, so start before you book the space."
+   ],
+   "step": 3,
+   "stamp": "Rules: December 2026",
+   "photo": "avocados-tree_01",
+   "head": "Some goods need more",
+   "items": [
+    [
+     "leaf",
+     "Plants and produce: KEPHIS"
+    ],
+    [
+     "coffee",
+     "Coffee: Coffee Board"
+    ],
+    [
+     "cup-soda",
+     "Tea: Tea Board"
+    ],
+    [
+     "heart-pulse",
+     "Honey, eggs: health certificate"
+    ]
+   ],
+   "cues": [
+    "phytosanitary",
+    "coffee",
+    "tea",
+    "honey"
+   ]
+  },
+  {
+   "id": "c4",
+   "type": "chapter",
+   "say": [
+    "Step four: entry, loading, departure."
+   ],
+   "n": 4,
+   "step": 4,
+   "text": "Entry to departure",
+   "photo": "cranes-container-stacks_01"
+  },
+  {
+   "id": "d4",
+   "type": "list",
+   "say": [
+    "Book the space with the shipping line or the airline.",
+    "Your agent registers the export entry.",
+    "Customs may verify the goods before the container is sealed.",
+    "Reach the port before the yard closes, not on the sailing day.",
+    "Then ask for the certificate of export. It is your proof that the goods left."
+   ],
+   "step": 4,
+   "photo": "sts-crane-portrait_01:0,600,2400,3480",
+   "head": "In this order",
+   "items": [
+    [
+     "calendar-check",
+     "Book the space"
+    ],
+    [
+     "file-check-2",
+     "Entry registered"
+    ],
+    [
+     "search-check",
+     "Checked and sealed"
+    ],
+    [
+     "clock",
+     "At the port on time"
+    ],
+    [
+     "award",
+     "Certificate of export"
+    ]
+   ]
+  },
+  {
+   "id": "sum",
+   "type": "three",
+   "say": [
+    "So before you book, line up three things: your buyer's list, your permits, and your export entry."
+   ],
+   "photo": "port-cranes-viaduct_01",
+   "head": "Before you book",
+   "tiles": [
+    [
+     "clipboard-list",
+     "Buyer’s list"
+    ],
+    [
+     "badge-check",
+     "Permits"
+    ],
+    [
+     "file-output",
+     "Export entry"
+    ]
+   ],
+   "cues": [
+    "before",
+    "buyer",
+    "permits",
+    "entry"
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end",
+   "say": [
+    "Clear-On Logistics prepares export papers, and ships from Mombasa and by air.",
+    "Tell us your product, the quantity and the destination on WhatsApp. The number is on your screen."
+   ],
+   "photo": "plane-jal-cargo-sky_01",
+   "head": "Exporting from Kenya?",
+   "ask": "WhatsApp us the product, quantity and destination"
+  }
+ ]
+}

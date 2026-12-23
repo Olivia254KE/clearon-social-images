@@ -135,6 +135,15 @@ How to do it (set up 23 Dec from that request):
   its place. One Short a day from 24 Dec, the most Buffer accepts. Judge it after four weeks (new channel), and test
   each week whether a second post a day is accepted yet. X videos: maybe later.
 
+## OWNER FEEDBACK, 23 Dec 2026: narrated long videos (keep in every weekly rewrite)
+- Owner approved the narrated format after a sample: likes the output and the transitions, wants it improved each time, checked for
+  facts (documents above all; name the export declaration) and posted on YouTube, TikTok, Facebook, Instagram and LinkedIn.
+  Every second Thursday from 31 Dec 2026, each based on the content of one Clearon article (CLAUDE.md section 7).
+- 31 Dec 2026 B is made and scheduled (LOG.md). The 30 Dec main run only makes its still for X at 17:00 and the Instagram Story at
+  18:30: topic "8 papers to ship a container to Kenya", page what-happens-after-your-cargo-arrives-at-mombasa-port-a-step-by-step-guide-for-importers.
+- Judge after three films: YouTube views and average time watched, against Shorts; the vertical cut against the other B videos.
+- Ideas to improve: phone clips from the Clearon team (owner may supply), an East African road photo, a Kenyan voice.
+
 # Posting insights (written weekly by the performance review)
 Last review: week of 14-20 Dec 2026 (fifth review). Anything not listed as a change means "keep current mix".
 

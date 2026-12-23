@@ -1,0 +1,152 @@
+{
+ "2027-01-14": {
+  "date": "2027-01-14",
+  "letter": "b",
+  "page": "importing-machinery-from-china-to-kenya",
+  "long_video": true,
+  "video": "posters/videos/2027-01-14_b_machinery-from-china.mp4",
+  "video_wide": "posters/videos/2027-01-14_b_machinery-from-china_wide.mp4",
+  "yt_title": "Importing a machine from China to Kenya: 5 checks before it sails",
+  "title": "Buying a machine in China? One missed check can cost 5%",
+  "long": "Your supplier says the machine is ready to ship. Is it ready to enter Kenya? ⚙️\n\nThis video covers five checks to make while the machine is still in China:\n1. The inspection. Many products need a certificate of conformity before they sail. If it was missed, inspection in Kenya can carry a penalty of 5% of the customs value.\n2. The papers for a container, including the export declaration and the Advance Cargo Declaration code.\n3. Duty and taxes. Zero import duty does not mean zero tax.\n4. New or used. Used machines get a closer look, so keep the purchase records and a condition report.\n5. The last stretch, from the port to your factory floor.\n\nGeneral guide, December 2026. Rules and rates change, so have your own machine checked.\n\nChat with us on WhatsApp before you pay: send the supplier's invoice and packing list, and we'll check the inspection, the classification and the duty.",
+  "short": "Buying a machine in China? Many products must be inspected there before they sail. Missed it? The penalty in Kenya can be 5% of the customs value. Send us the invoice before you pay.",
+  "hashtags": [
+   "MachineryImport",
+   "ChinaToKenya",
+   "ManufacturingKenya",
+   "CustomsClearance",
+   "Mombasa",
+   "PVoC"
+  ],
+  "ig_long": "Buying a machine in China? Check this before it sails. ⚙️\n\nMany products need a certificate of conformity, and the inspection happens in China, before shipping. If it was missed, inspection in Kenya can carry a penalty of 5% of the customs value.\n\nAsk your supplier:\n• Does this machine need the certificate?\n• Who arranges the inspection?\n• Will the invoice show the exact model and specification?\n\nYour own quality check is separate: it shows the machine is what you ordered, not that it meets Kenya's requirements.\n\nGeneral guide, December 2026. Save this for your next machine.\n\nChat with us on WhatsApp before you pay: send the invoice and packing list.",
+  "scripts": [
+   "docs/ready/long/2027-01-14_machinery-from-china_wide.json",
+   "docs/ready/long/2027-01-14_machinery-from-china_tall.json"
+  ]
+ },
+ "2027-01-28": {
+  "date": "2027-01-28",
+  "letter": "b",
+  "page": "how-to-calculate-landed-cost-in-kenya",
+  "long_video": true,
+  "video": "posters/videos/2027-01-28_b_landed-cost.mp4",
+  "video_wide": "posters/videos/2027-01-28_b_landed-cost_wide.mp4",
+  "yt_title": "How to calculate import costs in Kenya: landed cost in 5 steps, with an example",
+  "title": "Zero import duty? You still pay tax. Here is the sum",
+  "long": "The supplier's price is not what your goods will cost you in Kenya. Here is how to find the real number before you order. 🧮\n\n1. Start with the CIF value: goods, insurance and freight.\n2. Find the import duty for the exact HS code.\n3. Add VAT at 16%, the Import Declaration Fee at 2.5% and the Railway Development Levy at 2%.\n4. Follow the worked example: passenger lifts, HS 8428.10.00, import duty 0%. On a CIF value of KSh 3,400,000: VAT 544,000, IDF 85,000, RDL 68,000. Total: KSh 697,000.\n5. Then add what the tax formula leaves out: port handling, the agent's fee, the container deposit, storage if you are late, and the truck to your site.\n\nGeneral guide only. Duty rate from the EAC tariff, checked December 2026. Rates change and other goods pay other rates, even in the same category, so your goods need their own check.\n\nChat with us on WhatsApp before you order: send your invoice and packing list, and we'll work out the number for your exact goods.",
+  "short": "Zero import duty, but KSh 697,000 in taxes. Example: passenger lifts, HS 8428.10.00, CIF value KSh 3,400,000. Checked December 2026; other goods pay other rates. Send us your invoice for your own number.",
+  "hashtags": [
+   "LandedCost",
+   "ImportDuty",
+   "KenyaImports",
+   "CustomsClearance",
+   "BusinessKenya",
+   "Mombasa"
+  ],
+  "ig_long": "Zero import duty does not mean zero tax. 🧮\n\nExample: passenger lifts, HS 8428.10.00, CIF value KSh 3,400,000.\n• Import duty 0%: 0\n• VAT 16%: 544,000\n• Import Declaration Fee 2.5%: 85,000\n• Railway Development Levy 2%: 68,000\nTotal: KSh 697,000\n\nGeneral guide only. Duty rate from the EAC tariff, checked December 2026. Rates change and other goods pay other rates, even in the same category, so your goods need their own check.\n\nChat with us on WhatsApp: send your invoice and packing list, and we'll work it out for your exact goods.",
+  "scripts": [
+   "docs/ready/long/2027-01-28_landed-cost_wide.json",
+   "docs/ready/long/2027-01-28_landed-cost_tall.json"
+  ]
+ },
+ "2027-02-11": {
+  "date": "2027-02-11",
+  "letter": "b",
+  "page": "cargo-held-by-customs-in-kenya-heres-what-to-do-and-how-to-avoid-delays",
+  "long_video": true,
+  "video": "posters/videos/2027-02-11_b_cargo-held.mp4",
+  "video_wide": "posters/videos/2027-02-11_b_cargo-held_wide.mp4",
+  "yt_title": "Cargo held by customs in Kenya: what to do first",
+  "title": "Cargo on hold? Do these 3 things first",
+  "long": "Your cargo is on hold and the free storage days are running out. What do you do first? ⏳\n\n1. Find the exact reason. The usual ones: papers that don't agree, a question about the HS code or the value, a missing permit, or a physical inspection.\n2. Go through your own papers line by line. 500 units on the invoice and 450 on the packing list can hold a container.\n3. Answer fast. Demurrage goes to the shipping line and storage goes to the port, and both can run at the same time.\n4. Prevent the next one: check the draft papers, the HS code, the permits and the payment before the goods ship.\n\nA hold is a pause in the process. It does not always mean something is seriously wrong.\n\nChat with us on WhatsApp: send the bill of lading, invoice and packing list, and tell us what customs has asked for.",
+  "short": "500 on the invoice, 450 on the packing list: that can stop your container. On hold? Ask for the reason, check every line, answer fast. Send us the papers and the customs query.",
+  "hashtags": [
+   "CustomsClearance",
+   "MombasaPort",
+   "Demurrage",
+   "KenyaImports",
+   "CargoDelay",
+   "Logistics"
+  ],
+  "ig_long": "500 on the invoice. 450 on the packing list. That can stop your whole container. ⏳\n\nCargo on hold? Do this first:\n1. Ask for the exact reason.\n2. Check every paper, line by line.\n3. Answer fast.\n\nWhile you wait, two charges can build up: demurrage to the shipping line, and storage to the port.\n\nSave this for the day you need it.\n\nChat with us on WhatsApp: send the bill of lading, invoice and packing list, and tell us what customs has asked for.",
+  "scripts": [
+   "docs/ready/long/2027-02-11_cargo-held_wide.json",
+   "docs/ready/long/2027-02-11_cargo-held_tall.json"
+  ]
+ },
+ "2027-02-25": {
+  "date": "2027-02-25",
+  "letter": "b",
+  "page": "exporting-from-kenya-documents-required-guide",
+  "long_video": true,
+  "video": "posters/videos/2027-02-25_b_export-papers.mp4",
+  "video_wide": "posters/videos/2027-02-25_b_export-papers_wide.mp4",
+  "yt_title": "Exporting from Kenya: the documents you need before your cargo leaves",
+  "title": "Exporting from Kenya? One paper saves your buyer money",
+  "long": "Your buyer is ready and your goods are packed. Are the export papers ready too? 🌍\n\n1. Ask your buyer which certificates their market needs.\n2. Prepare the core papers: export entry, commercial invoice with a valid eTIMS invoice, packing list, bill of lading or air waybill, and certificate of origin.\n3. Add the papers for your product: a KEPHIS phytosanitary certificate for plants and fresh produce, the board's permit for coffee or tea, a health certificate for honey or eggs.\n4. Follow the order: book, register the entry, verification and sealing, port before closing time, then the certificate of export.\n\nGoods can leave without a certificate of origin, but your buyer may then pay full duty instead of a lower rate.\n\nRules as of December 2026.\n\nChat with us on WhatsApp: tell us the product, the quantity and the destination, and we'll list the papers you need before you book.",
+  "short": "Exporting from Kenya? With the right certificate of origin, your buyer may pay less duty. Tell us the product, quantity and destination, and we'll list the papers you need.",
+  "hashtags": [
+   "KenyaExports",
+   "ExportFromKenya",
+   "CertificateOfOrigin",
+   "KEPHIS",
+   "TradeKenya",
+   "Mombasa"
+  ],
+  "ig_long": "Exporting from Kenya? One paper can save your buyer money: the certificate of origin. 🌍\n\nWith the right one, your buyer may pay less duty under a trade agreement.\n\nYou also need:\n• Export entry, lodged before the goods leave\n• Commercial invoice\n• Packing list\n• Bill of lading or air waybill\n• For plants, flowers and fresh produce: a phytosanitary certificate from KEPHIS\n\nRules as of December 2026. Save this for your next order.\n\nChat with us on WhatsApp: tell us the product, quantity and destination.",
+  "scripts": [
+   "docs/ready/long/2027-02-25_export-papers_wide.json",
+   "docs/ready/long/2027-02-25_export-papers_tall.json"
+  ]
+ },
+ "2027-03-11": {
+  "date": "2027-03-11",
+  "letter": "b",
+  "page": "container-transit-mombasa-to-uganda-guide",
+  "long_video": true,
+  "video": "posters/videos/2027-03-11_b_transit-uganda.mp4",
+  "video_wide": "posters/videos/2027-03-11_b_transit-uganda_wide.mp4",
+  "yt_title": "Mombasa to Uganda: how container transit works in 5 steps",
+  "title": "Cargo for Uganda? Get these 3 things right first",
+  "long": "Your container is going to Uganda, but it lands in Kenya first. Here is how it gets across. 🚛\n\n1. The papers: the bill of lading must show Uganda, with the same consignee on every document.\n2. The transit declaration and the bond. The bond covers the duty while the goods are in Kenya.\n3. Out of the port, sealed and tracked where required. Naivasha may apply, so confirm the arrangement for your shipment.\n4. The road: Mombasa, Nairobi, then Malaba or Busia, on the approved route.\n5. Arrival: the importer's agent in Uganda clears the goods there.\n\nTrue transit cargo does not pay Kenyan import duty, as long as it leaves Kenya as declared.\n\nRules as of December 2026.\n\nChat with us on WhatsApp: send the bill of lading, invoice, packing list and final destination in Uganda, Rwanda or the DRC.",
+  "short": "Cargo for Uganda through Mombasa? The bill of lading must show Uganda, the bond must be in place, and you need an agent there. Send us the bill of lading and destination.",
+  "hashtags": [
+   "TransitCargo",
+   "Uganda",
+   "Kampala",
+   "MombasaPort",
+   "FreightForwarding",
+   "NorthernCorridor"
+  ],
+  "ig_long": "Cargo for Uganda, landing in Mombasa? Get these three things right first. 🚛\n\n1. The bill of lading shows Uganda as the final destination.\n2. The bond is in place. It covers the duty while the goods are in Kenya.\n3. You have an agent in Uganda to clear the goods there.\n\nThen the road: Mombasa, Nairobi, Malaba or Busia, Kampala.\n\nSave this for your next shipment.\n\nChat with us on WhatsApp: send the bill of lading and the final destination.",
+  "scripts": [
+   "docs/ready/long/2027-03-11_transit-uganda_wide.json",
+   "docs/ready/long/2027-03-11_transit-uganda_tall.json"
+  ]
+ },
+ "2027-03-25": {
+  "date": "2027-03-25",
+  "letter": "b",
+  "page": "how-to-ship-oversized-and-heavy-cargo-to-kenya-what-importers-need-to-know-before-shipping",
+  "long_video": true,
+  "video": "posters/videos/2027-03-25_b_oversized-cargo.mp4",
+  "video_wide": "posters/videos/2027-03-25_b_oversized-cargo_wide.mp4",
+  "yt_title": "How to ship heavy and oversized cargo to Kenya: 4 steps before you buy",
+  "title": "Machine too big for a container? You have 4 options",
+  "long": "An 800 kg piece can be harder to ship than a 2,000 kg one. Size matters as much as weight. 📐\n\n1. Measure it: length, width, height, gross weight, lifting points and centre of gravity.\n2. Choose how it sails: open-top, flat rack, RoRo or breakbulk.\n3. Plan the road: heavy pieces may need a low-loader, and Kenya checks the weight on every axle.\n4. Plan the site: who lifts it off the truck, and does it fit through the gate?\n\nAsk these questions while you are still negotiating, not after the machine is built.\n\nChat with us on WhatsApp before you pay: send the size, the weight, where it ships from and the delivery site.",
+  "short": "Machine too big for a container? Open-top, flat rack, RoRo or breakbulk may work. Send us the length, width, height and weight before you buy.",
+  "hashtags": [
+   "HeavyCargo",
+   "ProjectCargo",
+   "Breakbulk",
+   "MachineryImport",
+   "Mombasa",
+   "Construction"
+  ],
+  "ig_long": "Machine too big for a standard container? You have four options. 📐\n\n• Too tall: an open-top container may work\n• Too wide: a flat rack\n• It drives: a RoRo ship\n• None of these: breakbulk, piece by piece\n\nBefore you buy, ask for the length, width, height and gross weight. Then plan the low-loader and the crane at your site.\n\nSave this for your next machine.\n\nChat with us on WhatsApp: send the size, weight and delivery site.",
+  "scripts": [
+   "docs/ready/long/2027-03-25_oversized-cargo_wide.json",
+   "docs/ready/long/2027-03-25_oversized-cargo_tall.json"
+  ]
+ }
+}

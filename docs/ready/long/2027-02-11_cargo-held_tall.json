@@ -1,0 +1,124 @@
+{
+ "name": "cargo-held",
+ "size": "tall",
+ "mood": "isukuti",
+ "seed": 20270212,
+ "max_mb": 40,
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "hook",
+   "say": [
+    "Five hundred on the invoice. Four hundred and fifty on the packing list.",
+    "That can stop your whole container."
+   ],
+   "photo": "containers-dark-sky_01",
+   "lines": [
+    "500 or 450?",
+    "That can stop your container."
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "list",
+   "say": [
+    "Customs usually holds cargo for one of these. Papers that don't agree.",
+    "A tariff code in question.",
+    "A value that looks too low.",
+    "Or a missing permit."
+   ],
+   "photo": "container-maersk-road_01",
+   "head": "Why cargo gets held",
+   "items": [
+    [
+     "files",
+     "Papers don’t agree"
+    ],
+    [
+     "hash",
+     "HS code questioned"
+    ],
+    [
+     "banknote",
+     "Value questioned"
+    ],
+    [
+     "badge-alert",
+     "Permit missing"
+    ]
+   ],
+   "cues": [
+    "papers",
+    "tariff",
+    "value",
+    "permit"
+   ]
+  },
+  {
+   "id": "p2",
+   "type": "versus",
+   "say": [
+    "While you wait, two charges can start. Demurrage, to the shipping line.",
+    "And storage, to the port.",
+    "Both grow every day once the free days end."
+   ],
+   "photo": "ship-cranes-dusk_01",
+   "head": "Waiting costs twice",
+   "left": [
+    "Demurrage",
+    "To the shipping line"
+   ],
+   "right": [
+    "Storage",
+    "To the port"
+   ],
+   "note": "Both grow every day.",
+   "cues": [
+    "demurrage",
+    "storage",
+    "both"
+   ]
+  },
+  {
+   "id": "p3",
+   "type": "list",
+   "say": [
+    "So do three things. Ask for the exact reason.",
+    "Check every paper, line by line.",
+    "And answer the same day if you can."
+   ],
+   "photo": "sts-crane-portrait_01:200,0,2220,3592",
+   "head": "Do this first",
+   "items": [
+    [
+     "search",
+     "Ask for the reason"
+    ],
+    [
+     "file-search",
+     "Check every line"
+    ],
+    [
+     "zap",
+     "Answer fast"
+    ]
+   ],
+   "cues": [
+    "ask",
+    "check",
+    "answer"
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end",
+   "say": [
+    "Cargo on hold in Mombasa, or at the airport?",
+    "Send Clear-On Logistics your papers on WhatsApp."
+   ],
+   "photo": "ship-maersk-eurogate_01",
+   "head": "Cargo on hold?",
+   "ask": "Send us the papers and the customs query"
+  }
+ ]
+}

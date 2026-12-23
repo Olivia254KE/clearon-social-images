@@ -1,0 +1,261 @@
+{
+ "name": "cargo-held",
+ "size": "wide",
+ "mood": "lofi",
+ "seed": 20270211,
+ "steps": 4,
+ "max_mb": 60,
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "hook",
+   "say": [
+    "Your cargo is on hold. The free storage days are running out.",
+    "What do you do first?"
+   ],
+   "photo": "yard-night_01:0,75,2400,1425",
+   "lines": [
+    "Your cargo is on hold.",
+    "What do you do first?"
+   ]
+  },
+  {
+   "id": "title",
+   "type": "title",
+   "say": [
+    "This is why customs holds cargo in Kenya, and how to get it moving again."
+   ],
+   "photo": "terminal-carriers_01",
+   "text": "Cargo held by customs? Do this",
+   "tag": "4 steps to get it moving"
+  },
+  {
+   "id": "c1",
+   "type": "chapter",
+   "say": [
+    "Step one: find the reason."
+   ],
+   "n": 1,
+   "step": 1,
+   "text": "Find the reason",
+   "photo": "container-canyon_01"
+  },
+  {
+   "id": "d1",
+   "type": "list",
+   "say": [
+    "A hold is a pause, not a penalty. It usually comes from one of these. Papers that don't agree with each other.",
+    "A question about the tariff code.",
+    "A value that looks too low.",
+    "A permit that is missing.",
+    "Or a physical inspection, which is a normal part of the process."
+   ],
+   "step": 1,
+   "photo": "container-doors-lowangle_01",
+   "head": "Five common reasons",
+   "items": [
+    [
+     "files",
+     "Papers don’t agree"
+    ],
+    [
+     "hash",
+     "HS code questioned"
+    ],
+    [
+     "banknote",
+     "Value questioned"
+    ],
+    [
+     "badge-alert",
+     "Permit missing"
+    ],
+    [
+     "search",
+     "Physical inspection"
+    ]
+   ],
+   "cues": [
+    "papers",
+    "tariff",
+    "value",
+    "permit",
+    "inspection"
+   ]
+  },
+  {
+   "id": "c2",
+   "type": "chapter",
+   "say": [
+    "Step two: check your own papers."
+   ],
+   "n": 2,
+   "step": 2,
+   "text": "Check your papers",
+   "photo": "docs-files_01"
+  },
+  {
+   "id": "d2",
+   "type": "versus",
+   "say": [
+    "Picture this. The invoice says five hundred units.",
+    "The packing list says four hundred and fifty.",
+    "That difference alone can hold a container."
+   ],
+   "step": 2,
+   "photo": "containers-hamburg-sud-cranes_01",
+   "head": "Example: spot the difference",
+   "left": [
+    "Invoice",
+    "500 units"
+   ],
+   "right": [
+    "Packing list",
+    "450 units"
+   ],
+   "note": "One mismatch can hold a container.",
+   "cues": [
+    "invoice",
+    "packing",
+    "difference"
+   ]
+  },
+  {
+   "id": "d2b",
+   "type": "points",
+   "say": [
+    "Go through every paper, line by line.",
+    "The quantities and values must match.",
+    "The description must be specific. Electronics, or general merchandise, is not enough.",
+    "And keep the proof of payment, in case customs asks about the value."
+   ],
+   "step": 2,
+   "photo": "containers-hapag-lloyd_01:900,0,2100,1600",
+   "head": "Go line by line",
+   "points": [
+    "Same quantities and values",
+    "Specific descriptions",
+    "Proof of payment ready"
+   ]
+  },
+  {
+   "id": "c3",
+   "type": "chapter",
+   "say": [
+    "Step three: answer fast."
+   ],
+   "n": 3,
+   "step": 3,
+   "text": "Answer fast",
+   "photo": "crane-containers-sky_01:0,0,2258,1270"
+  },
+  {
+   "id": "d3",
+   "type": "versus",
+   "say": [
+    "Because two charges can run at the same time. Demurrage goes to the shipping line, for its container.",
+    "Storage goes to the port, for the space.",
+    "Both start when the free days end, and both grow every day."
+   ],
+   "step": 3,
+   "photo": "port-dusk-ships_01",
+   "head": "Two charges, side by side",
+   "left": [
+    "Demurrage",
+    "To the shipping line, for its container"
+   ],
+   "right": [
+    "Storage",
+    "To the port, for the space"
+   ],
+   "note": "Both start when the free days end.",
+   "cues": [
+    "demurrage",
+    "storage",
+    "both"
+   ]
+  },
+  {
+   "id": "c4",
+   "type": "chapter",
+   "say": [
+    "Step four: stop it happening again."
+   ],
+   "n": 4,
+   "step": 4,
+   "text": "Prevent the next one",
+   "photo": "cranes-ships-red_01:0,200,2000,1325"
+  },
+  {
+   "id": "d4",
+   "type": "list",
+   "say": [
+    "Check the draft papers before the goods ship.",
+    "Confirm the tariff code before you order.",
+    "Get the permits your product needs early.",
+    "And have your payment ready before the ship arrives."
+   ],
+   "step": 4,
+   "photo": "ship-bow-portrait_01:0,400,2400,3280",
+   "head": "Before the next shipment",
+   "items": [
+    [
+     "file-search",
+     "Check the drafts"
+    ],
+    [
+     "hash",
+     "Confirm the HS code"
+    ],
+    [
+     "badge-check",
+     "Get permits early"
+    ],
+    [
+     "wallet",
+     "Payment ready"
+    ]
+   ]
+  },
+  {
+   "id": "sum",
+   "type": "three",
+   "say": [
+    "So when cargo is held: find the reason, fix the papers, and answer fast."
+   ],
+   "photo": "yard-night-aerial_01",
+   "head": "When cargo is held",
+   "tiles": [
+    [
+     "search",
+     "Reason"
+    ],
+    [
+     "files",
+     "Papers"
+    ],
+    [
+     "zap",
+     "Speed"
+    ]
+   ],
+   "cues": [
+    "when",
+    "reason",
+    "papers",
+    "fast"
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end",
+   "say": [
+    "Is your cargo on hold in Mombasa, or at the airport?",
+    "Send Clear-On Logistics your bill of lading, invoice and packing list on WhatsApp, and tell us what customs has asked for."
+   ],
+   "photo": "port-kochi-india_01",
+   "head": "Cargo on hold? Talk to us",
+   "ask": "WhatsApp us the papers and the customs query"
+  }
+ ]
+}

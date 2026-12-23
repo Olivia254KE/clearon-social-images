@@ -1,0 +1,95 @@
+{
+ "name": "export-papers",
+ "size": "tall",
+ "mood": "zilizopendwa",
+ "seed": 20270226,
+ "max_mb": 40,
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "hook",
+   "say": [
+    "Exporting from Kenya?",
+    "One paper can save your buyer money."
+   ],
+   "photo": "coffee-sack-kenya_01:300,0,1897,2840",
+   "lines": [
+    "Exporting from Kenya?",
+    "One paper saves your buyer money."
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "points",
+   "say": [
+    "It is the certificate of origin.",
+    "With the right one, your buyer may pay less duty, under a trade agreement."
+   ],
+   "photo": "ship-one-cranes_01",
+   "head": "The certificate of origin",
+   "points": [
+    "Your buyer may pay less duty"
+   ]
+  },
+  {
+   "id": "p2",
+   "type": "list",
+   "say": [
+    "You also need the export entry, lodged before the goods leave.",
+    "The commercial invoice, and the packing list.",
+    "And the bill of lading, or the air waybill."
+   ],
+   "photo": "ship-bow-portrait_01",
+   "stamp": "December 2026",
+   "head": "And these papers",
+   "items": [
+    [
+     "file-output",
+     "Export entry"
+    ],
+    [
+     "receipt",
+     "Commercial invoice"
+    ],
+    [
+     "list-checks",
+     "Packing list"
+    ],
+    [
+     "ship",
+     "Bill of lading or air waybill"
+    ]
+   ],
+   "cues": [
+    "export",
+    "invoice",
+    "packing",
+    "lading"
+   ]
+  },
+  {
+   "id": "p3",
+   "type": "points",
+   "say": [
+    "Selling plants, flowers or fresh produce?",
+    "Then you need a phytosanitary certificate too. Start early, because the goods are inspected first."
+   ],
+   "photo": "bagged-material-warehouse_01",
+   "head": "Flowers or fresh produce?",
+   "points": [
+    "Phytosanitary certificate from KEPHIS"
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end",
+   "say": [
+    "Tell Clear-On Logistics your product and destination on WhatsApp.",
+    "We'll list the papers you need before you book."
+   ],
+   "photo": "cranes-sky_01:0,0,2025,3600",
+   "head": "Before you book, ask us",
+   "ask": "Product, quantity and destination"
+  }
+ ]
+}

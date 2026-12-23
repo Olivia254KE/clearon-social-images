@@ -1,0 +1,273 @@
+{
+ "name": "landed-cost",
+ "size": "wide",
+ "mood": "nyatiti",
+ "seed": 20270128,
+ "steps": 5,
+ "max_mb": 60,
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "hook",
+   "say": [
+    "The supplier's price is not what your goods will cost you.",
+    "Here is how to work out the real number before you order."
+   ],
+   "photo": "containers-msc-sky_01:0,200,2136,1402",
+   "lines": [
+    "The price is not the cost.",
+    "Work it out before you order."
+   ]
+  },
+  {
+   "id": "title",
+   "type": "title",
+   "say": [
+    "This is your landed cost, in five steps, with one example."
+   ],
+   "photo": "terminal-topdown_01",
+   "text": "What will your import really cost in Kenya?",
+   "tag": "5 steps, one worked example"
+  },
+  {
+   "id": "c1",
+   "type": "chapter",
+   "say": [
+    "Step one: the starting number."
+   ],
+   "n": 1,
+   "step": 1,
+   "text": "Start with CIF",
+   "photo": "ships-maersk-msc-quay_01"
+  },
+  {
+   "id": "d1",
+   "type": "three",
+   "say": [
+    "Start with your C.I.F. value. That is the price of the goods, plus the insurance, plus the freight to Kenya."
+   ],
+   "step": 1,
+   "photo": "ship-aerial_02",
+   "head": "Your CIF value",
+   "tiles": [
+    [
+     "package",
+     "Goods"
+    ],
+    [
+     "shield-check",
+     "Insurance"
+    ],
+    [
+     "ship",
+     "Freight"
+    ]
+   ],
+   "cues": [
+    "start",
+    "price",
+    "insurance",
+    "freight"
+   ]
+  },
+  {
+   "id": "c2",
+   "type": "chapter",
+   "say": [
+    "Step two: import duty."
+   ],
+   "n": 2,
+   "step": 2,
+   "text": "Import duty",
+   "photo": "container-stack-texture_01"
+  },
+  {
+   "id": "d2",
+   "type": "points",
+   "say": [
+    "The duty rate follows the exact product.",
+    "It depends on the H.S. code, a number that classifies your goods.",
+    "Two products that look alike can pay different rates.",
+    "And rates can change, so check the current one before you order."
+   ],
+   "step": 2,
+   "photo": "containers-sky-lowangle_01",
+   "head": "The HS code decides the rate",
+   "points": [
+    "One code for each exact product",
+    "Similar goods can pay different rates",
+    "Check the current rate every time"
+   ]
+  },
+  {
+   "id": "c3",
+   "type": "chapter",
+   "say": [
+    "Step three: the taxes on top."
+   ],
+   "n": 3,
+   "step": 3,
+   "text": "Taxes on top",
+   "photo": "containers-topdown_01"
+  },
+  {
+   "id": "d3",
+   "type": "cards",
+   "say": [
+    "Then add three more. V.A.T. at sixteen percent, worked out on the C.I.F. value plus the duty.",
+    "The import declaration fee, two and a half percent of C.I.F.",
+    "And the railway development levy, two percent of C.I.F.",
+    "Some goods also carry excise duty."
+   ],
+   "step": 3,
+   "stamp": "General guide. Rates: December 2026",
+   "head": "Add these",
+   "cards": [
+    [
+     "16%",
+     "VAT, on CIF plus duty"
+    ],
+    [
+     "2.5%",
+     "Import Declaration Fee, on CIF"
+    ],
+    [
+     "2%",
+     "Railway Development Levy, on CIF"
+    ]
+   ],
+   "note": "Some goods also carry excise duty. Rates change: check your own goods."
+  },
+  {
+   "id": "c4",
+   "type": "chapter",
+   "say": [
+    "Step four: a real calculation."
+   ],
+   "n": 4,
+   "step": 4,
+   "text": "A worked example",
+   "photo": "port-aerial-berth_01"
+  },
+  {
+   "id": "d4",
+   "type": "cards",
+   "say": [
+    "Picture an order of passenger lifts, with a C.I.F. value of three million, four hundred thousand shillings. The import duty on this code is zero.",
+    "V.A.T. comes to five hundred and forty-four thousand.",
+    "The declaration fee is eighty-five thousand.",
+    "And the railway levy is sixty-eight thousand.",
+    "That is almost seven hundred thousand shillings in taxes, on goods with no import duty."
+   ],
+   "step": 4,
+   "stamp": "Example. EAC tariff, checked December 2026",
+   "head": "Lifts, HS 8428.10.00",
+   "cards": [
+    [
+     "0",
+     "Import duty, 0%"
+    ],
+    [
+     "544,000",
+     "VAT, KSh"
+    ],
+    [
+     "85,000",
+     "IDF, KSh"
+    ],
+    [
+     "68,000",
+     "RDL, KSh"
+    ]
+   ],
+   "note": "KSh 697,000 in taxes on a CIF value of KSh 3,400,000. Other goods, other rates."
+  },
+  {
+   "id": "c5",
+   "type": "chapter",
+   "say": [
+    "Step five: the costs people forget."
+   ],
+   "n": 5,
+   "step": 5,
+   "text": "The forgotten costs",
+   "photo": "cranes-row-quay_01"
+  },
+  {
+   "id": "d5",
+   "type": "list",
+   "say": [
+    "Port and terminal handling.",
+    "The clearing agent's fee.",
+    "The container deposit. You get it back, but it ties up your cash.",
+    "Storage and demurrage, if the clearance is late.",
+    "And the truck to your site."
+   ],
+   "step": 5,
+   "photo": "truck-road-motion_01:500,0,1700,1657",
+   "head": "Not in the tax formula",
+   "items": [
+    [
+     "anchor",
+     "Port handling"
+    ],
+    [
+     "receipt",
+     "Agent’s fee"
+    ],
+    [
+     "wallet",
+     "Container deposit"
+    ],
+    [
+     "clock",
+     "Storage, if you are late"
+    ],
+    [
+     "truck",
+     "Truck to your site"
+    ]
+   ]
+  },
+  {
+   "id": "sum",
+   "type": "three",
+   "say": [
+    "So before you order, know three things: your C.I.F. value, your H.S. code, and every cost after the port."
+   ],
+   "photo": "warehouse-cartons_01:0,300,1933,1387",
+   "head": "Know this first",
+   "tiles": [
+    [
+     "calculator",
+     "CIF value"
+    ],
+    [
+     "hash",
+     "HS code"
+    ],
+    [
+     "truck",
+     "Port to site"
+    ]
+   ],
+   "cues": [
+    "before",
+    "value",
+    "code",
+    "cost"
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end",
+   "say": [
+    "Clear-On Logistics can work this out for your exact goods, before you order.",
+    "Send us your invoice and packing list on WhatsApp. The number is on your screen."
+   ],
+   "photo": "ship-hapag-one-sea_01",
+   "head": "Get your real number first",
+   "ask": "WhatsApp us your invoice and packing list"
+  }
+ ]
+}

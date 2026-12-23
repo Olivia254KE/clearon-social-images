@@ -102,11 +102,10 @@ How to do it (set up 23 Dec from that request):
   - 9619.00.90, baby diapers: 35% instead of 25% (item 220).
   - Say nothing about furniture from China: the policy position is unclear.
 - Farm tractors, ploughs, harvesters: Clearon's page says largely 0%, not yet checked in the tariff. Road tractors for semi-trailers are different.
-- Products the owner says Clearon has handled (23 Dec): lifts from India (air, ex-works, export side included); a truck weighbridge from China
-  (full container); musical boxes from China (air; they play a tune, not loudspeakers and not toys); an ice cream baking machine from India (LCL, clearance and delivery); a laser cutting and bending
-  machine from China (40ft, clearance and delivery). Use them as topics for cost, question and document posts.
-- **Not yet as real shipment stories.** Tell one as a "Real shipment" only after the owner confirms its details and that the client agrees; until then
-  never say or hint that a post describes a client's cargo. No client name, date, value or airline in this public repository.
+- Product topics from the owner (23 Dec): lifts, truck weighbridges, musical boxes, ice cream baking machines, laser cutting and bending machines.
+  Use them only as general topics for cost, question and document posts.
+- **No client shipment stories and no photos of client cargo (owner, 23 Dec: "take a reserved view").** A client may be buying for someone else.
+  Rule in CLAUDE.md section 7.
 - Rates for these goods in the EAC tariff (CET 2022, June 2023 version, kra.go.ke/images/publications/CET-2022-version-June-2023.pdf), with no
   Kenyan change in the June 2024, 2025 and 2026 Gazettes (checked 23 Dec 2026):
   lifts 8428.10.00, 0%; weighing machines over 30 kg 8423.82.00 and 8423.89.00, 0%; bakery machinery 8438.10.00 and bakery ovens 8417.20.00, 0%;

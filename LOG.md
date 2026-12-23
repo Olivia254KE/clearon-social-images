@@ -764,3 +764,6 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 
 ### Owner feedback session 11, 23 Dec 2026 (products handled)
 - Owner listed products Clearon has handled: topics and official duty rates saved in INSIGHTS.md. A "Real shipment" sample was sent to the owner; do not use that format until the owner confirms it.
+
+### Owner feedback session 12, 23 Dec 2026 (client privacy)
+- Owner: no client shipment stories or cargo photos; general advice only. Rule in CLAUDE.md section 7. The "Real shipment" idea is dropped; nothing from it was posted.

@@ -348,19 +348,3 @@ Append to LOG.md and print, briefly (the per-asset lines and the "Scheduled this
 6. Any seasonal post.
 7. Empty slots in the next 2 days, and why.
 8. Anything only the owner can fix (connector reconnect, blocked host). Raise this as an `[ACTION NEEDED]` issue too; otherwise stay silent.
-
----
-
-## Long chats: hand over automatically (owner, 23 Dec 2026)
-Applies to chats the owner is talking in, not to scheduled runs (those start fresh every time).
-When this chat has been summarised (compacted) once, or its context passes about 150,000 tokens, finish the
-current job first, then hand over without being asked:
-1. Write a handover in Markdown, under 900 words: what this work is, the owner's decisions still in force, what is
-   done, open items and questions, known problems, where things are. No passwords, keys or private details.
-   This repository is public: do not save the handover here; give it as text only.
-2. If the `create_session` tool is available, start a new chat with this repository, a title of "<topic> (continued)",
-   the same tags, and the handover text as its first message, ending with: "Reply with a two-line summary of where
-   things stand, then wait for the owner. Start no work." Then give the owner the new chat's link and ask them to carry on there.
-3. If that tool is missing, or the call fails, give the handover as your final message. The daily watchdog check
-   ("Task watchdog" chat) looks for long chats and opens the new one from it.
-Hand over once only, and never in the middle of a job.

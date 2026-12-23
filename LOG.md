@@ -748,3 +748,6 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 ### Owner feedback session 6, 23 Dec 2026 (YouTube replaces Threads)
 - Owner disconnected Threads in Buffer and connected the new YouTube channel (Clearon Logistics, 6b2b9d6101be4a856cc5279a). The Threads posts still queued for 23 and 24 Dec went with it.
 - First Short: 24 Dec 07:30, video A (heavy cargo), 6b2b9d98bb9e79a598e5bc6d. Video B at 18:00 was refused (one YouTube post a day): not a failure to retry. Rules and scripts now plan one Short a day (CLAUDE.md sections 3, 6, 7, 8, 11; autopilot_common.py, captions.py, publish.py, qa_check.py).
+
+### Owner feedback session 7, 23 Dec 2026 (holiday greetings go out early)
+- Owner: holiday greeting cards must not go out late in the day. Now card C with `"greeting": true` opens the day on every platform (captions.py, CLAUDE.md section 7), first used for 25 Dec in the 24 Dec main run, then 26 Dec and 1 Jan. The TikTok retries of 26 Dec and 1 Jan moved to 20:30.

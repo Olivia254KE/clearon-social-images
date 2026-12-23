@@ -19,6 +19,7 @@ masters.json: a list of
    "video": "posters/videos/...mp4", "title": "TikTok title (optional)",
    "yt_title": "YouTube title for A and B: the words a buyer would search for, under 100 characters",
    "youtube": true,                                                  # on B: use it for the day's one Short instead of A
+   "greeting": true,                                                 # on C: holiday greeting, first post of the day everywhere
    "long_video": true,                                               # weekly long-form: a normal Facebook video post instead of a Reel
    "pdf": "posters/docs/...pdf", "pdf_title": "...",                 # carousel: LinkedIn document
    "linkedin_slot": "a",                                             # a C/D/E carousel replaces A (default) or B on LinkedIn
@@ -73,8 +74,16 @@ def caption(m, ch):
     raise ValueError(ch)
 
 
+# Holiday greeting (owner, 23 Dec 2026): card C with "greeting": true opens the day on every platform; what it
+# displaces moves to C's slot. On LinkedIn, which has no card slot, it replaces the article link that day.
+GREETING_SWAP = {'instagram': {'A video': 'C', 'C': 'A video'}, 'tiktok': {'A video': 'C', 'C': 'A video'},
+                 'x': {'link': 'C', 'C': 'link'}, 'facebook': {'link': 'C', 'C': 'link'}, 'linkedin': {'link': 'C'}}
+
+
 def pick(slot_what, ch, by_letter, day_masters):
     """(master, kind) for a slot; kind is feed, video, story or link. None if the day has no such asset."""
+    if (by_letter.get('c') or {}).get('greeting'):
+        slot_what = GREETING_SWAP.get(ch, {}).get(slot_what, slot_what)
     w = slot_what.split()
     if w[0] == 'Story':
         m = by_letter.get(w[1].lower())

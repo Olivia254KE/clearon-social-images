@@ -162,7 +162,7 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
 
 **Seasonal timing:**
 - Fixed Kenyan holidays: 1 Jan, 1 May, 1 Jun, 10 Oct, 20 Oct, 12 Dec, 25 Dec, 26 Dec.
-  - On the day, a warm branded greeting card may replace card E.
+  - On the day, make a warm branded greeting card as **card C** with `"greeting": true` in `masters.json`. **It is the first post of the day (owner, 23 Dec 2026), never an evening one:** `captions.py` puts it at 07:30 on Instagram and TikTok, 08:00 on X, 10:00 on Facebook and 11:00 on LinkedIn (there it replaces the article link). Video A and the article links move to the slots C would have had. Its caption is a short greeting with a light question, no sales pitch.
   - In the week before, a reminder to sort documents and payments early. Don't claim specific port or KRA closures unless an official source read in that run says so.
 - Moving dates (Good Friday, Easter Monday, Eid al-Fitr, Chinese New Year, Golden Week 1–7 Oct, Diwali): confirm this year's date by web search in the same run, from an official or major source.
   - Chinese New Year 2027 = 6 Feb 2027 (confirmed in earlier runs). Run "order and ship before the factories close" posts from about 6 weeks before, i.e. from late December. Same idea before Golden Week and Diwali.

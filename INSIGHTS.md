@@ -54,7 +54,7 @@ How to do it (set up 23 Dec from that request):
   Title: Chinese New Year is 6 Feb 2027: 4 dates to ask every supplier
   Text: Chinese New Year is 6 Feb 2027 📅 Ask every supplier for 4 dates: last order day, last production day, last cargo-ready day, first production day after. Swipe and save.
   Question: Which date is hardest to get? 👇 Hashtags: #ChinaToKenya #ChineseNewYear #ClearonLogistics
-- [ ] Sat 26 Dec, 10:00 C: `posters/2026-12-21_c_eei-filing.jpg`. Source: air-freight-usa-to-kenya/
+- [ ] Sat 26 Dec, 20:30 E (moved from 10:00: greeting day): `posters/2026-12-21_c_eei-filing.jpg`. Source: air-freight-usa-to-kenya/
   Title: Buying from the USA? Agree who files the EEI
   Text: Buying from the USA? EEI must be filed in AES when the value under a single Schedule B or HTS code is over US$2,500. Agree with your supplier who files it before the goods leave.
   Question: Has a US supplier ever asked you who files the export paperwork? Hashtags: #USAToKenya #AirFreight #ImportKenya #ExportCompliance
@@ -79,7 +79,7 @@ How to do it (set up 23 Dec from that request):
   Title: Packaging from India? Check every plastic bag before you order
   Text: Packaging from India? Plastic carrier bags, and flat bags for household and commercial packaging, have been banned in Kenya since 28 August 2017. Check every bag first.
   Question: What packaging do you buy from India: cartons, labels, pouches or film? Hashtags: #IndiaToKenya #Packaging #NEMA #KenyaImports
-- [ ] Fri 1 Jan, 10:00 C: `posters/2026-12-19_c_honey-lab.jpg`. Source: exporting-honey-from-kenya/
+- [ ] Fri 1 Jan, 20:30 E (moved from 10:00: greeting day): `posters/2026-12-19_c_honey-lab.jpg`. Source: exporting-honey-from-kenya/
   Title: Exporting honey? The lab report checks 4 things
   Text: Did you know? A honey export lab report checks 4 things 🍯 Moisture, HMF, diastase activity, and antibiotic residues and pesticides. Some markets want extra tests.
   Question: Which market are you selling your honey to? 👇 Hashtags: #ExportFromKenya #Honey #ClearonLogistics

@@ -105,7 +105,7 @@
     ],
     [
      "shield-check",
-     "Marine insurance (Kenyan)",
+     "Kenyan marine cover",
      "new"
     ]
    ],
@@ -119,7 +119,7 @@
    ],
    "say": [
     "Have your commercial invoice, your packing list, and your bill of lading.",
-    "The certificate of origin is now mandatory for almost every import.",
+    "The certificate of origin is now mandatory for every import.",
     "The export declaration is new. The law has required it since the first of September, twenty twenty-six.",
     "And you need marine cargo insurance from an insurer licensed in Kenya. That has been enforced since the first of November."
    ]
@@ -148,7 +148,8 @@
     "Don't mix up these two. The certificate of origin shows where your goods were produced.",
     "The export declaration comes from customs in the country of export, and shows the goods left lawfully. Keep it for at least five years.",
     "You need both, so ask your supplier before the goods ship."
-   ]
+   ],
+   "stamp": "Rules: December 2026"
   },
   {
    "id": "d2c",
@@ -326,7 +327,8 @@
     "If the cargo is heavy, plan for the axle load limits on the road.",
     "At your site, check the goods against your documents, and report any damage to your insurer promptly.",
     "Then keep the full file for at least five years, because customs can still audit the import."
-   ]
+   ],
+   "stamp": "Rules: December 2026"
   },
   {
    "id": "sum",
@@ -348,13 +350,13 @@
     ]
    ],
    "cues": [
-    "before",
+    "three",
     "papers",
     "payment",
     "truck"
    ],
    "say": [
-    "So before your ship docks, have three things ready: complete papers, your payment, and your truck."
+    "So, three things before your ship docks: complete papers, your payment, and your truck."
    ]
   },
   {

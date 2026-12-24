@@ -1,7 +1,7 @@
 {
  "name": "eight-papers",
  "size": "tall",
- "mood": "benga",
+ "mood": "zilizopendwa",
  "seed": 20261232,
  "max_mb": 55,
  "scenes": [
@@ -88,7 +88,7 @@
     ],
     [
      "shield-check",
-     "8. Marine insurance",
+     "8. Kenyan marine cover",
      "new"
     ]
    ],
@@ -98,7 +98,7 @@
     "marine"
    ],
    "say": [
-    "Now the ones people miss. The certificate of origin, for almost every import.",
+    "Now the ones people miss. The certificate of origin, for every import.",
     "The export declaration, required since September.",
     "And marine insurance, from an insurer licensed in Kenya."
    ]
@@ -126,7 +126,8 @@
     "Don't mix these two up. The certificate of origin shows where the goods were produced.",
     "The export declaration shows they were lawfully exported. Keep it for at least five years.",
     "You need both."
-   ]
+   ],
+   "stamp": "December 2026"
   },
   {
    "id": "q",
@@ -143,7 +144,8 @@
    ],
    "say": [
     "Is your product regulated? Then you may also need a certificate of conformity, or a permit."
-   ]
+   ],
+   "stamp": "December 2026"
   },
   {
    "id": "end",

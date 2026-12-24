@@ -1,19 +1,5 @@
 [
  {
-  "label": "24 B Story",
-  "channel": "instagram",
-  "due": "2026-12-24T18:30",
-  "fact_source": "https://clearonlogistics.co.ke/mombasa-transit-partner-for-freight-forwarders/",
-  "story": true,
-  "images": [
-   {
-    "path": "posters/stories/2026-12-24_b_transit-partner_story.jpg",
-    "alt": "For freight forwarders: you book the ocean, we run the Kenyan leg to Uganda, Rwanda and the DRC. WhatsApp us the Bill of Lading and the final destination on +254 115007849."
-   }
-  ],
-  "link": "https://wa.me/254115007849"
- },
- {
   "label": "25 A Story",
   "channel": "instagram",
   "due": "2026-12-25T08:00",

@@ -766,3 +766,4 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 6. Seasonal: Christmas greeting (held); Chinese New Year carousel as the TikTok retry (held).
 7. Empty in the next 2 days: 25 Dec until the held posts can go out; 26 Dec is for the next main run (Boxing Day greeting).
 8. Owner action: make the repository public again, or choose another image host (GitHub issue 2). For the 20:51 check: run `publish.py schedule --held`; if the links still give 404, it keeps the posts in held.json, so commit nothing and stop.
+- Tool fix: `plan.py --evening` no longer asks for a rebuild when a channel has finished posts for tomorrow in held.json.

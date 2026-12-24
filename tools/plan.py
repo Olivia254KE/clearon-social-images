@@ -162,6 +162,9 @@ def evening(sched, plan, now):
     # YouTube may stay empty: it only takes a video, one a day
     missing = [ch for ch in SLOTS if ch != 'youtube' and not any(s['channel'] == ch and s['t'].date() == tomorrow for s in sched)]
     held = [h for h in load_json(HELD, []) if parse_dt(h['due']) > now]
+    # a channel whose finished posts for tomorrow wait in held.json needs scheduling, not a rebuild
+    waiting = {h['channel'] for h in held if parse_dt(h['due']).date() == tomorrow}
+    missing = [ch for ch in missing if ch not in waiting]
     save_json(os.path.join(WORK, 'plan.json'), plan)
     if not missing and not held:
         print('Evening check: tomorrow full')

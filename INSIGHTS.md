@@ -49,7 +49,7 @@ How to do it (set up 23 Dec from that request):
 - Caption = the text below + " Guide: link in bio." + the standard contact line + the closing line + the hashtags. (Closing lines rewritten 23 Dec: no vote or comment requests.)
 - Left out for good: 21 Dec E Christmas poll (date passed) and the X 20 Dec Sunday recap (tied to that week).
 
-- [ ] Fri 25 Dec, 13:00 D: `posters/2026-12-19_d_cny-dates_01..07.jpg (7 slides)`. Source: q1-2027-import-planning-checklist-kenya/
+- [x] (held 24 Dec 2026 for 25 Dec 13:00, slide 06 remade as _v2; repository private) Fri 25 Dec, 13:00 D: `posters/2026-12-19_d_cny-dates_01..07.jpg (7 slides)`. Source: q1-2027-import-planning-checklist-kenya/
   FIX FIRST: slide 06 has a large teal card and fails qa_check; remake it with a navy or white card as `_v2`. Do not post after 15 Jan 2027.
   Title: Chinese New Year is 6 Feb 2027: 4 dates to ask every supplier
   Text: Chinese New Year is 6 Feb 2027 📅 Ask every supplier for 4 dates: last order day, last production day, last cargo-ready day, first production day after. Swipe and save.

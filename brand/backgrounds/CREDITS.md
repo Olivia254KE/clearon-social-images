@@ -138,3 +138,15 @@ All photos: Unsplash License (https://unsplash.com/license): free for commercial
 | bagged-material-warehouse_01.jpg | Zemos | https://unsplash.com/photos/qHo65Xyzcvo | 3300x2200 | Unsplash License; pallets of white bags in a warehouse |
 | truck-highway-hills_01.jpg | Alireza Hashemi | https://unsplash.com/photos/Eko_kxIBjlg | 2720x2812 | Unsplash License; container trucks on a highway through dry hills; Persian road sign cropped out; number plate and small speed sign are still in Persian script, so don't use it large for an East African scene; right-hand traffic |
 | truck-fog-highway_01.jpg | Tuan Nguyen | https://unsplash.com/photos/jBPUR0Xn7O4 | 3300x2200 | Unsplash License; container truck on a misty highway; teal cast reduced (colour at 35%); right-hand traffic |
+
+## Added 24 Dec 2026 (no people; heavy trucks, building sites, night port)
+
+| File | Photographer | Source page | Size | Notes |
+|---|---|---|---|---|
+| steel-coils-truck_01.jpg | Mohammad Hossein Farahzadi | https://unsplash.com/photos/a-truck-with-a-large-roll-of-metal-on-the-back-of-it-oPV8xLBrZrQ | 2470x2267 | Unsplash License; steel coils chained on a flatbed; cab with Persian number cropped out |
+| truck-tarpaulin-road_01.jpg | taylorphotos-2161801659 | https://www.pexels.com/photo/white-cargo-truck-on-highway-with-blue-sky-37848366/ | 1584x2816 | Pexels License; Renault tipper truck with a covered load on a road |
+| truck-covered-load_01.jpg | laole | https://www.pexels.com/photo/red-truck-on-highway-with-mountainous-backdrop-40080430/ | 2320x3400 | Pexels License; long covered load on a red truck; Chinese plate, use for general topics only |
+| ship-maersk-night_01.jpg | Razvan Mirel | https://unsplash.com/photos/cargo-ship-on-dock-during-night-time-lkf7R1hMF7Y | 3400x1913 | Unsplash License; Maersk ship under lit cranes at night |
+| tower-construction_01.jpg | Jerry Chen | https://unsplash.com/photos/construction-crane-next-to-a-modern-building-under-development-1P9LTegjY2k | 1912x3400 | Unsplash License; tower under construction with a crane |
+| site-cranes-sunset_01.jpg | Paolo Syiaco | https://unsplash.com/photos/silhouette-of-crane-under-orange-sky-ktqCQ7AQT0I | 2267x3400 | Unsplash License; cranes over a building shell at sunset; "Cecon" crane sign |
+| highrise-shell_01.jpg | Juan Pablo | https://unsplash.com/photos/construction-crane-on-unfinished-building-under-blue-sky-yjBpfw9-r_o | 2267x3400 | Unsplash License; concrete high-rise shell and crane; power lines in front |

@@ -181,8 +181,11 @@ def upload_by_url(acct, url):
                                                  'organizationId': ACCOUNTS[acct]['org']}}).encode()
     req = urllib.request.Request(UPLOAD_URL, data=body, headers={
         'Authorization': f'Bearer {key}', 'Content-Type': 'application/json', 'Prefer': 'wait=30'})
-    with urllib.request.urlopen(req, timeout=90) as r:
-        return json.loads(r.read())['id']
+    try:
+        with urllib.request.urlopen(req, timeout=90) as r:
+            return json.loads(r.read())['id']
+    except urllib.error.HTTPError as e:      # one refused upload must not stop the other posts
+        raise RuntimeError(f'Buffer upload HTTP {e.code} for {url}')
 
 
 def with_asset_ids(acct, inp):
@@ -267,13 +270,22 @@ def cmd_schedule(a):
         print(f'{len(posts)} held posts loaded from held.json')
     else:
         posts = load_posts()
+    # Buffer loads media from the public links when a post is created and when it is published. Links that don't
+    # answer (e.g. the repository was made private, 24 Dec 2026) mean refused or failed posts: keep those in held.json.
+    status = {m: http_status(RAW + m) for m in sorted({m for p in posts for m in media_paths(p)})}
+    offline = [p for p in posts if any(status[m] != 200 for m in media_paths(p))]
+    posts = [p for p in posts if p not in offline]
+    if offline:
+        print(f'MEDIA LINKS DOWN for {len(offline)} posts (is the repository public and pushed?): kept in held.json, not sent.')
     if not a.ignore_cap:
         posts, held = split_by_room(posts)
         if not a.dry_run:
-            save_held(held)
+            save_held(held + offline)
         if held:
             print(f'HELD {len(held)} (channel at 10 posts; saved to held.json, commit it): '
                   + '; '.join(f"{h['channel']} {h['due']} {h.get('label', '')}" for h in held))
+    elif offline and not a.dry_run:
+        save_held(offline)
     # per account: the API where its key works, otherwise the Buffer MCP connector (or --via for everything)
     via_of = {acct: a.via or ('api' if have_api(acct) else 'mcp') for acct in ACCOUNTS}
     print('Route: ' + ', '.join(f'{acct} via {v}' for acct, v in via_of.items()))
@@ -301,7 +313,10 @@ def cmd_schedule(a):
         if a.dry_run:
             print('DRY', p['channel'], p['due'], json.dumps(inp)[:200])
             continue
-        pid, err = create_api(acct, inp)
+        try:
+            pid, err = create_api(acct, inp)
+        except RuntimeError as e:
+            pid, err = None, str(e)
         results.append({'label': p.get('label'), 'channel': p['channel'], 'due': p['due'], 'id': pid, 'error': err})
         print(('OK   ' if pid else 'FAIL ') + f"{p['channel']:9} {p['due']} {p.get('label', '')} {pid or err}")
     if a.dry_run:

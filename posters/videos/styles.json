@@ -70,5 +70,33 @@
 "slide",
 "doors"
 ]
+},
+{
+"file": "2026-12-25_b_build-order.mp4",
+"mood": "synthwave",
+"intro": "photo",
+"end": "photo",
+"transitions": [
+"iris",
+"slide",
+"doors",
+"pan",
+"stack",
+"cut"
+]
+},
+{
+"file": "2026-12-25_a_axle-load.mp4",
+"mood": "benga",
+"intro": "dark",
+"end": "navy",
+"transitions": [
+"cut",
+"iris",
+"slide",
+"doors",
+"pan",
+"stack"
+]
 }
 ]

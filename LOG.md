@@ -767,3 +767,27 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 7. Empty in the next 2 days: 25 Dec until the held posts can go out; 26 Dec is for the next main run (Boxing Day greeting).
 8. Owner action: make the repository public again, or choose another image host (GitHub issue 2). For the 20:51 check: run `publish.py schedule --held`; if the links still give 404, it keeps the posts in held.json, so commit nothing and stop.
 - Tool fix: `plan.py --evening` no longer asks for a rebuild when a channel has finished posts for tomorrow in held.json.
+
+### Scheduled by publish.py (2026-12-24 09:07 EAT)
+- youtube 2026-12-24T11:15 24 A RETRY: 6b2cb68d2880381f1939d583
+- tiktok 2026-12-24T15:30 24 A RETRY: 6b2cb68e19ced2050a96c442
+- instagram 2026-12-24T15:30 24 A RETRY: 6b2cb68eb187c1e57ca0787f
+- instagram 2026-12-24T18:00 24 B: 6b2cb68f2880381f1939d75a
+- instagram 2026-12-24T20:30 24 E: 6b2cb68f19ced2050a96c473
+- instagram 2026-12-25T07:30 25 C: 6b2cb690fbf01ead73f38a68
+- tiktok 2026-12-25T07:30 25 C: 6b2cb690a67e7d5caa74020e
+- youtube 2026-12-25T07:30 25 A: 6b2cb691b187c1e57ca07892
+- instagram 2026-12-25T10:00 25 A: 6b2cb6912880381f1939d7a8
+- tiktok 2026-12-25T10:00 25 A: 6b2cb69219ced2050a96c490
+- instagram 2026-12-25T13:00 25 D: 6b2cb692a67e7d5caa740218
+- tiktok 2026-12-25T13:00 RETRY cny-dates: 6b2cb6932880381f1939d98c
+- instagram 2026-12-25T18:00 25 B: 6b2cb694f3f624c49fc00a30
+- tiktok 2026-12-25T18:00 25 B: 6b2cb694f4651c6202da7e1a
+- instagram 2026-12-25T20:30 25 E: 6b2cb695f4651c6202da7e1b
+- tiktok 2026-12-25T20:30 25 E: 6b2cb69519ced2050a96c494
+- MCP (Buffer connector), 2026-12-25: x 08:00 C 6b2cb6bccf4001168b5a6ccf; facebook 10:00 C 6b2cb6bdcf4001168b5a6cd0; x 10:30 A 6b2cb6bd19ced2050a96cd53; linkedin 11:00 C 6b2cb6bef4651c6202da8a5d; facebook 13:00 A 6b2cb6beb187c1e57ca081af; linkedin 13:00 A 6b2cb6befbf01ead73f39b9d; linkedin 17:00 B 6b2cb6bff4651c6202da8a82; x 17:00 B 6b2cb6c0a67e7d5caa740cec; facebook 20:00 B 6b2cb6c0f3f624c49fc0116d; x 20:00 D 6b2cb6c1f4651c6202da8a86.
+
+### Follow-up 2026-12-24 09:10 EAT (owner made the repository public again)
+- All media links answer 200 again. All feed posts for 25 Dec are scheduled on every channel.
+- Failed at 07:30 on 24 Dec because the links were dead: video A on Instagram, TikTok and YouTube (6b2b4a86a30292cd8348208e, 6b2b4a8726d3a0dbe5644126, 6b2b9d98bb9e79a598e5bc6d). HANDLED: each retried once today (YouTube 11:15, TikTok and Instagram 15:30). Do not retry again.
+- Held (Instagram at 10 posts): 25 A Story and 25 B Story for the 20:51 check. 24 B Story (18:30 today) will expire unless room is used before then.

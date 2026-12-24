@@ -140,8 +140,8 @@ How to do it (set up 23 Dec from that request):
   facts (documents above all; name the export declaration) and posted on YouTube, TikTok, Facebook, Instagram and LinkedIn.
   Every second Thursday from 31 Dec 2026, each based on the content of one Clearon article (CLAUDE.md section 7).
 - **31 Dec 2026 B is NOT scheduled yet** (corrected 24 Dec: an earlier note said it was, but only the scripts existed). Its captions are in
-  docs/ready/long/captions.json under "2026-12-31"; the two videos are made on 24 Dec, see LOG.md for whether they passed. The 30 Dec main run
-  schedules it: copy that entry into masters.json, add the chapters and `video_offset`, make the still for X at 17:00 and the Instagram Story
+  docs/ready/long/captions.json under "2026-12-31"; both videos were made, reviewed (pass) and pushed on 24 Dec. The 30 Dec main run
+  schedules it: copy that entry into masters.json (chapters and `video_offset` are already in it), make the still for X at 17:00 and the Instagram Story
   at 18:30 (topic "8 papers to ship a container to Kenya"), and re-check the facts. If a video is missing, render it from the two scripts.
 - captions.json holds the captions for all seven narrated weeks (31 Dec to 25 Mar). The films for 14 Jan onwards are scripts only: each is
   fact-checked and made in the Wednesday run before it.

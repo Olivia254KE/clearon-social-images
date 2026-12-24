@@ -791,3 +791,10 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 - All media links answer 200 again. All feed posts for 25 Dec are scheduled on every channel.
 - Failed at 07:30 on 24 Dec because the links were dead: video A on Instagram, TikTok and YouTube (6b2b4a86a30292cd8348208e, 6b2b4a8726d3a0dbe5644126, 6b2b9d98bb9e79a598e5bc6d). HANDLED: each retried once today (YouTube 11:15, TikTok and Instagram 15:30). Do not retry again.
 - Held (Instagram at 10 posts): 25 A Story and 25 B Story for the 20:51 check. 24 B Story (18:30 today) will expire unless room is used before then.
+
+## 2026-12-31 (Thu) B, narrated film, finished on 24 Dec (owner asked to close what the catch-up session left open)
+- Found: only the two scripts existed; no video, no captions, nothing in Buffer, although INSIGHTS.md said "made and scheduled" (corrected).
+- 31 B film `posters/videos/2026-12-31_b_container-journey_wide.mp4` (+ _cover.jpg): 208 s, 6 steps, coastal; YouTube, Facebook, LinkedIn. Source: what-happens-after-your-cargo-arrives-at-mombasa-port-a-step-by-step-guide-for-importers/. QA: fixed ("every import", dates on rules, Kenyan marine cover).
+- 31 B vertical `posters/videos/2026-12-31_b_eight-papers.mp4` (+ _cover.jpg): 65 s, the 8 papers, zilizopendwa; Instagram, TikTok; offset 5307. QA: fixed (as the film; music changed from benga).
+- Captions: docs/ready/long/captions.json "2026-12-31". QA: fixed (short, x). `captions.py` now uses `ig_long` for Instagram.
+- NOT SCHEDULED: the 30 Dec main run schedules them, and makes the still for X and the Story. The six later films (14 Jan to 25 Mar) have scripts and captions; each is made the day before.

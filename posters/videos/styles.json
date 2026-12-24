@@ -98,5 +98,44 @@
 "pan",
 "stack"
 ]
+},
+{
+"file": "2026-12-31_b_eight-papers.mp4",
+"mood": "zilizopendwa",
+"intro": "narrated-tall",
+"end": "photo",
+"transitions": [
+"cut",
+"iris",
+"slide",
+"cut",
+"iris",
+"slide"
+]
+},
+{
+"file": "2026-12-31_b_container-journey_wide.mp4",
+"mood": "coastal",
+"intro": "narrated-wide",
+"end": "photo",
+"transitions": [
+"pan",
+"doors",
+"iris",
+"doors",
+"stack",
+"cut",
+"pan",
+"doors",
+"stack",
+"doors",
+"iris",
+"doors",
+"slide",
+"doors",
+"pan",
+"stack",
+"slide"
+]
 }
 ]

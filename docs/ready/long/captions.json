@@ -23,7 +23,9 @@
   "scripts": [
    "docs/ready/long/2026-12-31_container-journey_wide.json",
    "docs/ready/long/2026-12-31_eight-papers_tall.json"
-  ]
+  ],
+  "video_offset": 5307,
+  "chapters": "0:00 Start\n0:17 Before it ships\n0:43 The customs papers\n1:33 The ship arrives\n1:48 Entry and taxes\n2:18 The checks\n2:37 Release and delivery"
  },
  "2027-01-14": {
   "date": "2027-01-14",

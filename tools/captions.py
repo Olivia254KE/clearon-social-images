@@ -14,6 +14,7 @@ masters.json: a list of
   {"date": "2026-12-19", "letter": "a|b|c|d|e|link", "page": "importing-footwear-from-china-to-kenya",
    "long": "...", "short": "... (keep it under about 250 characters)", "x": "... (under about 200)",
    "linkedin": "... (optional, default: long)",
+   "ig_long": "... (optional, default: long; narrated weeks: the text for the vertical cut)",
    "question": "closing line (cards: required): a useful next step, never a vote or a request for comments", "hashtags": ["ChinaToKenya", "Footwear"],
    "images": [{"path": "posters/...jpg", "alt": "..."}],            # carousel: every slide, in order
    "video": "posters/videos/...mp4", "title": "TikTok title (optional)",
@@ -62,7 +63,7 @@ def caption(m, ch):
         return over
     q, url, card = m.get('question', ''), page_url(m, ch), m['letter'] in ('c', 'd', 'e')
     if ch == 'instagram':
-        return join(m['long'] + (' Guide: link in bio.' if url else ''), CONTACT, q, tags(m, ch))
+        return join((m.get('ig_long') or m['long']) + (' Guide: link in bio.' if url else ''), CONTACT, q, tags(m, ch))
     if ch == 'tiktok':
         return join(m['short'] + (' Guide: link in bio.' if url else ''), CONTACT, q, tags(m, ch))
     if ch == 'youtube':

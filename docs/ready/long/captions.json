@@ -1,4 +1,30 @@
 {
+ "2026-12-31": {
+  "date": "2026-12-31",
+  "letter": "b",
+  "page": "what-happens-after-your-cargo-arrives-at-mombasa-port-a-step-by-step-guide-for-importers",
+  "long_video": true,
+  "video": "posters/videos/2026-12-31_b_eight-papers.mp4",
+  "video_wide": "posters/videos/2026-12-31_b_container-journey_wide.mp4",
+  "yt_title": "What happens after your container lands in Mombasa: 6 steps to clear it",
+  "title": "8 papers to ship a container to Kenya",
+  "long": "Your container is about to land in Mombasa. Are your papers ready? 🚢\n\nThis video follows it in six steps:\n1. Before it ships: the Import Declaration Form, the Advance Cargo Declaration code and any certificate or permit.\n2. The customs papers, including the export declaration (required since 1 September 2026) and marine insurance from a Kenya-licensed insurer (enforced since 1 November 2026).\n3. The ship arrives. Arrival is not release, and the free storage days are short.\n4. The customs entry and the taxes.\n5. The checks. Some cargo is inspected.\n6. Release, and the truck to your site.\n\nGeneral guide, December 2026. Rules and rates change, so have your own goods checked.\n\nChat with us on WhatsApp before the goods ship: send your invoice and packing list, and we'll check the papers with you.",
+  "short": "Shipping a container to Kenya? 8 papers, and missing one can leave it stuck. The newest: the export declaration, required since September 2026. Send us your papers on WhatsApp before the goods ship.",
+  "x": "8 papers to ship a container to Kenya, and missing one can leave it stuck. The newest is the export declaration (since Sept 2026). Send us yours to check.",
+  "hashtags": [
+   "MombasaPort",
+   "CustomsClearance",
+   "KenyaImports",
+   "ContainerShipping",
+   "ImportDocuments",
+   "Logistics"
+  ],
+  "ig_long": "Shipping a container to Kenya? Miss one of these 8 papers and it can get stuck. 📄\n\nBefore it ships:\n1. Import Declaration Form\n2. Advance Cargo Declaration (containers by sea)\n\nThe shipping set:\n3. Commercial invoice\n4. Packing list\n5. Bill of lading\n\nThe ones people miss:\n6. Certificate of origin\n7. Export declaration, required since 1 September 2026\n8. Marine insurance from a Kenya-licensed insurer, enforced since 1 November 2026\n\nSome products also need a certificate of conformity or a permit.\n\nRules as of December 2026. Save this list for your next container.\n\nChat with us on WhatsApp before the goods ship: send your invoice and packing list, and we'll check them with you.",
+  "scripts": [
+   "docs/ready/long/2026-12-31_container-journey_wide.json",
+   "docs/ready/long/2026-12-31_eight-papers_tall.json"
+  ]
+ },
  "2027-01-14": {
   "date": "2027-01-14",
   "letter": "b",

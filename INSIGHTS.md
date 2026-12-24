@@ -139,8 +139,12 @@ How to do it (set up 23 Dec from that request):
 - Owner approved the narrated format after a sample: likes the output and the transitions, wants it improved each time, checked for
   facts (documents above all; name the export declaration) and posted on YouTube, TikTok, Facebook, Instagram and LinkedIn.
   Every second Thursday from 31 Dec 2026, each based on the content of one Clearon article (CLAUDE.md section 7).
-- 31 Dec 2026 B is made and scheduled (LOG.md). The 30 Dec main run only makes its still for X at 17:00 and the Instagram Story at
-  18:30: topic "8 papers to ship a container to Kenya", page what-happens-after-your-cargo-arrives-at-mombasa-port-a-step-by-step-guide-for-importers.
+- **31 Dec 2026 B is NOT scheduled yet** (corrected 24 Dec: an earlier note said it was, but only the scripts existed). Its captions are in
+  docs/ready/long/captions.json under "2026-12-31"; the two videos are made on 24 Dec, see LOG.md for whether they passed. The 30 Dec main run
+  schedules it: copy that entry into masters.json, add the chapters and `video_offset`, make the still for X at 17:00 and the Instagram Story
+  at 18:30 (topic "8 papers to ship a container to Kenya"), and re-check the facts. If a video is missing, render it from the two scripts.
+- captions.json holds the captions for all seven narrated weeks (31 Dec to 25 Mar). The films for 14 Jan onwards are scripts only: each is
+  fact-checked and made in the Wednesday run before it.
 - Judge after three films: YouTube views and average time watched, against Shorts; the vertical cut against the other B videos.
 - Ideas to improve: phone clips from the Clearon team (owner may supply), an East African road photo, a Kenyan voice.
 

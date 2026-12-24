@@ -801,3 +801,8 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 
 ### Scheduled by publish.py (2026-12-24 10:03 EAT)
 - instagram 2026-12-24T18:30 24 B Story: 6b2cc3a7b187c1e57ca47b6e
+
+### Scheduled by publish.py (2026-12-24 20:52 EAT)
+- instagram 2026-12-25T08:00 25 A Story: 6b2d5bdcbc1a406ff0b31c9d
+- instagram 2026-12-25T18:30 25 B Story: 6b2d5bdc799bc4be8f2bc239
+- Evening check 24 Dec: scheduled 2 held Instagram Stories (25 Dec 08:00 A, 18:30 B); nothing still held.

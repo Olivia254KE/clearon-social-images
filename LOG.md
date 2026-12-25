@@ -764,3 +764,44 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 - instagram 2026-12-25T08:00 25 A Story: 6b2d5bdcbc1a406ff0b31c9d
 - instagram 2026-12-25T18:30 25 B Story: 6b2d5bdc799bc4be8f2bc239
 - Evening check 24 Dec: scheduled 2 held Instagram Stories (25 Dec 08:00 A, 18:30 B); nothing still held.
+
+### Scheduled by publish.py (2026-12-25 07:07 EAT)
+- instagram 2026-12-26T07:30 26 C: 6b2dec036a8dfd2bf79f8627
+- tiktok 2026-12-26T07:30 26 C: 6b2dec031190b2fe84704833
+- youtube 2026-12-26T07:30 26 A: 6b2dec049150bd720a18f4a5
+- instagram 2026-12-26T10:00 26 A: 6b2dec043b7750b7ea66f93e
+- tiktok 2026-12-26T10:00 26 A: 6b2dec04b153ef714d039b15
+- instagram 2026-12-26T13:00 26 D: 6b2dec05b153ef714d039b16
+- tiktok 2026-12-26T13:00 26 D: 6b2dec051444d0e1aa24434c
+- tiktok 2026-12-26T18:00 26 B: 6b2dec061444d0e1aa24434d
+- tiktok 2026-12-26T20:30 RETRY eei-filing: 6b2dec071190b2fe8470484e
+
+## 2026-12-26 (Sat, Boxing Day) set, built in the 25 Dec main run
+- 26 A `posters/2026-12-26_a_bolts-duty.jpg`: EDUCATIONAL "Cheap bolts. Not cheap duty.": two worked cards (US$800 and US$1,600 a tonne); HS 7318.15.00, 35% or US$350 a tonne, whichever is higher (EAC Gazette 30 June 2026, item 171, page 26); bolts-steel-pile_01. Lane: India. Source: importing-bolts-nuts-and-screws-from-india-to-kenya/. QA: fixed ("in Kenya" added).
+- Story A `posters/stories/2026-12-26_a_bolts-duty_story.jpg` (bolts-mixed-pile_01). QA: fixed (Kenya named, disclaimer on navy).
+- 26 A video `posters/videos/2026-12-26_a_bolts-duty.mp4` (+ _cover.jpg): lofi; light opening, paper end; 32 s; offset 4500; bolts-mixed-pile_01, bolts-steel-pile_01, bolts-standing_01. QA: fixed (darker fade behind scene 1).
+- 26 B `posters/2026-12-26_b_drive-itself.jpg`: CTA "Can the machine drive itself?" (construction plant): yes/no cards, RoRo or flat-rack against lifting and a low-loader; bulldozers-yard_01. Lane: worldwide project cargo. Source: clearing-agent-for-construction-equipment-kenya/. QA: pass.
+- Story B `posters/stories/2026-12-26_b_drive-itself_story.jpg` (wheel-loader-red-earth_01). QA: pass.
+- 26 B video `posters/videos/2026-12-26_b_drive-itself.mp4` (+ _cover.jpg): gengetone; photo opening, navy end; 30 s; offset 4300; bulldozers-yard_01, wheel-loader-red-earth_01, quarry-conveyors_01, wheel-loaders-yard_01, road-roller-sunset_01. QA: pass.
+- 26 C `posters/2026-12-26_c_boxing-day.jpg`: SEASONAL greeting, first post of the day: white gift tag on container-doors-colour_01. QA: pass.
+- 26 D `posters/2026-12-26_d_solar-site_01..06.jpg` (6 slides, PDF): EXAMPLE SCENARIO "The solar site is ready. The panels aren't.": EPRA V2 licence before ordering (within 30 days, Dec 2026), exact model on test reports, flash-test data, pallets and loading; solar-rows-sky_01, solar-farm-aerial_01. Lane: China. Source: importing-solar-panels-from-china-to-kenya/. QA: pass.
+- 26 E `posters/2026-12-26_e_made-in-kenya.jpg`: MYTH VS FACT "Made in Kenya" stamp: the label won't get an EAC buyer duty-free entry; origin rule by HS code, KRA registration, certificate per shipment; factory-process-line_01. Lane: exports. Source: exporting-manufactured-goods-from-kenya-to-the-eac/. QA: pass.
+- 26 link: clearing-agent-for-water-borehole-drilling-companies-kenya (drilling rigs): a rig on a truck chassis can bring in vehicle rules. X 12:00, Facebook 17:00. QA: pass.
+- TikTok retry: eei-filing at 26 Dec 20:30, in place of E. QA: pass.
+- New devices today: two worked duty cards over a photo band, yes/no cards on a head-on machine, gift tag on container doors, rubber stamp on a factory photo, photo rail with a "settle it" box.
+
+### Failures
+- None new. The three 24 Dec 07:30 failures (video A on Instagram, TikTok, YouTube) were handled on 24 Dec. No failed posts on LinkedIn, Facebook or X.
+
+### Scheduled this run, Buffer connector (2026-12-26)
+- x 08:00 C 6b2dec0b3b7750b7ea66f98f; facebook 10:00 C 6b2dec36b153ef714d03a3ad; x 10:30 A 6b2dec37b153ef714d03a3ae; linkedin 11:00 C 6b2dec3720526577bb310b0c; x 12:00 link 6b2dec381190b2fe84705410; facebook 13:00 A 6b2dec383b7750b7ea670013; linkedin 13:00 D 6b2dec39b153ef714d03a3af; facebook 17:00 link 6b2dec3a6a8dfd2bf79f8b26; linkedin 17:00 B 6b2dec3bb153ef714d03a3b0; x 17:00 B 6b2dec3b1190b2fe84705413; facebook 20:00 B 6b2dec3c3b7750b7ea670019; x 20:00 D 6b2dec3c6a8dfd2bf79f8b27.
+
+### Summary (main run 2026-12-25 06:51)
+1. Push check: OK. All 18 media links answer 200.
+2. Quality gate: 4 single images, a 6-slide carousel, 2 Stories, 2 videos, PDF and captions; one fresh reviewer, 2 rounds. Three assets fixed, all on topic A (still, Story, video), plus two small wording and spacing touches; the rest passed first time. Dropped: none.
+3. Slots for Sat 26 Dec: 21 scheduled (Instagram 3, TikTok 5, YouTube 1, X 5, Facebook 4, LinkedIn 3); 4 Instagram posts held for the 20:51 check (B Reel, E, both Stories). Fri 25 Dec was already full.
+4. New creative: see the devices line. Photos added: 10 (CREDITS.md): bolts, solar farms, construction plant, quarry conveyors.
+5. Failed posts: none new.
+6. Seasonal: Boxing Day greeting, first post of the day on every channel.
+7. Empty in the next 2 days: 27 Dec, for the next main run (Sunday recap carousel).
+8. Owner action: none.

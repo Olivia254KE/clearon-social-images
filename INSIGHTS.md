@@ -54,7 +54,7 @@ How to do it (set up 23 Dec from that request):
   Title: Chinese New Year is 6 Feb 2027: 4 dates to ask every supplier
   Text: Chinese New Year is 6 Feb 2027 📅 Ask every supplier for 4 dates: last order day, last production day, last cargo-ready day, first production day after. Swipe and save.
   Closing: Save this and send it to your supplier today. Hashtags: #ChinaToKenya #ChineseNewYear #ClearonLogistics
-- [ ] Sat 26 Dec, 20:30 E (moved from 10:00: greeting day): `posters/2026-12-21_c_eei-filing.jpg`. Source: air-freight-usa-to-kenya/
+- [x] (25 Dec 2026: scheduled for 26 Dec 20:30) Sat 26 Dec, 20:30 E (moved from 10:00: greeting day): `posters/2026-12-21_c_eei-filing.jpg`. Source: air-freight-usa-to-kenya/
   Title: Buying from the USA? Agree who files the EEI
   Text: Buying from the USA? EEI must be filed in AES when the value under a single Schedule B or HTS code is over US$2,500. Agree with your supplier who files it before the goods leave.
   Closing: Not sure who files it? Send us your supplier's invoice on WhatsApp before the goods leave. Hashtags: #USAToKenya #AirFreight #ImportKenya #ExportCompliance
@@ -100,6 +100,7 @@ How to do it (set up 23 Dec from that request):
   - 9403.10.00 to 9403.70.00, furniture: 45% instead of the standard EAC 35% (item 219, page 30). Also 45% in the 2025 Gazette, so never say it rose this year. Seats (94.01) are not in that item.
   - 8304.00.00, desktop filing cabinets and desk trays of base metal: 35% or US$350 a tonne, whichever is higher (item 177).
   - 9619.00.90, baby diapers: 35% instead of 25% (item 220).
+  - 7318.15.00, steel bolts and screws: 35% or US$350 a tonne, whichever is higher, instead of 25% (item 171, page 26; checked 25 Dec 2026, used 26 Dec A).
   - Say nothing about furniture from China: the policy position is unclear.
 - Farm tractors, ploughs, harvesters: Clearon's page says largely 0%, not yet checked in the tariff. Road tractors for semi-trailers are different.
 - Product topics from the owner (23 Dec): lifts, truck weighbridges, musical boxes, ice cream baking machines, laser cutting and bending machines.

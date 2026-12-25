@@ -137,5 +137,33 @@
 "stack",
 "slide"
 ]
+},
+{
+"file": "2026-12-26_b_drive-itself.mp4",
+"mood": "gengetone",
+"intro": "photo",
+"end": "navy",
+"transitions": [
+"pan",
+"doors",
+"slide",
+"cut",
+"stack",
+"iris"
+]
+},
+{
+"file": "2026-12-26_a_bolts-duty.mp4",
+"mood": "lofi",
+"intro": "light",
+"end": "paper",
+"transitions": [
+"pan",
+"cut",
+"doors",
+"slide",
+"stack",
+"iris"
+]
 }
 ]

@@ -150,3 +150,19 @@ All photos: Unsplash License (https://unsplash.com/license): free for commercial
 | tower-construction_01.jpg | Jerry Chen | https://unsplash.com/photos/construction-crane-next-to-a-modern-building-under-development-1P9LTegjY2k | 1912x3400 | Unsplash License; tower under construction with a crane |
 | site-cranes-sunset_01.jpg | Paolo Syiaco | https://unsplash.com/photos/silhouette-of-crane-under-orange-sky-ktqCQ7AQT0I | 2267x3400 | Unsplash License; cranes over a building shell at sunset; "Cecon" crane sign |
 | highrise-shell_01.jpg | Juan Pablo | https://unsplash.com/photos/construction-crane-on-unfinished-building-under-blue-sky-yjBpfw9-r_o | 2267x3400 | Unsplash License; concrete high-rise shell and crane; power lines in front |
+
+
+## Added 25 Dec 2026 (no people; fasteners, solar, construction plant, quarry)
+
+| File | Photographer | Source page | Size | Notes |
+|---|---|---|---|---|
+| bolts-mixed-pile_01.jpg | Bernd Dittrich | https://unsplash.com/photos/0jnmSeGzRRg | 2600x3680 | Unsplash License; heap of bolts, nuts and washers |
+| bolts-steel-pile_01.jpg | Robert Ruggiero | https://unsplash.com/photos/cMS2npIGV_g | 3322x2200 | Unsplash License; pile of steel bolts and screws |
+| bolts-standing_01.jpg | Marcel Strauss | https://unsplash.com/photos/FDTEzCJ11fk | 3300x2200 | Unsplash License; steel bolts standing, blurred workshop background |
+| solar-farm-aerial_01.jpg | Philipp | https://unsplash.com/photos/solar-panels-in-green-field-HGBCAbRBIME | 2400x4267 | Unsplash License; rows of solar panels from the air |
+| solar-rows-sky_01.jpg | American Public Power Association | https://unsplash.com/photos/solar-panel-under-blue-sky-XGAZzyLzn18 | 3305x2200 | Unsplash License; rows of solar panels under a wide blue sky |
+| road-roller-sunset_01.jpg | Kaue Martins Bergamasco | https://unsplash.com/photos/d0TOi7WIbe8 | 3300x2200 | Unsplash License; JCB road roller, no people |
+| wheel-loaders-yard_01.jpg | Sirokad | https://www.pexels.com/photo/heavy-machinery-in-construction-site-with-bulldozers-38714394/ | 2934x2200 | Pexels License; XCMG wheel loaders and truck cranes; litter in the lower quarter, crop it out |
+| bulldozers-yard_01.jpg | Valentin Ivantsov | https://www.pexels.com/photo/industrial-bulldozers-in-construction-yard-34100275/ | 3300x2200 | Pexels License; bulldozers and excavators in a yard |
+| wheel-loader-red-earth_01.jpg | Andre | https://www.pexels.com/photo/heavy-duty-wheel-loader-at-construction-site-28753112/ | 3911x2200 | Pexels License; wheel loader on red earth |
+| quarry-conveyors_01.jpg | Pexels user b-o-minh-1883288 | https://www.pexels.com/photo/industrial-conveyor-system-in-a-gravel-quarry-31096912/ | 3450x2300 | Pexels License; fixed quarry conveyors and screens |

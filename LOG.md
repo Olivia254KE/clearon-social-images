@@ -805,3 +805,10 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 6. Seasonal: Boxing Day greeting, first post of the day on every channel.
 7. Empty in the next 2 days: 27 Dec, for the next main run (Sunday recap carousel).
 8. Owner action: none.
+
+### Scheduled by publish.py (2026-12-25 20:51 EAT)
+- instagram 2026-12-26T18:00 26 B: 6b2ead391190b2fe84aeba3f
+- instagram 2026-12-26T20:30 26 E: 6b2ead3a9150bd720a569c2d
+- instagram 2026-12-26T08:00 26 A Story: 6b2ead3ab153ef714d4265d9
+- instagram 2026-12-26T18:30 26 B Story: 6b2ead3a20526577bb6faa80
+- Evening check 25 Dec: scheduled 4 held Instagram posts for 26 Dec (B 18:00, E 20:30, Story A, Story B); nothing still held.

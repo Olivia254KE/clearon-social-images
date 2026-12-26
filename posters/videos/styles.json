@@ -165,5 +165,33 @@
 "stack",
 "iris"
 ]
+},
+{
+"file": "2026-12-27_a_week-tips.mp4",
+"mood": "nyatiti",
+"intro": "dark",
+"end": "photo",
+"transitions": [
+"iris",
+"pan",
+"stack",
+"slide",
+"cut",
+"doors",
+"iris"
+]
+},
+{
+"file": "2026-12-27_b_drc-town.mp4",
+"mood": "afrobeat",
+"intro": "photo",
+"end": "navy",
+"transitions": [
+"doors",
+"stack",
+"slide",
+"cut",
+"pan"
+]
 }
 ]

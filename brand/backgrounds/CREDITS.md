@@ -166,3 +166,21 @@ All photos: Unsplash License (https://unsplash.com/license): free for commercial
 | bulldozers-yard_01.jpg | Valentin Ivantsov | https://www.pexels.com/photo/industrial-bulldozers-in-construction-yard-34100275/ | 3300x2200 | Pexels License; bulldozers and excavators in a yard |
 | wheel-loader-red-earth_01.jpg | Andre | https://www.pexels.com/photo/heavy-duty-wheel-loader-at-construction-site-28753112/ | 3911x2200 | Pexels License; wheel loader on red earth |
 | quarry-conveyors_01.jpg | Pexels user b-o-minh-1883288 | https://www.pexels.com/photo/industrial-conveyor-system-in-a-gravel-quarry-31096912/ | 3450x2300 | Pexels License; fixed quarry conveyors and screens |
+
+## Added 26 Dec 2026 (no people; road transport incl. East Africa, oil drums, pipes, workshop, solar)
+
+| File | Photographer | Source page | Size | Notes |
+|---|---|---|---|---|
+| container-truck-road_01.jpg | Pexels user sincegameon | https://www.pexels.com/photo/container-truck-driving-on-an-empty-highway-17761703/ | 2200x3300 | Pexels License; container truck from behind, left-hand traffic, good for transit |
+| road-tanzania-truck_01.jpg | Pexels user pepecaspers | https://www.pexels.com/photo/blue-vehicle-travelling-the-road-5304013/ | 4226x2372 | Pexels License; straight road in Tanzania, distant truck |
+| wide-load-truck-kenya_01.jpg | Amos Getanda | https://www.pexels.com/photo/wide-load-truck-on-open-highway-in-africa-36298868/ | 3500x2334 | Pexels License; Kenyan-registered Sinotruk marked WIDE LOAD, plate blurred by us; crop out the van on the left |
+| truck-man-highway_01.jpg | Pexels user proudlyswazi | https://www.pexels.com/photo/highway-in-manzini-with-vehicles-passing-41679518/ | 3900x2600 | Pexels License; MAN truck on a highway in Eswatini, left-hand traffic |
+| road-east-africa_01.jpg | Micah Camper | https://unsplash.com/photos/PuqsfJLDews | 3900x2600 | Unsplash License; road with acacias and hills (Uganda search) |
+| oil-drums-red_01.jpg | Pexels user lich | https://www.pexels.com/photo/stacked-red-industrial-oil-barrels-38150961/ | 3896x2600 | Pexels License; stacked red oil drums; third-party stickers at the top edge and lower row, crop them out; not used yet |
+| drums-blue-top_01.jpg | Conrad Marshall | https://www.pexels.com/photo/high-angle-photograph-of-blue-metal-barrels-615670/ | 4160x2340 | Pexels License; blue drums from the end |
+| pipes-tubes-stack_01.jpg | Pexels user deyan-art | https://www.pexels.com/photo/lots-of-white-tubes-26619428/ | 2200x3300 | Pexels License; stacked white pipes of many sizes |
+| steel-pots-row_01.jpg | Justus Menke | https://www.pexels.com/photo/stainless-steel-cooking-pots-5782042/ | 2200x3300 | Pexels License; steel pots on a counter |
+| grader-lowloader_01.jpg | Pexels user construccion-total | https://www.pexels.com/photo/cargo-truck-transporting-a-heavy-machinery-5961982/ | 3473x2600 | Pexels License; Komatsu motor grader on a low-loader |
+| solar-rows-desert_01.jpg | Kelly | https://www.pexels.com/photo/solar-panels-in-a-solar-farm-9229392/ | 4627x2600 | Pexels License; rows of solar panels from the air |
+| solar-farm-hills_01.jpg | Quang Nguyen Vinh | https://www.pexels.com/photo/expansive-solar-farm-in-vietnam-s-binh-thuan-province-35105443/ | 3903x2600 | Pexels License; large solar farm and hills; not used yet |
+| lathe-workshop_01.jpg | Artem Beliaikin | https://unsplash.com/photos/lathe-machine-SiA697XF2ds | 3900x2600 | Unsplash License; dark green lathe in a workshop |

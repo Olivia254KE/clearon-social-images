@@ -58,7 +58,7 @@ How to do it (set up 23 Dec from that request):
   Title: Buying from the USA? Agree who files the EEI
   Text: Buying from the USA? EEI must be filed in AES when the value under a single Schedule B or HTS code is over US$2,500. Agree with your supplier who files it before the goods leave.
   Closing: Not sure who files it? Send us your supplier's invoice on WhatsApp before the goods leave. Hashtags: #USAToKenya #AirFreight #ImportKenya #ExportCompliance
-- [ ] Sun 27 Dec, 20:30 E: `posters/2026-12-20_e_cold-chain.jpg`. Source: exporting-cut-flowers-from-kenya/
+- [x] (26 Dec 2026: scheduled for 27 Dec 20:30, image remade as _v2 without "Tell us below") Sun 27 Dec, 20:30 E: `posters/2026-12-20_e_cold-chain.jpg`. Source: exporting-cut-flowers-from-kenya/
   Title: Exporting flowers: where could your cold chain break?
   Text: Exporting flowers: from greenhouse to aircraft hold, the cold chain cannot break at any point. A break is a quality failure and a compliance failure at once.
   Closing: Planning a flower shipment? Send us the packing list and destination on WhatsApp. Hashtags: #KenyaExports #CutFlowers #ColdChain #JKIA

@@ -784,3 +784,35 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 - TikTok retry: `posters/2026-12-20_e_cold-chain_v2.jpg` at 27 Dec 20:30, in place of E (the "Tell us below" line was replaced). QA: fixed.
 - YouTube retry: 25 A axle-load video at 27 Dec 07:30, in place of the recap video. QA: pass.
 - New devices today: five photo strips with numbers, road-sign board with border crossings, white label card on drum ends, giant "NO." answer, three-number row under a container strip.
+
+### Scheduled by publish.py (2026-12-26 07:14 EAT)
+- instagram 2026-12-27T07:30 27 A: 6b2f3f396a8dfd2bf70f5be1
+- tiktok 2026-12-27T07:30 27 A: 6b2f3f3973b72b98a4f45473
+- youtube 2026-12-27T07:30 RETRY 25 A: 6b2f3f3a2b0a871074193141
+- instagram 2026-12-27T10:00 27 C: 6b2f3f3a9150bd720a86814a
+- tiktok 2026-12-27T10:00 27 C: 6b2f3f3b6a8dfd2bf70f5d8d
+- instagram 2026-12-27T13:00 27 D: 6b2f3f3bb240e18b87c861ff
+- tiktok 2026-12-27T13:00 27 D: 6b2f3f3b3b7750b7ead4892c
+- tiktok 2026-12-27T18:00 27 B: 6b2f3f3c73b72b98a4f4558f
+- tiktok 2026-12-27T20:30 RETRY cold-chain: 6b2f3f3c20526577bba067aa
+
+### Scheduled this run, Buffer connector (2026-12-27)
+- x 08:00 link 6b2f3f702b0a871074194542; facebook 10:00 link 6b2f3f7273b72b98a4f47308; x 10:30 A 6b2f3f73b240e18b87c877a8; linkedin 11:00 link 6b2f3f736a8dfd2bf70f74de; x 12:00 C 6b2f3f746a8dfd2bf70f74df; facebook 13:00 A 6b2f3f7473b72b98a4f4757a; linkedin 13:00 A 6b2f3f752b0a8710741946e7; facebook 17:00 C 6b2f3f752b0a871074194705; linkedin 17:00 B 6b2f3f751190b2fe84de45ee; x 17:00 B 6b2f3f7673b72b98a4f47581; facebook 20:00 B 6b2f3f776a8dfd2bf70f7632; x 20:00 D 6b2f3f773b7750b7ead4a29f.
+- Held in held.json (4, Instagram at 10 posts): 27 B Reel 18:00, E 20:30, Story A 08:00, Story B 18:30.
+
+### Failures (26 Dec main run)
+- youtube 2026-12-25 07:30, video 25 A (6b2cb691b187c1e57ca07892): "over this channel's daily posting limit". Likely cause: the 24 Dec retry went out at 11:15, less than 24 hours earlier. HANDLED: retried once, 27 Dec 07:30 (6b2f3f3a2b0a871074193141), in place of the recap video. Do not retry again. Lesson: a YouTube retry goes in the next day's 07:30 slot, never later the same day.
+- The three 24 Dec 07:30 failures were handled on 24 Dec. No new failed posts on LinkedIn, Facebook or X.
+
+### For the owner (26 Dec 2026)
+- Page importing-used-machinery-into-kenya says most machinery needs a Certificate of Conformity before shipment, without the UK/EU/USA exception that clearing-agent-for-packaging-printing-companies-kenya states (KEBS inspects those goods on arrival instead). The post uses the version with the exception. Please align the page.
+
+### Summary (main run 2026-12-26 06:51)
+1. Push check: OK ("Everything up-to-date"). 18 of 18 media links answer 200.
+2. Quality gate: 4 single images, a 7-slide carousel with PDF, 2 Stories, 2 videos, 2 retries and captions; one fresh reviewer, 2 fix rounds, all pass. Passed first time: B, slides 1, 2, 4 to 7, captions A, C, D. Fixed: slide 3, C, D, E, both Stories, both videos, captions B, E and link, the cold-chain retry image. Dropped: none.
+3. Slots for Sun 27 Dec: 21 scheduled (Instagram 3, TikTok 5, YouTube 1, X 5, Facebook 4, LinkedIn 3); 4 Instagram posts held for the 20:51 check. Sat 26 Dec was already full.
+4. New creative: see the devices line. Photos added: 13 (CREDITS.md), incl. a Kenyan road scene, an East African road and a container truck on a road (all on the wanted list).
+5. Failed posts: one new (YouTube 25 Dec), retried for 27 Dec; see Failures.
+6. Seasonal: none (New Year reminder due in the next days, greeting card on 1 Jan).
+7. Empty in the next 2 days: 28 Dec, for the next main run (first Monday trend review).
+8. Owner action: align the used-machinery page (above). Nothing is blocked.

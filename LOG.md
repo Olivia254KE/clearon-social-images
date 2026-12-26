@@ -816,3 +816,10 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 6. Seasonal: none (New Year reminder due in the next days, greeting card on 1 Jan).
 7. Empty in the next 2 days: 28 Dec, for the next main run (first Monday trend review).
 8. Owner action: align the used-machinery page (above). Nothing is blocked.
+
+### Scheduled by publish.py (2026-12-26 20:52 EAT)
+- instagram 2026-12-27T18:00 27 B: 6b2ffec308ffecf39e903c3c
+- instagram 2026-12-27T20:30 27 E: 6b2ffec3b240e18b870bbc9b
+- instagram 2026-12-27T08:00 27 A Story: 6b2ffec42b0a8710745e0c05
+- instagram 2026-12-27T18:30 27 B Story: 6b2ffec46a8dfd2bf75275a3
+- Evening check 26 Dec 20:51: scheduled 4 held Instagram posts for 27 Dec (B 18:00, E 20:30, Story A 08:00, Story B 18:30); nothing still held.

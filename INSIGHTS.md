@@ -62,7 +62,7 @@ How to do it (set up 23 Dec from that request):
   Title: Exporting flowers: where could your cold chain break?
   Text: Exporting flowers: from greenhouse to aircraft hold, the cold chain cannot break at any point. A break is a quality failure and a compliance failure at once.
   Closing: Planning a flower shipment? Send us the packing list and destination on WhatsApp. Hashtags: #KenyaExports #CutFlowers #ColdChain #JKIA
-- [ ] Mon 28 Dec, 13:00 D: `posters/2026-12-20_d_sealed-route.jpg`. Source: importing-sanitary-ware-from-china-to-kenya/
+- [x] (27 Dec 2026: scheduled for 28 Dec 13:00) Mon 28 Dec, 13:00 D: `posters/2026-12-20_d_sealed-route.jpg`. Source: importing-sanitary-ware-from-china-to-kenya/
   Title: Sanitary ware from China: the inspector seals the container
   Text: Did you know? Under PVoC Route A, containerised cargo from China must be sealed by the PVoC contractor, with the seal and container numbers on the certificate.
   Closing: Ask your supplier which PVoC route they use before you pay, and send us their answer on WhatsApp. Hashtags: #ChinaToKenya #SanitaryWare #PVoC #KEBS

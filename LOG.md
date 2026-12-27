@@ -776,3 +776,48 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 - instagram 2026-12-27T08:00 27 A Story: 6b2ffec42b0a8710745e0c05
 - instagram 2026-12-27T18:30 27 B Story: 6b2ffec46a8dfd2bf75275a3
 - Evening check 26 Dec 20:51: scheduled 4 held Instagram posts for 27 Dec (B 18:00, E 20:30, Story A 08:00, Story B 18:30); nothing still held.
+
+### Scheduled by publish.py (2026-12-27 07:05 EAT)
+- instagram 2026-12-28T07:30 28 A: 6b308e9837f76de5f0c177f0
+- tiktok 2026-12-28T07:30 28 A: 6b308e986a8dfd2bf7857f0f
+- youtube 2026-12-28T07:30 28 A: 6b308e997c55a0d32574b421
+- instagram 2026-12-28T10:00 28 C: 6b308e99c0bef71c690c169a
+- tiktok 2026-12-28T10:00 28 C: 6b308e996a8dfd2bf7857f3b
+- instagram 2026-12-28T13:00 28 D: 6b308e9aeecc05c0d3cd6f40
+- tiktok 2026-12-28T13:00 RETRY sealed-route: 6b308e9a6a8dfd2bf7858204
+- tiktok 2026-12-28T18:00 28 B: 6b308e9b37f76de5f0c17f28
+- tiktok 2026-12-28T20:30 28 E: 6b308e9bc0bef71c690c16a6
+
+### Scheduled this run, Buffer connector (2026-12-28)
+- x 08:00 link 6b308eb27c55a0d32574b9e0; facebook 10:00 link 6b308eb4c0bef71c690c1c7d; x 10:30 A 6b308ebb7c55a0d32574bc83; linkedin 11:00 link 6b308eb508ffecf39ec2ee3f; x 12:00 C 6b308ee008ffecf39ec2f5ab; facebook 13:00 A 6b308ee06a8dfd2bf78595b2; linkedin 13:00 D PDF 6b308ee008ffecf39ec2f5ac; facebook 17:00 C 6b308ee17c55a0d32574c4ff; linkedin 17:00 B 6b308ee137f76de5f0c18738; x 17:00 B 6b308ee27c55a0d32574c502; facebook 20:00 B 6b308ee2c0bef71c690c291f; x 20:00 D 6b308ee3c0bef71c690c2921.
+- Held in held.json (4, Instagram at 10 posts): 28 B Reel 18:00, E 20:30, Story A 08:00, Story B 18:30.
+
+## 2026-12-28 (Mon) set, built in the 27 Dec main run
+- 28 A `posters/2026-12-28_a_wont-run.jpg`: EDUCATIONAL "It cleared customs. It still won't run." (food processing line): metal data plate listing what goes in the purchase order (capacity, voltage/frequency/phase, utilities, English manuals); bottling-line_01. Lane: Italy. Source: importing-food-processing-machinery-from-italy-to-kenya/. QA: pass.
+- Story A `posters/stories/2026-12-28_a_wont-run_story.jpg` (IG sticker: Italy page). QA: pass.
+- 28 A video `posters/videos/2026-12-28_a_wont-run.mp4` (+ _cover.jpg): isukuti; light opening, paper end; 31 s; offset 4400; bottling-line_01, canning-machine_01, dates-conveyor_01. QA: pass.
+- 28 B `posters/2026-12-28_b_factory-closes.jpg`: CTA + SEASONAL "Your factory closes. Your customers don't." (Chinese New Year, 6 Feb 2027): three-field booking bar (supplier's city, cargo size, date needed); ship-bow-portrait_01. Lane: China. Source: chinese-new-year-2027-shipping-china-to-kenya/. QA: fixed (closing line, spacing).
+- Story B `posters/stories/2026-12-28_b_factory-closes_story.jpg` (IG sticker: wa.me). QA: pass.
+- 28 B video `posters/videos/2026-12-28_b_factory-closes.mp4` (+ _cover.jpg): guzheng; dark opening, photo end; 31 s; offset 4400; ship-bow-portrait_01, factory-assembly-line_01, sts-crane-portrait_01, containers-teal-sky_01. QA: pass.
+- 28 C `posters/2026-12-28_c_sealed-sample.jpg`: QUICK TIP "Lentils by the container? Keep a sealed sample": round lentil photo on white, contract list (laboratory, who samples, when, limits); lentils-brown_01. Lane: India. Source: importing-pulses-from-india-to-kenya/. QA: fixed (sealed "bag" to "sample").
+- 28 D CAROUSEL, 6 slides `posters/2026-12-28_d_drill-rig_01..06.jpg`, PDF `posters/docs/2026-12-28_d_drill-rig.pdf`: CHECKLIST "Buying a drilling rig? Settle 4 things first" (machine or vehicle; one line per item; pipe length; air freight for a stopped rig); drill-rig-night_01, crawler-rig_01, drill-rig-pipes_01, air-cargo-hold-view_01. Lane: sector. Source: clearing-agent-for-water-borehole-drilling-companies-kenya/. QA: fixed (rule date on slide 2, cleaner crop on slide 3).
+- 28 E `posters/2026-12-28_e_licence-date.jpg`: DATE TO KNOW "Exporting cashew kernels? Your AFA licence ends on 30 June", renewals by 1 June (2020 regulations); cashew-nuts_01. Lane: exports. Source: exporting-cashew-nuts-from-kenya/. QA: fixed (tag, TikTok title, date in caption).
+- 28 link: mining and quarry operators (inland leg, licence in good standing, temporary import bond). Source: clearing-agent-for-mining-quarry-operators-kenya/. QA: pass.
+- TikTok retry at 13:00, in place of D: `posters/2026-12-20_d_sealed-route.jpg`. Source page re-read, unchanged. QA: fixed (date added to caption).
+- New devices today: metal data plate, three-field booking bar, round product photo, giant date on a white block over the photo.
+
+### Failures (27 Dec main run)
+- No new failed posts. The YouTube 25 Dec failure still listed by plan.py was handled on 26 Dec.
+
+### For the owner (27 Dec 2026)
+- Buffer connector (LinkedIn, Facebook, X): Buffer's new upload tool answers "requires additional permissions". Posts by public image link still work (12 of 12 today), but Buffer's instructions now ask for uploaded files, so links may stop working. Reconnect the connector in Claude settings and allow uploads.
+
+### Summary (main run 2026-12-27 06:51)
+1. Push check: OK ("Everything up-to-date"). 18 of 18 media links answer 200.
+2. Quality gate: 4 single images, a 6-slide carousel with PDF, 2 Stories, 2 videos, 1 retry and captions; one fresh reviewer, 1 fix round, all pass. Passed first time: A, E, both Stories, both videos, slides 1, 4, 5, 6, captions A, B and link. Fixed: B, C, slides 2 and 3, captions C, D, E and the retry. Dropped: none.
+3. Slots for Mon 28 Dec: 21 scheduled (Instagram 3, TikTok 5, YouTube 1, X 5, Facebook 4, LinkedIn 3); 4 Instagram posts held for the 20:51 check. Sun 27 Dec was already full.
+4. New creative: see the devices line. Photos added: 8 (CREDITS.md): drilling rigs, food and drink machinery, pulses.
+5. Failed posts: none new.
+6. Seasonal: B (Chinese New Year).
+7. Empty in the next 2 days: 29 Dec, for the next main run (first Monday trend review; New Year documents reminder still due before 1 Jan).
+8. Owner action: reconnect the Buffer connector with upload permission (above). Not blocking yet.

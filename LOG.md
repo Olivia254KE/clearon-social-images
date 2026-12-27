@@ -821,3 +821,10 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 6. Seasonal: B (Chinese New Year).
 7. Empty in the next 2 days: 29 Dec, for the next main run (first Monday trend review; New Year documents reminder still due before 1 Jan).
 8. Owner action: reconnect the Buffer connector with upload permission (above). Not blocking yet.
+
+### Scheduled by publish.py (2026-12-27 20:52 EAT)
+- instagram 2026-12-28T18:00 28 B: 6b315074cd21efd262aac30f
+- instagram 2026-12-28T20:30 28 E: 6b315074099bea9d0320abaf
+- instagram 2026-12-28T08:00 28 A Story: 6b315075ff2c8162da7a6bb6
+- instagram 2026-12-28T18:30 28 B Story: 6b315075becfa982018fdd8f
+- Evening check 27 Dec: scheduled 4 held Instagram posts for 28 Dec (B, E, Story A, Story B) via API; nothing still held.

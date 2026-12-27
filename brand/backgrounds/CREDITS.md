@@ -184,3 +184,16 @@ All photos: Unsplash License (https://unsplash.com/license): free for commercial
 | solar-rows-desert_01.jpg | Kelly | https://www.pexels.com/photo/solar-panels-in-a-solar-farm-9229392/ | 4627x2600 | Pexels License; rows of solar panels from the air |
 | solar-farm-hills_01.jpg | Quang Nguyen Vinh | https://www.pexels.com/photo/expansive-solar-farm-in-vietnam-s-binh-thuan-province-35105443/ | 3903x2600 | Pexels License; large solar farm and hills; not used yet |
 | lathe-workshop_01.jpg | Artem Beliaikin | https://unsplash.com/photos/lathe-machine-SiA697XF2ds | 3900x2600 | Unsplash License; dark green lathe in a workshop |
+
+## Added 27 Dec 2026 (no people; drilling rigs, food and drink machinery, pulses)
+
+| File | Photographer | Source page | Size | Notes |
+|---|---|---|---|---|
+| drill-rig-night_01.jpg | Jesse Barker | https://unsplash.com/photos/drilling-rig-operating-at-night-with-lights-on-NlylPQr8yq8 | 2600x2600 | Unsplash License; compact drilling rig at night with drill pipes on deck; crop out the pickup and tank on the edges |
+| bottling-line_01.jpg | Pexels user biravencrow | https://www.pexels.com/photo/modern-beverage-bottling-factory-interior-38336747/ | 3464x2600 | Pexels License; stainless steel bottling line from above |
+| canning-machine_01.jpg | Pexels user cottonbro | https://www.pexels.com/photo/stainless-steel-and-black-machine-5532717/ | 2200x3300 | Pexels License; canning machine, plain cans |
+| dates-conveyor_01.jpg | Pexels user nc-farm-bureau-mark | https://www.pexels.com/photo/dates-on-production-line-11679691/ | 3900x2600 | Pexels License; dates on a food processing conveyor |
+| drill-rig-pipes_01.jpg | David Egah | https://www.pexels.com/photo/blue-industrial-drill-rig-in-okoloma-nigeria-34335237/ | 2268x4032 | Pexels License; drill pipes in front of a rig in Nigeria; crop out the pillar on the right |
+| lentils-brown_01.jpg | Pexels user micka-randrianjafisolo | https://www.pexels.com/photo/close-up-of-brown-lentils-background-texture-30204265/ | 3896x2600 | Pexels License; brown lentils |
+| lentils-green_01.jpg | Pexels user msaimakin | https://www.pexels.com/photo/green-lentils-texture-background-36021103/ | 4290x2600 | Pexels License; green lentils; not used yet |
+| crawler-rig_01.jpg | Paul (Pexels) | https://www.pexels.com/photo/heavy-machinery-power-shovel-on-a-site-7910062/ | 3896x2600 | Pexels License; green crawler drilling rig on rocky ground |

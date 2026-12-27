@@ -193,5 +193,33 @@
 "cut",
 "pan"
 ]
+},
+{
+"file": "2026-12-28_a_wont-run.mp4",
+"mood": "isukuti",
+"intro": "light",
+"end": "paper",
+"transitions": [
+"iris",
+"cut",
+"pan",
+"stack",
+"slide",
+"doors"
+]
+},
+{
+"file": "2026-12-28_b_factory-closes.mp4",
+"mood": "guzheng",
+"intro": "dark",
+"end": "photo",
+"transitions": [
+"iris",
+"pan",
+"stack",
+"cut",
+"slide",
+"doors"
+]
 }
 ]

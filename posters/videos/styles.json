@@ -221,5 +221,31 @@
 "slide",
 "doors"
 ]
+},
+{
+"file": "2026-12-29_a_year-2019.mp4",
+"mood": "chakacha",
+"intro": "photo",
+"end": "navy",
+"transitions": [
+"doors",
+"pan",
+"cut",
+"stack",
+"iris"
+]
+},
+{
+"file": "2026-12-29_b_plan-backwards.mp4",
+"mood": "kalimba",
+"intro": "light",
+"end": "paper",
+"transitions": [
+"slide",
+"pan",
+"stack",
+"cut",
+"iris"
+]
 }
 ]

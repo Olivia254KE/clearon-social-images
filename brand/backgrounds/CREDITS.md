@@ -197,3 +197,12 @@ All photos: Unsplash License (https://unsplash.com/license): free for commercial
 | lentils-brown_01.jpg | Pexels user micka-randrianjafisolo | https://www.pexels.com/photo/close-up-of-brown-lentils-background-texture-30204265/ | 3896x2600 | Pexels License; brown lentils |
 | lentils-green_01.jpg | Pexels user msaimakin | https://www.pexels.com/photo/green-lentils-texture-background-36021103/ | 4290x2600 | Pexels License; green lentils; not used yet |
 | crawler-rig_01.jpg | Paul (Pexels) | https://www.pexels.com/photo/heavy-machinery-power-shovel-on-a-site-7910062/ | 3896x2600 | Pexels License; green crawler drilling rig on rocky ground |
+| vehicle-yard-aerial_01.jpg | Luke Miller (Pexels) | https://www.pexels.com/photo/aerial-view-of-vehicle-storage-lot-with-cars-29566897/ | 4622x2600 | Pexels License; rows of new vehicles in a storage lot |
+| vehicles-white-topdown_01.jpg | Tom Fisk | https://www.pexels.com/photo/industry-with-rows-of-modern-prestige-cars-5972217/ | 3966x2600 | Pexels License; white vehicles from above |
+| vehicles-rows-dark_01.jpg | Haewon Oh | https://unsplash.com/photos/4un_Chw2Sa4 | 2600x3192 | Unsplash License; rows of parked cars and vans |
+| hotel-kitchen-steel_01.jpg | Ricardo Gomez Angel | https://unsplash.com/photos/commercial-kitchen-with-stainless-steel-equipment-rO6709B116E | 3672x2600 | Unsplash License; stainless steel commercial kitchen |
+| kitchen-line_01.jpg | Eiliv Aceron | https://unsplash.com/photos/a-kitchen-with-stainless-steel-appliances-Kery0kt_qk0 | 2600x3900 | Unsplash License; restaurant cooking line |
+| hotel-corridor_01.jpg | Alex Naino | https://unsplash.com/photos/d2biItg6JzA | 2600x3466 | Unsplash License; hotel corridor |
+| oven-trays_01.jpg | Ambitious Studio* | Rick Barrett | https://unsplash.com/photos/a-commercial-oven-with-several-trays-of-food-in-it-eNXF-vU-F3w | 2600x3900 | Unsplash License; food trays in a commercial rack |
+| electric-motor-bench_01.jpg | Freek Wolsink | https://www.pexels.com/photo/industrial-motor-on-wooden-surface-in-workshop-34194564/ | 3900x2600 | Pexels License; small electric motor on a bench |
+| conveyor-hall_01.jpg | Pexels user yetkin-agac | https://www.pexels.com/photo/industrial-factory-interior-with-conveyor-belt-34718926/ | 3900x2600 | Pexels License; factory hall with conveyors |

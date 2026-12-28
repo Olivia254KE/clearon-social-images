@@ -2,49 +2,6 @@
 
 Note (2026-11-18 run 1): clearonlogistics.co.ke could not be reached from the session (web fetch blocked), so no article-specific figures were used. Facts below are standard trade definitions only. The Claude Docs content plan connector was not available; fallback article list used.
 
-## Assets made in run 2026-12-13 06:51 (cloud scheduled task; Mon 14 Dec set)
-Push check: OK (main = origin/main; dry-run "Everything up-to-date"). Metricool not used. Claude Docs not read (Week 4 rotation done; lane cycling per CLAUDE.md §5, pages not used in 28 days). No Buffer API keys: queues read and posts sent through the Buffer MCP connectors (plan.py --scheduled; publish.py schedule --via mcp).
-Pages read this run: importing-machinery-from-china-to-kenya, q1-2027-import-planning-checklist-kenya, importing-textiles-from-india-to-kenya, usa-to-kenya-freight-guide-fcl-lcl-air, kenya-single-window-system-explained (also fetched, unused: dubai-to-kenya-freight-guide-fcl-lcl-air, sitemaps).
-Lanes 14 Dec: China machinery/sector (A), any origin (B), India textiles (C), USA (D), origin-neutral planning (E). Link posts: Single Window (compliance/process).
-Photos (none used 7–13 Dec; checked against LOG prose, not only plan.py): warehouse-racks_01 (A, Story A, A video), docs-files_01 (B, Story B, B video), ship-aerial_02 (D slide 1), containers-teal-sky_01 (E). C and D slides 2–6 have no photo. No new photos added (search hosts still unreachable, issue #1).
-- 14 A `posters/2026-12-14_a_machine-incentive.jpg`: EDUCATIONAL "Check the incentive before you order the machine": Manufacture Under Bond can exempt qualifying enterprises from import duty and VAT on plant and machinery, with conditions (selling only a limited share of output locally); eligibility must be confirmed before import; equipment cleared under standard terms generally can't claim the exemption back. Device: "right order" vs "import first, ask later" chip lanes. Source: importing-machinery-from-china-to-kenya/. QA: pass.
-- Story A `posters/stories/2026-12-14_a_machine-incentive_story.jpg` (IG sticker → machinery page UTM instagram 2026-12-14_a). QA: pass.
-- 14 A video `posters/videos/2026-12-14_a_machine-incentive.mp4` (+ _cover.jpg): seed 20261215; wipe_up; ambient; 7 s; 13.6 s; offset 5100; headline "Check incentives first". QA: pass.
-- 14 B `posters/2026-12-14_b_invoice-first_v2.jpg`: CTA "Send us the invoice before you pay the supplier": one large unpaid invoice sheet ("pay after we check") on the docs-files_01 photo with attachment tabs (commercial invoice, packing list, product & supplier's location) + WhatsApp button, any origin. Sources: q1-2027-import-planning-checklist-kenya ("check product rules before you pay"; "our team reviews them and advises on the duties, taxes and any permits required"). QA: fixed (r1: unsourced "proforma is fine" line removed; stacked list rows replaced by the invoice-and-tabs device).
-- Story B `posters/stories/2026-12-14_b_invoice-first_story_v2.jpg` (IG sticker → wa.me; number in image for FB). QA: fixed (r1: logo scrim, rebuilt from B v2).
-- 14 B video `posters/videos/2026-12-14_b_invoice-first_v2.mp4` (+ _cover.jpg): seed 20261216; wipe; piano; 7 s; 13.6 s; offset 5100; headline "Invoice before you pay". QA: fixed (re-rendered from B v2).
-- 14 C `posters/2026-12-14_c_dye-line_v2.jpg`: DID YOU KNOW "A small dye line can hold up a whole fabric shipment": dyes and finishing chemicals may fall under NEMA's separate chemicals process, which needs planning ahead for the annual licence; check them before you order. Device: hang-tag on teal. Source: importing-textiles-from-india-to-kenya/. QA: fixed (r1: packing-list table → hang-tag, cue "before you order"; r2: navy logo tab).
-- 14 D CAROUSEL, 6 slides `posters/2026-12-14_d_usa-file_01..06.jpg`, PDF `posters/docs/2026-12-14_d_usa-file.pdf`: EXAMPLE SCENARIO "Picture this: your order is ready in the USA", a US order file filling one field per slide: price term (ex-works or delivered to the port/airport), who handles US export documents, carton dimensions and weights (guessed measurements can mean the final bill differs from the quote), Kenyan delivery address (clearance and delivery planned together); CTA slide (invoice, packing list with weights and carton sizes, supplier location + delivery address → air/LCL/FCL recommendation and itemised estimate). Source: usa-to-kenya-freight-guide-fcl-lcl-air/. QA: fixed (r1: rebuilt from a "4 questions" format that repeated 9 Dec A, mode question dropped as a repeat of 13 Dec D; r2: navy-on-white highlight bars for contrast, navy logo tab).
-- 14 E `posters/2026-12-14_e_quote-order-day.jpg`: QUOTE CARD "Clearance starts the day you order, not the day the ship docks." (Clearon Logistics); containers-teal-sky_01. QA: pass.
-- Link posts (X, FB, LinkedIn): kenya-single-window-system-explained (KenTrade/TradeNet/iCMS/NESWIS are layers of one system; regulators process permits through TradeNet; one missing agency document can hold the whole clearance chain).
-Device note: new devices today: right-order vs wrong-order chip lanes, invoice sheet with attachment tabs, cargo hang-tag on teal, order file filling one field per slide.
-Note: today's (13 Dec) recap tip 2 says domestic cargo moves to the nominated CFS; the q1-2027 checklist page read today says the CFS nomination directive was suspended and containers are still cleared at the port in Mombasa (as of December 2026). Clearon's own pages disagree; future posts should use the q1-2027 wording.
-
-## Scheduled this run (2026-12-13 06:51)
-Quality gate: 13 images + PDF + 2 Stories + 2 videos/covers + 29 captions; one fresh reviewer agent, 3 rounds. Passed first time: A, Story A, A video, E. Changed: B (+ Story B and video), C, D (+ PDF), captions (B proforma removed, Threads A ask, D rewritten, E ask). Dropped: none.
-Buffer 2:
-- Instagram 14 Dec 07:30 A REEL (6b1e1a464e5641fbcc9d5979); 08:00 Story A (6b1e1a47bee0e9daaebb1ec0); 10:00 C (6b1e1a474e5641fbcc9d597b) → 10/10. Pending until the cap frees (same session): 13:00 D, 18:00 B REEL, 18:30 Story B, 20:30 E.
-- TikTok 14 Dec 07:30 A VIDEO (6b1e1a48cc218f1d9781ec0d); 10:00 C (6b1e1a682efac0defcf5888b); 13:00 D carousel (6b1e1a69cc218f1d9781f01a); 18:00 B VIDEO (6b1e1a6957640054285585bd); 20:30 E (6b1e1a6a57640054285585c0)
-- Threads 14 Dec 07:30 A (6b1e1a8fcc218f1d9781f14e); 10:00 C (6b1e1a8fcc218f1d9781f14f); 18:00 B (6b1e1a90cc218f1d9781f150)
-Buffer:
-- X 14 Dec 08:00 link Single Window (6b1e1a90bee0e9daaebb265e); 10:30 A (6b1e1a9174fb1334092e7039); 12:00 C (6b1e1a9174fb1334092e703b); 17:00 B (6b1e1a925764005428558ddc); 20:00 D slides 1, 2, 3, 6 (6b1e1a9374fb1334092e703d)
-- Facebook 14 Dec 08:00 Story A (6b1e1ab54e5641fbcc9d65fa); 10:00 link (6b1e1ab72efac0defcf5992e); 13:00 A (6b1e1ab72efac0defcf59932); 17:00 C (6b1e1ab8cc218f1d978200d9) → 10/10. Pending: 18:30 Story B, 20:00 B.
-- LinkedIn 14 Dec 11:00 link (6b1e1ab95764005428559d28); 13:00 A (6b1e1ab9bee0e9daaebb3e2f); 17:00 D PDF document (6b1e1ababee0e9daaebb3e31)
-All 23 posts accepted, no errors. Failures: none new (no error posts on either account for 11–14 Dec, checked 07:00).
-- Cap fills: 08:05 IG 14 Dec 13:00 D carousel (6) (6b1e2795cc218f1d97855532), IG 18:00 B REEL (6b1e2796cc218f1d97855536), FB 18:30 Story B (6b1e2796cc218f1d97855625). Today's 07:30 IG Reel and 08:00 IG Story published without error. Pending: IG 18:30 Story B (after 10:00), IG 20:30 E (after 13:00), FB 20:00 B (after 10:00).
-- Cap fills: 10:05 IG 14 Dec 18:30 Story B (sticker wa.me) (6b1e43aa74fb1334093901fe), FB 20:00 B (6b1e43ab74fb1334093901ff). FB 14 Dec complete. IG 20:30 E pending until after 13:00.
-- Cap fill: 13:05 IG 14 Dec 20:30 E (6b1e6df274fb1334094528e4). 14 Dec is now complete on every channel: IG 7 (incl. 2 Stories), TikTok 5, Threads 3, X 5, FB 6 (incl. 2 Stories), LinkedIn 3. All 29 posts accepted. No error posts on either account for 12–14 Dec (checked 13:05).
-
-### Summary (run 2026-12-13 06:51)
-1. Push check: OK (main = origin/main; dry-run "Everything up-to-date"). Assets pushed in 34701e9; all 17 raw URLs returned 200.
-2. Quality gate: 13 images + PDF + 2 Stories + 2 videos/covers + 29 captions; one fresh reviewer agent, 3 rounds. Passed first time: A, Story A, A video, E. Changed: B (unsourced "proforma" line removed; list rows → invoice sheet with attachment tabs) with Story B (logo scrim) and the B video re-made; C (packing-list table → hang-tag on teal; cue "before you order"; navy logo tab); D (rebuilt from a "4 questions" format that repeated 9 Dec A into a US order file; mode question dropped as a repeat of 13 Dec D; contrast fix with white highlight bars; navy logo tab); captions (B, Threads A ask, D rewrite, E ask). Dropped: none.
-3. Slots filled for Mon 14 Dec, all 29 (see "Scheduled this run" and the cap fills). A: machinery incentives, Manufacture Under Bond (China/sector; warehouse-racks_01), IG/TikTok Reel (wipe_up, ambient). B: CTA, send the invoice before you pay (any origin; docs-files_01), Reel (wipe, piano). C: did you know, NEMA dye line (India textiles; no photo, teal). D: 6-slide EXAMPLE scenario carousel, US order file (USA; ship-aerial_02 hook), LinkedIn PDF. E: quote card (containers-teal-sky_01). Link posts: Kenya Single Window.
-4. New creative: right/wrong-order chip lanes, invoice sheet with attachment tabs, cargo hang-tag, order file filling one field per slide, navy logo tab on teal. Photos added: none (search hosts still unreachable, issue #1).
-5. Failed posts: none (no error posts 11–14 Dec on either account).
-6. Seasonal: none today. Next: Christmas/Boxing Day planning reminders from about 18 Dec; Chinese New Year 2027 (6 Feb) "order before the factories close" posts from late December.
-7. Empty in the next 2 days: Tue 15 Dec, all slots, left for the 14 Dec 06:51 run (one day ahead). Mon 14 Dec: none.
-8. Owner action: no new action. Still open: photo search hosts unreachable (issue #1). Content note: Clearon's site is inconsistent on CFS nomination (china-cargo-arrival vs the q1-2027 checklist, which says the directive was suspended); the 13 Dec recap tip 2 used the older wording.
-
 ## Assets made in run 2026-12-14 06:51 (cloud scheduled task; Tue 15 Dec set)
 Push check: OK (main = origin/main; dry-run "Everything up-to-date"). Metricool not used. Claude Docs not read (lane cycling per CLAUDE.md §5). No Buffer API keys: queues read and posts sent through the Buffer MCP connectors (plan.py --scheduled; publish.py schedule --via mcp).
 Pages read this run: importing-ceramic-tiles-from-india-to-kenya, buying-on-alibaba-shipping-to-kenya, exporting-avocados-from-kenya, documents-dubai-suppliers-kenya-imports, canton-fair-2027-kenyan-importers, comesa-eac-preferential-tariffs-kenya (also fetched, unused: demurrage-vs-storage-charges…, sitemaps).
@@ -828,3 +785,32 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 - instagram 2026-12-28T08:00 28 A Story: 6b315075ff2c8162da7a6bb6
 - instagram 2026-12-28T18:30 28 B Story: 6b315075becfa982018fdd8f
 - Evening check 27 Dec: scheduled 4 held Instagram posts for 28 Dec (B, E, Story A, Story B) via API; nothing still held.
+
+## 2026-12-29 (Tue) set, built in the 28 Dec main run
+- 29 A `posters/2026-12-29_a_year-2019.jpg`: EDUCATIONAL + TREND "First registered in 2019: too old from 1 January 2027" (vehicle dealers): giant struck-out year over a vehicle yard; first registered on or after 1 Jan 2020, right-hand drive (KEBS public notice, 24 Nov 2026); vehicle-yard-aerial_01. Lane: worldwide. Source: clearing-agent-for-vehicle-import-kenya/ + the notice as quoted by Kenyans.co.ke and Pulse. QA: pass.
+- Story A `posters/stories/2026-12-29_a_year-2019_story.jpg` (IG sticker: vehicle page). QA: pass.
+- 29 A video `posters/videos/2026-12-29_a_year-2019.mp4` (+ _cover.jpg): chakacha; photo opening, navy end; 25 s; offset 4300; vehicles-rows-dark_01, vehicles-white-topdown_01, vehicle-yard-aerial_01. QA: pass.
+- 29 B `posters/2026-12-29_b_plan-backwards.jpg`: CTA "Opening a hotel? We plan backwards.": reverse ladder from opening day to the equipment list; one missing oven or cold room can delay revenue for weeks; kitchen-line_01. Lane: worldwide project cargo. Source: clearing-agent-for-hotel-restaurant-equipment-kenya/. QA: pass (X text tightened).
+- Story B `posters/stories/2026-12-29_b_plan-backwards_story.jpg` (IG sticker: wa.me). QA: fixed (CTA line break, icon).
+- 29 B video `posters/videos/2026-12-29_b_plan-backwards.mp4` (+ _cover.jpg): kalimba; light opening, paper end; 27 s; offset 4500; hotel-corridor_01, kitchen-line_01, oven-trays_01, hotel-kitchen-steel_01. QA: fixed (scene 3: larger words, thin strike line).
+- 29 C `posters/2026-12-29_c_three-days.jpg`: QUICK TIP + SEASONAL "3 working days left this year": week strip 28 Dec to 3 Jan, three things to close by Thursday; docs-files_01. Lane: neutral. No source page (calendar). QA: fixed (captions only).
+- 29 D CAROUSEL, 6 slides `posters/2026-12-29_d_motors_01..06.jpg`, PDF `posters/docs/2026-12-29_d_motors.pdf`: EXAMPLE SCENARIO "200 motors from India. Can you sell them?" (EPRA registers per model; test report; register before the balance; CoC, 5% penalty, energy label); electric-motor-bench_01, machine-shop_01, cranes-row-quay_01, conveyor-hall_01. Lane: India. Source: importing-electric-motors-from-india-to-kenya/. QA: fixed (hook promise, icon size, wording).
+- 29 E `posters/2026-12-29_e_bond-not-insurance.jpg`: MYTH VS FACT "Your transit bond is not insurance": bond promises KRA the goods leave or the duty is paid; insure goods separately; container-trailer-sky_01. Lane: transit. Source: transit-bond-in-kenya/. QA: pass.
+- 29 link: industrial machinery (mistakes are made before shipping; one file: invoice, packing list, datasheets, certification route). Source: clearing-agent-for-industrial-machinery-kenya/. QA: fixed (wording closer to the page).
+- TikTok retry at 13:00, in place of D: `posters/2026-12-21_d_mango-papers_01..05.jpg` + new `_06_v2.jpg` (navy instead of teal). Source page re-read, unchanged. QA: fixed (badge position).
+- New devices today: giant struck-out year, reverse ladder, week strip with the last working days, order table with model count.
+
+### Trend review 2026-12-28 (first Monday review, 9 searches)
+- CHOSEN, Tue 29 Dec A: KEBS cut-off for used vehicles from 1 Jan 2027 (first registered 1 Jan 2020 or later, right-hand drive). Notice of 24 Nov 2026, quoted word for word by Kenyans.co.ke and Pulse; Capital FM agrees. kebs.org did not serve the original.
+- CHOSEN, for Fri 1 or Sat 2 Jan: KRA consolidated cargo. Consolidators, agents and importers must declare each importer's name, PIN, ID number, phone, item description and value; in force since 13 Sep 2026; aim: e-invoices, so VAT-registered importers can claim input VAT. Original read: kra.go.ke public notice 2406, 28 Oct 2026. Page: lcl-shipping-china-to-kenya or clearing-agent-for-commercial-stock-importers-kenya. Re-open the notice in that run (also 2411, excluded items).
+- CHOSEN, for Sun 3 Jan (B or a card) or the next free export slot: China's zero tariff for 53 African countries, since 1 May 2026; page china-zero-tariff-kenyan-exports. Verify against the page and an official notice in that run; no export growth figures.
+- Weekly long-form: Thu 31 Dec B is already fixed (narrated film), so no trend topic there this week.
+- REJECTED: GS1 codes on imported medicines from 1 Jan 2027 (one outlet reports a High Court order suspending the notices, next mention 27 Jan 2027). KRA December auctions (dates conflict; few days left). Red Sea/Suez return (no line notice for Mombasa). Port congestion and Lamu container incident (conflicting figures; blame and accident). Northern Corridor charter 2027-2032 (nothing to act on yet).
+- Possibly out of date: importing-used-car-kenya and clearing-used-vehicles-in-kenya-complete-2026-guide say the cut-off is 1 January 2019 / a 2019 model. True for 2026, wrong from 1 January 2027.
+
+### Failures (28 Dec main run)
+- No new failed posts.
+
+### For the owner (28 Dec 2026)
+- Website: from 1 January 2027 update two pages, importing-used-car-kenya and clearing-used-vehicles-in-kenya-complete-2026-guide-…, to the new cut-off: first registered on or after 1 January 2020.
+- Still open: reconnect the Buffer connector with upload permission (issue #3).

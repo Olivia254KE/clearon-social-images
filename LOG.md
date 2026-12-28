@@ -840,3 +840,10 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 7. Empty in the next 2 days: 30 Dec, for the next main run, which also schedules the narrated film for 31 Dec (docs/ready/long/captions.json).
 8. Owner action: update two website pages before 1 January (above; GitHub issue). Issue #3 still open.
 9. Follower counts: in the run's final message only.
+
+### Scheduled by publish.py (2026-12-28 20:52 EAT)
+- instagram 2026-12-29T18:00 29 B: 6b32a1c261da62bb5d1f9f79
+- instagram 2026-12-29T20:30 29 E: 6b32a1c3308dc3a0c634b389
+- instagram 2026-12-29T08:00 29 A Story: 6b32a1c39efd29bb47293ef4
+- instagram 2026-12-29T18:30 29 B Story: 6b32a1c5342c77b88140bc25
+- Evening check 28 Dec: scheduled 4 held Instagram posts for 29 Dec (B 18:00, E 20:30, Story A 08:00, Story B 18:30); nothing still held.

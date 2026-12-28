@@ -66,7 +66,7 @@ How to do it (set up 23 Dec from that request):
   Title: Sanitary ware from China: the inspector seals the container
   Text: Did you know? Under PVoC Route A, containerised cargo from China must be sealed by the PVoC contractor, with the seal and container numbers on the certificate.
   Closing: Ask your supplier which PVoC route they use before you pay, and send us their answer on WhatsApp. Hashtags: #ChinaToKenya #SanitaryWare #PVoC #KEBS
-- [ ] Tue 29 Dec, 13:00 D: `posters/2026-12-21_d_mango-papers_01..06.jpg (6 slides)`. Source: exporting-mangoes-from-kenya/
+- [x] (28 Dec 2026: scheduled for 29 Dec 13:00, slide 06 remade on navy as _v2) Tue 29 Dec, 13:00 D: `posters/2026-12-21_d_mango-papers_01..06.jpg (6 slides)`. Source: exporting-mangoes-from-kenya/
   FIX FIRST: slide 06 has a teal background; remake it on navy as `_v2`.
   Title: Picture this: an EU buyer wants your mangoes. Four papers come first
   Text: Picture this: an EU buyer wants your mangoes. Four papers come first: AFA export licence, KEPHIS registration, a phytosanitary certificate with the EU fruit-fly statement, and an AFA export certificate per consignment.

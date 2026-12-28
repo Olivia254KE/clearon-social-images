@@ -814,3 +814,29 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 ### For the owner (28 Dec 2026)
 - Website: from 1 January 2027 update two pages, importing-used-car-kenya and clearing-used-vehicles-in-kenya-complete-2026-guide-…, to the new cut-off: first registered on or after 1 January 2020.
 - Still open: reconnect the Buffer connector with upload permission (issue #3).
+
+### Scheduled by publish.py (2026-12-28 07:11 EAT)
+- instagram 2026-12-29T07:30 29 A: 6b31e181ff2c8162dab1a932
+- tiktok 2026-12-29T07:30 29 A: 6b31e182cd21efd262e2b49e
+- youtube 2026-12-29T07:30 29 A: 6b31e18265381f754b84dc0b
+- instagram 2026-12-29T10:00 29 C: 6b31e18331208f43e1d6823c
+- tiktok 2026-12-29T10:00 29 C: 6b31e18331208f43e1d6823d
+- instagram 2026-12-29T13:00 29 D: 6b31e184463a1e3678b3f19c
+- tiktok 2026-12-29T13:00 RETRY mango-papers: 6b31e18431208f43e1d6823f
+- tiktok 2026-12-29T18:00 29 B: 6b31e18531208f43e1d68241
+- tiktok 2026-12-29T20:30 29 E: 6b31e185d04507edc8c23a21
+
+### Scheduled this run, Buffer connector (2026-12-29)
+- x 08:00 link 6b31e1b731208f43e1d68fd6; facebook 10:00 link 6b31e1b8ff2c8162dab1beb6; x 10:30 A 6b31e1b9ff2c8162dab1beb9; linkedin 11:00 link 6b31e1ba65381f754b84f33b; x 12:00 C 6b31e1bbcd21efd262e2c802; facebook 13:00 A 6b31e1bb7b4f623d92c1507a; linkedin 13:00 D PDF 6b31e1bbd04507edc8c24886; facebook 17:00 C 6b31e1bcff2c8162dab1c16c; linkedin 17:00 B 6b31e1bccd21efd262e2cb6a; x 17:00 B 6b31e1bd7b4f623d92c1507e; facebook 20:00 B 6b31e1be65381f754b84f34e; x 20:00 D 6b31e1bed04507edc8c24b99.
+- Held in held.json (4, Instagram at 10 posts): 29 B Reel 18:00, E 20:30, Story A 08:00, Story B 18:30.
+
+### Summary (main run 2026-12-28 06:51)
+1. Push check: OK ("Everything up-to-date"). 23 of 23 media links answer 200.
+2. Quality gate: 4 single images, a 6-slide carousel with PDF, 2 Stories, 2 videos, 1 retry slide and captions; one fresh reviewer, 1 fix round, all pass. Passed first time: A (still, Story, video, captions), B still, E. Fixed: Story B, video B, carousel D, mango slide 6, captions C, D and link. Dropped: none.
+3. Slots for Tue 29 Dec: 21 scheduled (Instagram 3, TikTok 5, YouTube 1, X 5, Facebook 4, LinkedIn 3); 4 Instagram posts held for the 20:51 check. Mon 28 Dec was already full.
+4. New creative: see the devices line. Photos added: 9 (CREDITS.md): vehicle yards, hotel and commercial kitchens, electric motor, conveyor hall.
+5. Failed posts: none new.
+6. Seasonal: C (New Year: papers and payments before the long weekend).
+7. Empty in the next 2 days: 30 Dec, for the next main run, which also schedules the narrated film for 31 Dec (docs/ready/long/captions.json).
+8. Owner action: update two website pages before 1 January (above; GitHub issue). Issue #3 still open.
+9. Follower counts: in the run's final message only.

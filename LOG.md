@@ -862,3 +862,11 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 6. Seasonal: none. New Year greeting card due on 1 Jan.
 7. Empty in the next 2 days: YouTube 30 Dec until the evening check; 31 Dec, for the next main run, which also schedules the narrated film (docs/ready/long/captions.json; it takes that day's YouTube slot).
 8. Owner action: issues #4 and #3 (above).
+
+### Scheduled by publish.py (2026-12-29 20:52 EAT)
+- youtube 2026-12-30T07:30 30 A: ERROR Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan.
+- instagram 2026-12-30T18:00 30 B: 6b33f347816c717eb739a1b0
+- instagram 2026-12-30T20:30 30 E: 6b33f347929979eff75c6fdc
+- instagram 2026-12-30T08:00 30 A Story: 6b33f3482a68e87cc671adf8
+- instagram 2026-12-30T18:30 30 B Story: 6b33f349816c717eb739a1b7
+- Evening check 29 Dec: scheduled 4/5 held (IG 18:00 B, 20:30 E, Stories A and B); YouTube 30 Dec A rejected: Buffer says automatic YouTube publishing is not available on the Free plan. Not rescheduled; held.json removed. Owner action needed.

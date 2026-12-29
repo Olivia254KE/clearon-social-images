@@ -247,5 +247,31 @@
 "cut",
 "iris"
 ]
+},
+{
+"file": "2026-12-30_b_parked-truck.mp4",
+"mood": "acoustic",
+"intro": "photo",
+"end": "navy",
+"transitions": [
+"slide",
+"doors",
+"pan",
+"iris",
+"stack"
+]
+},
+{
+"file": "2026-12-30_a_look-alike.mp4",
+"mood": "benga",
+"intro": "dark",
+"end": "photo",
+"transitions": [
+"cut",
+"stack",
+"doors",
+"pan",
+"iris"
+]
 }
 ]

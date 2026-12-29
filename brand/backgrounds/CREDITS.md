@@ -206,3 +206,18 @@ All photos: Unsplash License (https://unsplash.com/license): free for commercial
 | oven-trays_01.jpg | Ambitious Studio* | Rick Barrett | https://unsplash.com/photos/a-commercial-oven-with-several-trays-of-food-in-it-eNXF-vU-F3w | 2600x3900 | Unsplash License; food trays in a commercial rack |
 | electric-motor-bench_01.jpg | Freek Wolsink | https://www.pexels.com/photo/industrial-motor-on-wooden-surface-in-workshop-34194564/ | 3900x2600 | Pexels License; small electric motor on a bench |
 | conveyor-hall_01.jpg | Pexels user yetkin-agac | https://www.pexels.com/photo/industrial-factory-interior-with-conveyor-belt-34718926/ | 3900x2600 | Pexels License; factory hall with conveyors |
+
+## Added 29 Dec 2026 (no people; scaffolding, trucks, cold chain, greenhouses, weathered container)
+
+| File | Photographer | Source | Size | Licence and notes |
+|---|---|---|---|---|
+| scaffold-coupler_01.jpg | Anthony Gomez | https://unsplash.com/photos/HrubYvki4YY | 3600x2400 | Unsplash License; scaffold joint, blue sky |
+| scaffold-rosette_01.jpg | Milo Deckert | https://www.pexels.com/photo/close-up-of-a-steel-construction-16917192/ | 1600x2400 | Pexels License; scaffold joint, pale sky |
+| scaffold-facade_01.jpg | Michaela St | https://www.pexels.com/photo/scaffolding-at-building-22857379/ | 1600x2400 | Pexels License; large scaffold |
+| trucks-rows-topdown_01.jpg | Tom Fisk | https://www.pexels.com/photo/aerial-photography-of-parked-trucks-3245123/ | 3607x2400 | Pexels License; new truck chassis from above |
+| reefer-trailers_01.jpg | Pexels user themrjaxon | https://www.pexels.com/photo/view-of-parked-trucks-27099094/ | 3600x2400 | Pexels License; a faded haulier name is at the right: use only the Thermo King units (x 1800-2590) |
+| greenhouse-bags_01.jpg | Anna Tarazevich | https://www.pexels.com/photo/green-plants-in-a-greenhouse-7299928/ | 3500x2333 | Pexels License; grow bags with drip lines |
+| greenhouse-rows_01.jpg | Rajeeb Roy | https://www.pexels.com/photo/vast-greenhouse-with-rows-of-cultivated-plants-38552003/ | 3600x2400 | Pexels License; tunnel greenhouse |
+| greenhouses-aerial_01.jpg | Pexels user tranthangnhat | https://www.pexels.com/photo/greenhouses-in-israel-17606801/ | 3600x2400 | Pexels License; greenhouses from the air |
+| drip-bags_01.jpg | Anna Tarazevich | https://www.pexels.com/photo/potted-plants-with-water-reticulation-7299933/ | 1600x2400 | Pexels License; coco peat grow bags |
+| container-moody-sky_01.jpg | Justus Menke | https://www.pexels.com/photo/brown-steel-cargo-container-under-blue-sky-5213978/ | 1600x2400 | Pexels License; weathered container |

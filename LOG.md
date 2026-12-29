@@ -814,3 +814,51 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 - instagram 2026-12-29T08:00 29 A Story: 6b32a1c39efd29bb47293ef4
 - instagram 2026-12-29T18:30 29 B Story: 6b32a1c5342c77b88140bc25
 - Evening check 28 Dec: scheduled 4 held Instagram posts for 29 Dec (B 18:00, E 20:30, Story A 08:00, Story B 18:30); nothing still held.
+
+### Scheduled by publish.py (2026-12-29 07:08 EAT)
+- instagram 2026-12-30T07:30 30 A: 6b33323d2e0f5d2fa0519056
+- tiktok 2026-12-30T07:30 30 A: 6b33323e7ea0379e2213d35e
+- youtube 2026-12-30T07:30 30 A: ERROR You have already scheduled the maximum number of posts YouTube allows in a day (0). Please consider scheduling this post for another day.
+- instagram 2026-12-30T10:00 30 C: 6b33323f5a6ad1030a1d893a
+- tiktok 2026-12-30T10:00 30 C: 6b33323f7ea0379e2213d37e
+- instagram 2026-12-30T13:00 30 D: 6b3332405a6ad1030a1d8946
+- tiktok 2026-12-30T13:00 30 D: 6b3332407cf40506c873e7e4
+- tiktok 2026-12-30T18:00 30 B: 6b3332417cf40506c873e7e6
+- tiktok 2026-12-30T20:30 RETRY perfume-kebs-ppb: 6b33324213c76ae062191075
+
+### Scheduled this run, Buffer connector (2026-12-30)
+- x 08:00 link 6b33324928d8733306e08eff; facebook 10:00 link 6b33327c7ea0379e2213e09c; x 10:30 A 6b33324a7cf40506c873ea39; linkedin 11:00 link 6b33327d7ea0379e2213e09f; x 12:00 C 6b33327e4d86a6890eb687eb; facebook 13:00 A 6b33327e2e0f5d2fa0519b26; linkedin 13:00 D PDF 6b33327f5a6ad1030a1d9e8b; facebook 17:00 C 6b33327ff01cea63a0d15112; linkedin 17:00 B 6b3332805a6ad1030a1d9e8d; x 17:00 B 6b33328313c76ae0621927d2; facebook 20:00 B 6b3332834d86a6890eb688df; x 20:00 D 6b3332844d86a6890eb688e2.
+- Held in held.json (5): Instagram at 10 posts: 30 B Reel 18:00, E 20:30, Story A 08:00, Story B 18:30. YouTube 30 A 07:30: refused by Buffer (see Failures), one retry at the evening check.
+
+## 2026-12-30 (Wed) set, built in the 29 Dec main run
+- 30 A `posters/2026-12-30_a_look-alike.jpg`: EDUCATIONAL "They look alike. They may not lock." (scaffolding, contractors): two joint photos split by a question mark; parts from two factories may not fit, send a sample or a dimensioned drawing; scaffold-coupler_01, scaffold-rosette_01. Lane: China. Source: importing-scaffolding-from-china-to-kenya/. QA: pass.
+- Story A `posters/stories/2026-12-30_a_look-alike_story.jpg` (IG sticker: scaffolding page). QA: fixed (photo re-cropped behind the logo).
+- 30 A video `posters/videos/2026-12-30_a_look-alike.mp4` (+ _cover.jpg): benga; dark opening, photo end; 25 s; offset 4300; scaffold-rosette_01, scaffold-coupler_01, scaffold-facade_01. QA: fixed (joint visible, load-test line boxed).
+- 30 B `posters/2026-12-30_b_parked-truck.jpg`: CTA "A parked truck earns nothing." (fleet owners): urgent part usually flies, planned restock by sea typically cheaper; send part number, brand, vehicle; trucks-rows-topdown_01. Lane: worldwide. Source: clearing-agent-for-fleet-owners-transporters-kenya/. QA: fixed (new layout, the first repeated the 29 Dec B).
+- Story B `posters/stories/2026-12-30_b_parked-truck_story.jpg` (IG sticker: wa.me). QA: fixed (rebuilt from the new still).
+- 30 B video `posters/videos/2026-12-30_b_parked-truck.mp4` (+ _cover.jpg): acoustic; photo opening, navy end; 25 s; offset 4300; trucks-rows-topdown_01, plane-klm-runway_01, ship-aerial_01. QA: pass.
+- 30 C `posters/2026-12-30_c_gas-quota.jpg`: DEADLINE "Your refrigerant quota is in CO2, not kilos": apply to NEMA by 15 Jan 2027; 10,000 kg R-32 = 6,750 t CO2e, R-404A = 39,220 t; reefer-trailers_01. Lane: compliance, cold chain. Source: hfc-refrigerant-import-quota-kenya/ + NEMA notice of 9 Dec 2026 as reported by Kenyans.co.ke and Dawan Africa. QA: pass.
+- 30 D CAROUSEL, 7 slides `posters/2026-12-30_d_greenhouse-line_01..07.jpg`, PDF `posters/docs/2026-12-30_d_greenhouse-line.pdf`: SPOT THE MISTAKE (example) "Greenhouse kit, complete, 1 lot": film and nets, pipes and drip lines, pumps, seedlings and coco peat each need their own line; greenhouses-aerial_01, greenhouse-rows_01, greenhouse-bags_01, water-pumps_01, drip-bags_01. Lane: China, agribusiness. Source: clearing-agent-for-greenhouse-irrigation-suppliers-kenya/. QA: fixed ("at least 4", KEPHIS wording).
+- 30 E `posters/2026-12-30_e_first-24.jpg`: CHECKLIST "Damaged container? The first 24 hours matter most": tell insurer and carriers, photograph, note on the delivery receipt; 30-day document clause in the caption; container-moody-sky_01. Lane: neutral. Source: marine-cargo-insurance-claims-kenya/. QA: pass.
+- 30 link: Dubai to Rwanda through Mombasa: true origin on every paper, UAE export declaration, delivery town. Source: shipping-from-dubai-to-rwanda-via-mombasa/. QA: pass.
+- TikTok retry at 20:30, in place of E: `posters/2026-12-19_e_perfume-kebs-ppb_v2.jpg` (blue block instead of teal). Source page re-read, unchanged. QA: fixed.
+- New devices today: split photo with a question mark, two proportional bars with a deadline block, one-line example invoice, two white tags on an aerial photo, giant 24. Don't use the "1 lot" invoice mistake again soon (also 10 and 19 Dec).
+- Not used: scaffolding duty (35% or US$350 a tonne): same rule as the 26 Dec bolts post. Product topics left for later: supermarket fit-out, Dubai laptops, timber, leather exports.
+
+### Failures (29 Dec main run)
+- youtube 2026-12-30 07:30, video 30 A: refused when scheduling, "You have already scheduled the maximum number of posts YouTube allows in a day (0)". On 23-28 Dec the message named a limit of 1. The channel is connected and not locked. Not a file or caption problem. Saved in held.json: the 29 Dec evening check tries it once more; if it is refused again, leave the slot empty and do not retry. Also check then that today's 07:30 Short (6b31e18265381f754b84dc0b) went out.
+- No new failed posts on the other channels.
+
+### For the owner (29 Dec 2026)
+- Still open, due before 1 January: the used-vehicle cut-off on two website pages (issue #4).
+- Still open: reconnect the Buffer connector with upload permission (issue #3). Posting by image link still works (12 of 12 today).
+
+### Summary (main run 2026-12-29 06:51)
+1. Push check: OK ("Everything up-to-date"). 19 of 19 media links answer 200.
+2. Quality gate: 4 single images, a 7-slide carousel with PDF, 2 Stories, 2 videos, 1 retry image and captions; one fresh reviewer, 1 fix round, all pass. Passed first time: A still, B video, C, E, slides 2, 3, 4, 6, 7, captions B, C, E, link and retry. Fixed: both Stories, video A, B still, slides 1 and 5, retry image, captions A and D. Dropped: none.
+3. Slots for Wed 30 Dec: 20 scheduled (Instagram 3, TikTok 5, X 5, Facebook 4, LinkedIn 3); 4 Instagram posts and the YouTube Short held for the 20:51 check. Tue 29 Dec was already full.
+4. New creative: see the devices line. Photos added: 10 (CREDITS.md): scaffolding, trucks, refrigerated trailers, greenhouses, weathered container.
+5. Failed posts: YouTube only (above).
+6. Seasonal: none. New Year greeting card due on 1 Jan.
+7. Empty in the next 2 days: YouTube 30 Dec until the evening check; 31 Dec, for the next main run, which also schedules the narrated film (docs/ready/long/captions.json; it takes that day's YouTube slot).
+8. Owner action: issues #4 and #3 (above).

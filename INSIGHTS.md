@@ -71,7 +71,7 @@ How to do it (set up 23 Dec from that request):
   Title: Picture this: an EU buyer wants your mangoes. Four papers come first
   Text: Picture this: an EU buyer wants your mangoes. Four papers come first: AFA export licence, KEPHIS registration, a phytosanitary certificate with the EU fruit-fly statement, and an AFA export certificate per consignment.
   Closing: Save this list for your next export order. Hashtags: #KenyaExports #Mangoes #Horticulture #KEPHIS
-- [ ] Wed 30 Dec, 20:30 E: `posters/2026-12-19_e_perfume-kebs-ppb.jpg`. Source: importing-perfumes-from-dubai-to-kenya/
+- [x] (29 Dec 2026: scheduled for 30 Dec 20:30, block B remade in blue as _v2) Wed 30 Dec, 20:30 E: `posters/2026-12-19_e_perfume-kebs-ppb.jpg`. Source: importing-perfumes-from-dubai-to-kenya/
   Title: Perfume stock from Dubai: KEBS or PPB?
   Text: Perfume from Dubai: KEBS or PPB? 🧴 Plain fragrances sit on the cosmetic side (KEBS). Medicinal claims or active ingredients can cross into Pharmacy and Poisons Board territory. Read every box.
   Closing: Not sure which side your stock falls on? Send us the product list on WhatsApp. Hashtags: #DubaiToKenya #Perfume #ClearonLogistics

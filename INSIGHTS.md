@@ -75,7 +75,7 @@ How to do it (set up 23 Dec from that request):
   Title: Perfume stock from Dubai: KEBS or PPB?
   Text: Perfume from Dubai: KEBS or PPB? 🧴 Plain fragrances sit on the cosmetic side (KEBS). Medicinal claims or active ingredients can cross into Pharmacy and Poisons Board territory. Read every box.
   Closing: Not sure which side your stock falls on? Send us the product list on WhatsApp. Hashtags: #DubaiToKenya #Perfume #ClearonLogistics
-- [ ] Thu 31 Dec, 10:00 C: `posters/2026-12-20_c_bag-ban.jpg`. Source: importing-packaging-materials-from-india-to-kenya/
+- [x] (30 Dec 2026: scheduled for 31 Dec 10:00) Thu 31 Dec, 10:00 C: `posters/2026-12-20_c_bag-ban.jpg`. Source: importing-packaging-materials-from-india-to-kenya/
   Title: Packaging from India? Check every plastic bag before you order
   Text: Packaging from India? Plastic carrier bags, and flat bags for household and commercial packaging, have been banned in Kenya since 28 August 2017. Check every bag first.
   Closing: Send this to whoever orders your packaging. Hashtags: #IndiaToKenya #Packaging #NEMA #KenyaImports
@@ -140,7 +140,7 @@ How to do it (set up 23 Dec from that request):
 - Owner approved the narrated format after a sample: likes the output and the transitions, wants it improved each time, checked for
   facts (documents above all; name the export declaration) and posted on YouTube, TikTok, Facebook, Instagram and LinkedIn.
   Every second Thursday from 31 Dec 2026, each based on the content of one Clearon article (CLAUDE.md section 7).
-- **31 Dec 2026 B is NOT scheduled yet** (corrected 24 Dec: an earlier note said it was, but only the scripts existed). Its captions are in
+- **31 Dec 2026 B was scheduled on 30 Dec (LinkedIn, Facebook, TikTok; Instagram held for the evening check; YouTube refused).** Earlier note: 31 Dec 2026 B is NOT scheduled yet (corrected 24 Dec: an earlier note said it was, but only the scripts existed). Its captions are in
   docs/ready/long/captions.json under "2026-12-31"; both videos were made, reviewed (pass) and pushed on 24 Dec. The 30 Dec main run
   schedules it: copy that entry into masters.json (chapters and `video_offset` are already in it), make the still for X at 17:00 and the Instagram Story
   at 18:30 (topic "8 papers to ship a container to Kenya"), and re-check the facts. If a video is missing, render it from the two scripts.

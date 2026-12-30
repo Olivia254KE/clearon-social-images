@@ -825,3 +825,52 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 - instagram 2026-12-30T08:00 30 A Story: 6b33f3482a68e87cc671adf8
 - instagram 2026-12-30T18:30 30 B Story: 6b33f349816c717eb739a1b7
 - Evening check 29 Dec: scheduled 4/5 held (IG 18:00 B, 20:30 E, Stories A and B); YouTube 30 Dec A rejected: Buffer says automatic YouTube publishing is not available on the Free plan. Not rescheduled; held.json removed. Owner action needed.
+
+### Scheduled by publish.py (2026-12-30 07:09 EAT)
+- instagram 2026-12-31T07:30 31 A: 6b3483e883506ddadd13b09b
+- tiktok 2026-12-31T07:30 31 A: 6b3483e8816c717eb774da3f
+- youtube 2026-12-31T07:30 31 B: ERROR Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan.
+- instagram 2026-12-31T10:00 31 C: 6b3483e9929979eff7979f1a
+- tiktok 2026-12-31T10:00 RETRY bag-ban: 6b3483e9ee76f8b08e4a972c
+- instagram 2026-12-31T13:00 31 D: 6b3483ea83506ddadd13b0a3
+- tiktok 2026-12-31T13:00 31 D: 6b3483eb929979eff7979f1f
+- tiktok 2026-12-31T18:00 31 B: 6b3483ec83506ddadd13b0a7
+- tiktok 2026-12-31T20:30 31 E: 6b3483ec131484acae507e3f
+
+### Scheduled this run, Buffer connector (2026-12-31)
+- x 08:00 link 6b3483fb57756705bf956a00; facebook 10:00 link 6b3483fe2a68e87cc6ac452c; x 10:30 A 6b3483ff816c717eb774dcf9; linkedin 11:00 link 6b3483ff2a68e87cc6ac4530; x 12:00 C 6b34842583506ddadd13c621; facebook 13:00 A 6b348426131484acae508de3; linkedin 13:00 D PDF 6b348426ee76f8b08e4aa7ba; facebook 17:00 C 6b3484262a68e87cc6ac55af; linkedin 17:00 B film 6b348427816c717eb774f289; x 17:00 B 6b348428ee76f8b08e4aa7be; facebook 20:00 B film 6b348428f825697b2294669f; x 20:00 D 6b34842957756705bf957933.
+- Held in held.json (4): Instagram at 10 posts: 31 B Reel 18:00, E 20:30, Story A 08:00, Story B 18:30.
+
+## 2026-12-31 (Thu) set, built in the 30 Dec main run
+- 31 A `posters/2026-12-31_a_shelf-life.jpg`: EDUCATIONAL "In date. Still too old?" (food and drinks distributors): more than 75% of shelf life must remain on the expected landing date (Dec 2026); 12-month product, over 9 months; cans-topdown_01. Lane: neutral. Source: clearing-agent-for-fmcg-distributors-kenya/. QA: pass.
+- Story A `posters/stories/2026-12-31_a_shelf-life_story.jpg` (IG sticker: distributor page). QA: fixed (date added to the rule).
+- 31 A video `posters/videos/2026-12-31_a_shelf-life.mp4` (+ _cover.jpg): house; light opening, paper end; 25 s; offset 4300; cans-topdown_01, cans-stacked_01, warehouse-pallet-aisle_01, warehouse-carton-aisle_01. QA: pass (date added to the 75% scene).
+- 31 B narrated film and vertical cut (made 24 Dec, see that entry): facts re-read on the Clearon pages 30 Dec, unchanged; 5-year audit line also on kra-post-clearance-audit/. QA: pass.
+- 31 B still `posters/2026-12-31_b_eight-papers.jpg` (X): "8 papers. Miss one, get stuck." numbered 2x4 list over cranes-sky_01. Source: what-happens-after-your-cargo-arrives-at-mombasa-port-a-step-by-step-guide-for-importers/. QA: pass.
+- Story B `posters/stories/2026-12-31_b_eight-papers_story.jpg` (IG sticker: wa.me). QA: pass.
+- 31 C `posters/2026-12-31_c_china-zero.jpg`: EXPORT "Duty-free into China? Yes, but not automatic.": 0% from 1 May 2026 to 30 April 2028; origin rules, prescribed certificate, buyer claims it; avocados-tree_01. Lane: exports. Source: china-zero-tariff-kenyan-exports/; dates confirmed by Thomson Reuters and allAfrica. QA: pass.
+- 31 D CAROUSEL, 7 slides `posters/2026-12-31_d_flooring-core_01..07.jpg`, PDF `posters/docs/2026-12-31_d_flooring-core.pdf`: COMPARISON "Same oak look. Different tax.": SPC/vinyl plastic, laminate wood fibre, multilayer wood, carpet textile; no rates shown; floor-herringbone-hall_01, floor-planks-grey_01, floor-planks-light_01, floor-oak-grey_01, office-carpet-tiles_01. Lane: China. Source: importing-flooring-from-china-to-kenya/. QA: fixed (slide 7 photo with brand labels replaced).
+- 31 E `posters/2026-12-31_e_weigh-it.jpg`: QUICK TIP "Weigh the tarpaulin before you pay": 24 m2 x 200 GSM = 4.8 kg before eyelets and rope; truck-tarpaulin-india_01. Lane: India. Source: importing-tarpaulins-from-india-to-kenya/. QA: fixed (photo crop, spacing).
+- 31 link: supermarket fit-out: shelves, fridges and scales follow different rules; ship in build order. Source: clearing-agent-for-supermarket-retail-equipment-kenya/. QA: pass.
+- TikTok retry at 10:00, in place of C: `posters/2026-12-20_c_bag-ban.jpg`. Source page re-read, unchanged. QA: pass.
+- New devices today: shelf-life bar, round fruit sticker on a photo, weight sum in three tiles, "Made of" plates, numbered 2x4 list.
+- Not used: wire mesh duty from China (rate not checked in the Gazette), leather exports (policy debate), laundry equipment. Free for later.
+
+### Failures (30 Dec main run)
+- youtube 2026-12-31 07:30, film 31 B: refused, "Automatic publishing to YouTube is not available on the Free plan right now". Same answer as the 29 Dec evening check. Not held and not retried. The 29 Dec Short (6b31e18265381f754b84dc0b) also failed ("over this channel's daily posting limit"), so nothing has gone out on YouTube since 28 Dec. Evening check: leave YouTube empty.
+- No new failed posts on X, Facebook or LinkedIn.
+
+### For the owner (30 Dec 2026)
+- New: YouTube posting needs a decision (issue #5).
+- Due before 1 January: the used-vehicle cut-off on two website pages; importing-used-car-kenya/ still said 1 January 2019 today (issue #4).
+- Still open: Buffer connector upload permission (issue #3). Posting by link still works (12 of 12 today).
+
+### Summary (main run 2026-12-30 06:51)
+1. Push check: OK ("Everything up-to-date"). 21 of 21 media links answer 200.
+2. Quality gate: 4 new single images, a 7-slide carousel with PDF, 2 Stories, 3 videos, 1 retry image and captions; one fresh reviewer, 1 fix round, all pass. Passed first time: all except Story A, slide 7 and E. Also polished: video A date, captions E. Dropped: none. The reviewer checked video frames, not the sound.
+3. Slots for Thu 31 Dec: 20 scheduled (Instagram 3, TikTok 5, X 5, Facebook 4, LinkedIn 3); 4 Instagram posts held for the 20:51 check; YouTube refused. Wed 30 Dec was already full except YouTube.
+4. New creative: see the devices line; first narrated film goes out. Photos added: 10 (CREDITS.md).
+5. Failed posts: YouTube only (above).
+6. Seasonal: none. New Year greeting card (C, first post of the day) is due in the next main run.
+7. Empty in the next 2 days: YouTube on both days; 1 Jan, for the next main run.
+8. Owner action: issues #5, #4 and #3 (above).

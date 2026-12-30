@@ -1,0 +1,54 @@
+[
+ {
+  "label": "31 B",
+  "channel": "instagram",
+  "due": "2026-12-31T18:00",
+  "fact_source": "https://clearonlogistics.co.ke/what-happens-after-your-cargo-arrives-at-mombasa-port-a-step-by-step-guide-for-importers/",
+  "text": "Shipping a container to Kenya? Miss one of these 8 papers and it can get stuck. 📄\n\nBefore it ships:\n1. Import Declaration Form\n2. Advance Cargo Declaration (containers by sea)\n\nThe shipping set:\n3. Commercial invoice\n4. Packing list\n5. Bill of lading\n\nThe ones people miss:\n6. Certificate of origin\n7. Export declaration, required since 1 September 2026\n8. Marine insurance from a Kenya-licensed insurer, enforced since 1 November 2026\n\nSome products also need a certificate of conformity or a permit.\n\nRules as of December 2026. Save this list for your next container.\n\nChat with us on WhatsApp before the goods ship: send your invoice and packing list, and we'll check them with you. Guide: link in bio.\n\n📞 +254 115007849 · 💬 WhatsApp: wa.me/254115007849 · ✉️ info@clearonlogistics.co.ke\n\n#MombasaPort #CustomsClearance #KenyaImports #ContainerShipping #ImportDocuments #Logistics",
+  "video_offset": 5307,
+  "video": "posters/videos/2026-12-31_b_eight-papers.mp4",
+  "long_video": true
+ },
+ {
+  "label": "31 E",
+  "channel": "instagram",
+  "due": "2026-12-31T20:30",
+  "fact_source": "https://clearonlogistics.co.ke/importing-tarpaulins-from-india-to-kenya/",
+  "text": "You ordered 200 GSM tarpaulins. Did you get 200 GSM? A scale will tell you. ⚖️\n\nGSM is grams per square metre, the figure most open to abuse in a tarpaulin order. The check is simple:\n• A 6 x 4 m sheet is 24 square metres\n• 24 x 200 grams = 4.8 kg, before eyelets and rope\n\nIf your sample is much lighter, the material is thinner than you ordered. Across a container of bales, that adds up.\n\nWrite the finished GSM and a tolerance into the order, and keep a signed sample from each order. Guide: link in bio.\n\n📞 +254 115007849 · 💬 WhatsApp: wa.me/254115007849 · ✉️ info@clearonlogistics.co.ke\n\nComparing tarpaulin offers? Send us the invoice and packing list on WhatsApp, and we'll check the code and the certificate before the bales are pressed.\n\n#IndiaToKenya #Tarpaulins #Transporters #Agribusiness #KenyaImports",
+  "card": true,
+  "images": [
+   {
+    "path": "posters/2026-12-31_e_weigh-it.jpg",
+    "alt": "Weigh the tarpaulin before you pay. A 6 x 4 m sheet, 24 square metres, times 200 GSM, equals 4.8 kg on your scale, before eyelets and rope. Ask for a sample, and write the GSM and tolerance in the order. Photo of an Indian truck with a covered load."
+   }
+  ]
+ },
+ {
+  "label": "31 A Story",
+  "channel": "instagram",
+  "due": "2026-12-31T08:00",
+  "fact_source": "https://clearonlogistics.co.ke/clearing-agent-for-fmcg-distributors-kenya/",
+  "story": true,
+  "images": [
+   {
+    "path": "posters/stories/2026-12-31_a_shelf-life_story.jpg",
+    "alt": "In date. Still too old? More than 75% of the shelf life must remain when food and drinks land in Kenya. WhatsApp +254 115007849."
+   }
+  ],
+  "link": "https://clearonlogistics.co.ke/clearing-agent-for-fmcg-distributors-kenya/?utm_source=instagram&utm_medium=social&utm_campaign=autopilot&utm_content=2026-12-31_a"
+ },
+ {
+  "label": "31 B Story",
+  "channel": "instagram",
+  "due": "2026-12-31T18:30",
+  "fact_source": "https://clearonlogistics.co.ke/what-happens-after-your-cargo-arrives-at-mombasa-port-a-step-by-step-guide-for-importers/",
+  "story": true,
+  "images": [
+   {
+    "path": "posters/stories/2026-12-31_b_eight-papers_story.jpg",
+    "alt": "8 papers for a container by sea to Kenya. Miss one, get stuck. WhatsApp +254 115007849."
+   }
+  ],
+  "link": "https://wa.me/254115007849"
+ }
+]

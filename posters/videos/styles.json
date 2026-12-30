@@ -273,5 +273,18 @@
 "pan",
 "iris"
 ]
+},
+{
+"file": "2026-12-31_a_shelf-life.mp4",
+"mood": "house",
+"intro": "light",
+"end": "paper",
+"transitions": [
+"slide",
+"cut",
+"iris",
+"pan",
+"doors"
+]
 }
 ]

@@ -221,3 +221,18 @@ All photos: Unsplash License (https://unsplash.com/license): free for commercial
 | greenhouses-aerial_01.jpg | Pexels user tranthangnhat | https://www.pexels.com/photo/greenhouses-in-israel-17606801/ | 3600x2400 | Pexels License; greenhouses from the air |
 | drip-bags_01.jpg | Anna Tarazevich | https://www.pexels.com/photo/potted-plants-with-water-reticulation-7299933/ | 1600x2400 | Pexels License; coco peat grow bags |
 | container-moody-sky_01.jpg | Justus Menke | https://www.pexels.com/photo/brown-steel-cargo-container-under-blue-sky-5213978/ | 1600x2400 | Pexels License; weathered container |
+
+## Added 30 Dec 2026 (no people; drinks cans, pallet warehouses, flooring, tarpaulin truck)
+
+| File | Photographer | Source | Size | Licence and notes |
+|---|---|---|---|---|
+| cans-topdown_01.jpg | Pexels user caricatte | https://www.pexels.com/photo/top-view-of-a-cans-5703498/ | 3900x2600 | Pexels License; plain drinks cans from above |
+| cans-stacked_01.jpg | cottonbro studio | https://www.pexels.com/photo/photo-of-aluminum-drink-cans-5532659/ | 3900x2600 | Pexels License; plain stacked cans |
+| warehouse-pallet-aisle_01.jpg | Tiger Lily | https://www.pexels.com/photo/warehouse-with-concrete-floor-4483609/ | 2000x3000 | Pexels License; pallet racks with wrapped goods |
+| warehouse-carton-aisle_01.jpg | Pexels user handiboyz | https://www.pexels.com/photo/stacks-of-cardboard-boxes-5775099/ | 4267x2400 | Pexels License; long aisle of cartons |
+| floor-herringbone-hall_01.jpg | Pexels user dtanque | https://www.pexels.com/photo/a-big-empty-room-with-wooden-flooring-13702811/ | 3600x2400 | Pexels License; empty hall, parquet |
+| floor-planks-grey_01.jpg | Engin Akyurt | https://www.pexels.com/photo/wooden-flooring-surface-4455835/ | 3600x2400 | Pexels License; grey planks |
+| floor-planks-light_01.jpg | Pexels user digitalbuggu | https://www.pexels.com/photo/brown-wooden-planks-368754/ | 4267x2400 | Pexels License; light planks |
+| floor-oak-grey_01.jpg | Pexels user introspectivedsgn | https://www.pexels.com/photo/rustic-grey-oak-wood-floor-texture-close-up-41253596/ | 3593x2400 | Pexels License; grey oak |
+| office-carpet-tiles_01.jpg | Mike van Schoonderwalt | https://www.pexels.com/photo/an-interior-of-an-office-hallway-5511093/ | 3600x2400 | Pexels License; carpet tiles in an office |
+| truck-tarpaulin-india_01.jpg | Pexels user shantumsingh | https://www.pexels.com/photo/heavy-cargo-trucks-on-indian-highway-29057946/ | 3900x2600 | Pexels License; Ashok Leyland truck with a covered load, India |

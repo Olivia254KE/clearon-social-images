@@ -874,3 +874,10 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 6. Seasonal: none. New Year greeting card (C, first post of the day) is due in the next main run.
 7. Empty in the next 2 days: YouTube on both days; 1 Jan, for the next main run.
 8. Owner action: issues #5, #4 and #3 (above).
+
+### Scheduled by publish.py (2026-12-30 20:52 EAT)
+- instagram 2026-12-31T18:00 31 B: 6b3544c8efeef029ca2d6fef
+- instagram 2026-12-31T20:30 31 E: 6b3544c8bb0f54f22d6c712b
+- instagram 2026-12-31T08:00 31 A Story: 6b3544c9066df54c82a06e17
+- instagram 2026-12-31T18:30 31 B Story: 6b3544c92d966fc1e3bdafd7
+- 30 Dec evening check: scheduled 4 held Instagram posts (31 B, 31 E, Story A, Story B); nothing still held.

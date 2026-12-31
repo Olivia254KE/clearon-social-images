@@ -905,3 +905,10 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 - The owner uploaded the used-car Short (29 A) by hand on 31 Dec. It is live on the channel.
 - Moved to today at the owner's request: 30 A to 13:35, film 31 B to 14:00. 1 A stays on 1 Jan 07:30.
 - So 3 and 4 Jan are free on YouTube again: the videos A of those days go to YouTube as usual. This replaces "do not go to YouTube (slot taken)" above.
+
+### Scheduled by publish.py (2026-12-31 20:53 EAT)
+- instagram 2027-01-01T18:00 1 B: 6b3696a0e2ea5b48366c35d0
+- instagram 2027-01-01T20:30 1 E: 6b3696a15ba8f61323969304
+- instagram 2027-01-01T08:00 1 A Story: 6b3696a15ba8f61323969306
+- instagram 2027-01-01T18:30 1 B Story: 6b3696a157624d7ef750efbf
+- Evening check 31 Dec: scheduled 4 held Instagram posts for 1 Jan (18:00 B, 20:30 E, Stories 08:00 and 18:30); nothing still held.

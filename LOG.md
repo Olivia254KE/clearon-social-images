@@ -837,3 +837,52 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 - instagram 2026-12-31T08:00 31 A Story: 6b3544c9066df54c82a06e17
 - instagram 2026-12-31T18:30 31 B Story: 6b3544c92d966fc1e3bdafd7
 - 30 Dec evening check: scheduled 4 held Instagram posts (31 B, 31 E, Story A, Story B); nothing still held.
+
+### Scheduled by publish.py (2026-12-31 07:14 EAT)
+- instagram 2027-01-01T07:30 1 C: 6b35d68a0ddb17bb3e3a25fd
+- tiktok 2027-01-01T07:30 1 C: 6b35d68bbb0f54f22da9efb9
+- youtube 2027-01-01T07:30 1 A: ERROR Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan.
+- instagram 2027-01-01T10:00 1 A: 6b35d68c2d966fc1e3fbec73
+- tiktok 2027-01-01T10:00 1 A: 6b35d68cbb0f54f22da9efbc
+- instagram 2027-01-01T13:00 1 D: 6b35d68d066df54c82de6380
+- tiktok 2027-01-01T13:00 1 D: 6b35d68dbb0f54f22da9efbe
+- tiktok 2027-01-01T18:00 1 B: 6b35d68e5871fb99d5aa19df
+- tiktok 2027-01-01T20:30 RETRY honey-lab: 6b35d68f1ce30ac4b746ed69
+
+### Scheduled this run, Buffer connector (2027-01-01)
+- x 08:00 C 6b35d694897ea29066de4d03; facebook 10:00 C 6b35d6c05871fb99d5aa220a; x 10:30 A 6b35d6c16fcef7f14c55a780; linkedin 11:00 C 6b35d6c1897ea29066de570e; x 12:00 link 6b35d6c21ce30ac4b746f5f9; facebook 13:00 A 6b35d6c20ddb17bb3e3a2f2d; linkedin 13:00 D PDF 6b35d6c3066df54c82de6aef; facebook 17:00 link 6b35d6c4066df54c82de6af5; linkedin 17:00 B 6b35d6c5897ea29066de5aa1; x 17:00 B 6b35d6c6bb0f54f22daa0049; facebook 20:00 B 6b35d6c80ddb17bb3e3a3445; x 20:00 D 6b35d6c9066df54c82de7759.
+- Held in held.json (4, Instagram at 10 posts): 1 B Reel 18:00, E 20:30, Story A 08:00, Story B 18:30.
+
+## 2027-01-01 (Fri, New Year's Day) set, built in the 31 Dec main run
+- 1 A `posters/2027-01-01_a_shared-list.jpg`: EDUCATIONAL + TREND "Sharing a container? KRA wants your name.": six details per importer (name, PIN, ID number, phone, item, value), in force since 13 Sep 2026; cartons-stack-tall_01. Lane: neutral, LCL. Source: KRA public notice 2406 of 28 Oct 2026 (re-read), lcl-shipping-china-to-kenya/. QA: pass.
+- Story A `posters/stories/2027-01-01_a_shared-list_story.jpg` (IG sticker: LCL page). QA: pass.
+- 1 A video `posters/videos/2027-01-01_a_shared-list.mp4` (+ _cover.jpg): zilizopendwa; photo opening, navy end; 27 s; offset 4450; cartons-stack-tall_01, containers-msc-stack_01, docs-calculator_01, container-canyon_01. QA: pass.
+- 1 B `posters/2027-01-01_b_shipment-100.jpg`: CTA "Shipment 100 should be easier than shipment 1." (repeat importers): classify once, one checklist, one cost sheet per product; terminal-topdown_01. Lane: worldwide. Source: clearing-agent-for-commercial-stock-importers-kenya/. QA: fixed ("Same setup, every time").
+- Story B `posters/stories/2027-01-01_b_shipment-100_story.jpg` (IG sticker: wa.me). QA: fixed (same wording).
+- 1 B video `posters/videos/2027-01-01_b_shipment-100.mp4` (+ _cover.jpg): amapiano; dark opening, paper end; 27 s; offset 4450; tyre-warehouse_01, textile-rolls_01, terminal-topdown_01. QA: fixed (scene 2 says HS code, larger photo).
+- 1 C `posters/2027-01-01_c_new-year.jpg`: SEASONAL greeting, first post of the day on every platform; port-cranes-sunset_01. QA: pass.
+- 1 D CAROUSEL, 6 slides `posters/2027-01-01_d_model-match_01..06.jpg`, PDF `posters/docs/2027-01-01_d_model-match.pdf`: CHECKLIST with an example "The certificate says one model. The crate says another." (transformers, switchgear, cable): model, rating, quantity, maker; no near matches; ISPM 15, lifting, axle load; switchgear-blue_01, switchgear-grey_01, insulators-colour_01, cable-reels-blue_01, transformers-row_01. Lane: worldwide project cargo. Source: clearing-agent-for-electrical-equipment-kenya/. QA: pass.
+- 1 E `posters/2027-01-01_e_damp-rods.jpg` (Instagram only): QUICK TIP "Damp rods weld badly.": carton, pallet, container; welding-sparks-rebar_01. Lane: India. Source: importing-welding-electrodes-from-india-to-kenya/. QA: pass.
+- 1 link: China to Uganda through Mombasa: B/L destination, same consignee, Uganda entry early. Source: shipping-from-china-to-uganda-via-mombasa/. QA: pass. (LinkedIn has the greeting instead.)
+- TikTok retry at 20:30, in place of E: `posters/2026-12-19_c_honey-lab_v3.jpg` (rebuilt: no teal blocks, ship-maersk-eurogate_01). Source page re-read, unchanged. QA: fixed. This was the last of the 8 TikTok retries.
+- New devices today: form label with six fields, 1 against 100, three nested boxes, three document rows with one odd letter. Avoid next week: light top + aerial photo + blue WhatsApp bar (30 Dec B and 1 Jan B are close).
+- Not used: welding electrode duty (same rule as the 26 Dec bolts post); KRA notice 2411 (goods excluded from consolidated clearance under the KSh 2 million framework), free for a later post.
+
+### Failures (31 Dec main run)
+- youtube 2027-01-01 07:30, video 1 A: refused, "Automatic publishing to YouTube is not available on the Free plan right now". Not held, not retried. Evening check: leave YouTube empty.
+- No new failed posts on the other channels.
+
+### For the owner (31 Dec 2026)
+- Due today: the used-vehicle cut-off on two website pages still says 2019; from 1 January 2027 it is 1 January 2020 (issue #4).
+- New: clearing-agent-for-electrical-equipment-kenya/ dates the KEBS seizure of about 24,000 extension cables to August 2026; news reports date it to July 2025. Not used in posts.
+- Still open: YouTube (issue #5); Buffer connector upload permission (issue #3). Posting by link still works (12 of 12 today).
+
+### Summary (main run 2026-12-31 06:51)
+1. Push check: OK ("Everything up-to-date"). 18 of 18 media links answer 200.
+2. Quality gate: 4 single images, a 6-slide carousel with PDF, 2 Stories, 2 videos, 1 retry image and captions; one fresh reviewer, 1 fix round, all pass. Fixed: B still, Story B, video B, retry image, captions A ("confirmed" instead of "repeated"). Dropped: none. The reviewer checked video frames and sound level, not the music by ear.
+3. Slots for Fri 1 Jan: 20 scheduled (Instagram 3, TikTok 5, X 5, Facebook 4, LinkedIn 3); 4 Instagram posts held for the 20:51 check; YouTube refused. Thu 31 Dec was already full except YouTube.
+4. New creative: see the devices line. Photos added: 7 (CREDITS.md).
+5. Failed posts: YouTube only (above).
+6. Seasonal: New Year greeting card (C), first post of the day.
+7. Empty in the next 2 days: YouTube on both days; 2 Jan, for the next main run.
+8. Owner action: issues #4 and #5 first, then #3 (above).

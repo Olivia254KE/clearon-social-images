@@ -79,7 +79,7 @@ How to do it (set up 23 Dec from that request):
   Title: Packaging from India? Check every plastic bag before you order
   Text: Packaging from India? Plastic carrier bags, and flat bags for household and commercial packaging, have been banned in Kenya since 28 August 2017. Check every bag first.
   Closing: Send this to whoever orders your packaging. Hashtags: #IndiaToKenya #Packaging #NEMA #KenyaImports
-- [ ] Fri 1 Jan, 20:30 E (moved from 10:00: greeting day): `posters/2026-12-19_c_honey-lab.jpg`. Source: exporting-honey-from-kenya/
+- [x] (31 Dec 2026: scheduled for 1 Jan 20:30, image rebuilt as _v3: no teal blocks, new photo) Fri 1 Jan, 20:30 E (moved from 10:00: greeting day): `posters/2026-12-19_c_honey-lab.jpg`. Source: exporting-honey-from-kenya/
   Title: Exporting honey? The lab report checks 4 things
   Text: Did you know? A honey export lab report checks 4 things 🍯 Moisture, HMF, diastase activity, and antibiotic residues and pesticides. Some markets want extra tests.
   Closing: Exporting honey soon? Send us the quantity and destination on WhatsApp. Hashtags: #ExportFromKenya #Honey #ClearonLogistics

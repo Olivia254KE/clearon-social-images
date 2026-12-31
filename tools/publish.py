@@ -23,6 +23,8 @@ posts.json (in the work folder, CLEARON_WORK) is the single source for the run's
 --via api uses the Buffer public API (env BUFFER_KEY_MAIN for info@clearonlogistics.co.ke,
 BUFFER_KEY_IG for the Instagram/TikTok/YouTube account). --via mcp (or no keys) writes mcp_calls.json:
 the exact create_post arguments for Claude to send through the Buffer MCP tools, one call each.
+YouTube posts are always created as phone reminders (schedulingType "notification"), on both routes: the owner
+publishes them by hand, so "OK" here means the reminder is set, not that the video is on YouTube.
 """
 import argparse, os, re, sys, time, json, subprocess, urllib.request, urllib.error
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -112,7 +114,9 @@ def build_input(p, via):
     if due < now_eat() + timedelta(minutes=10):
         raise ValueError(f'{p.get("label")} {ch} {p["due"]}: too soon or in the past')
     vids = load_json(VIDEOS, {})
-    inp = {'channelId': CHANNELS[ch]['id'], 'schedulingType': 'automatic', 'mode': 'customScheduled',
+    inp = {'channelId': CHANNELS[ch]['id'],
+           'schedulingType': 'notification' if ch in REMINDER_CHANNELS else 'automatic',
+           'mode': 'customScheduled',
            'dueAt': due.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z') if via == 'api'
            else due.strftime('%Y-%m-%dT%H:%M:%S+03:00'),
            'text': p.get('text', '')}
@@ -171,7 +175,7 @@ def build_input(p, via):
 
 
 CREATE = '''mutation C($input: CreatePostInput!){createPost(input:$input){
-  ... on PostActionSuccess { post { id status dueAt } }
+  ... on PostActionSuccess { post { id status dueAt schedulingType } }
   ... on MutationError { message } }}'''
 
 
@@ -215,6 +219,8 @@ def create_api(acct, inp):
                 continue
             return None, str(e)
         if 'post' in d:
+            if d['post'].get('schedulingType') != inp['schedulingType']:
+                print(f"WARNING {d['post']['id']}: Buffer saved it as {d['post'].get('schedulingType')}, not {inp['schedulingType']}")
             return d['post']['id'], None
         msg = d.get('message', str(d))
         if 'processing' in msg.lower():

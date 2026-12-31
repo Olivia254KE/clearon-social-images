@@ -15,15 +15,23 @@ from autopilot_common import *
 
 
 def scheduled_from_api(accts):
-    out, errors = [], []
+    out, errors, waiting = [], [], []
     for acct in accts:
         for p in list_posts(acct, ['scheduled']):
             out.append({'channel': ID2CH.get(p['channelId'], p['channelId']), 'dueAt': p['dueAt']})
+        # reminders already sent to the owner's phone and not marked as published: neither failed nor published
+        week = (now_eat() - timedelta(days=7)).astimezone(timezone.utc).isoformat().replace('+00:00', 'Z')
+        for p in list_posts(acct, ['scheduled', 'sending', 'sent', 'error'], due_start=week):
+            if p.get('schedulingType') == 'notification' and p.get('notificationStatus') == 'notified':
+                waiting.append({'channel': ID2CH.get(p['channelId'], p['channelId']), 'id': p['id'], 'dueAt': p['dueAt'],
+                                'status': p['status'], 'text': (p.get('text') or '')[:80]})
         start = (now_eat() - timedelta(hours=48)).astimezone(timezone.utc).isoformat().replace('+00:00', 'Z')
         for p in list_posts(acct, ['error'], due_start=start):
+            if any(w['id'] == p['id'] for w in waiting):
+                continue
             errors.append({'channel': ID2CH.get(p['channelId'], p['channelId']), 'id': p['id'], 'dueAt': p['dueAt'],
                            'error': (p.get('error') or {}).get('message'), 'text': (p.get('text') or '')[:80]})
-    return out, errors
+    return out, errors, waiting
 
 
 def log_lines():
@@ -95,7 +103,7 @@ def main():
     # accounts whose API key works are read from the API; the rest come from --scheduled FILE (MCP list_posts)
     api_accts = [x for x in ACCOUNTS if have_api(x)]
     mcp_accts = [x for x in ACCOUNTS if x not in api_accts]
-    sched, errors = scheduled_from_api(api_accts)
+    sched, errors, waiting = scheduled_from_api(api_accts)
     if mcp_accts:
         if not a.scheduled:
             sys.exit('No working Buffer API key for: ' + ', '.join(mcp_accts) + '. Save their queues from the MCP '
@@ -111,10 +119,12 @@ def main():
 
     now = now_eat()
     earliest = now + timedelta(hours=MIN_LEAD_HOURS)
-    plan = {'generated': now.isoformat(), 'counts': {}, 'empty': [], 'errors': errors}
+    plan = {'generated': now.isoformat(), 'counts': {}, 'empty': [], 'errors': errors, 'reminders_waiting': waiting}
     for ch, slots in SLOTS.items():
         mine = [s['t'] for s in sched if s['channel'] == ch and s['t'] > now]
-        count = len(mine)
+        # a reminder Buffer still holds as scheduled after its time takes room under the cap too
+        count = len(mine) + sum(1 for w in waiting if w['channel'] == ch and w['status'] == 'scheduled'
+                                and parse_dt(w['dueAt']) <= now)
         plan['counts'][ch] = count
         for d in range(a.days + 1):
             day = (now + timedelta(days=d)).date()
@@ -143,6 +153,10 @@ def main():
                                                   + (' (over cap: will be held)' if e.get('over_cap') else ''))
     for d, items in by_day.items():
         print(f'EMPTY {d}: ' + '; '.join(items))
+    if waiting:
+        print('REMINDERS WAITING for the owner to publish (not failed, not published; do not post again):')
+        for w in waiting:
+            print(f"  {w['channel']} {w['dueAt']} {w['id']} | {w['text']}")
     if errors:
         print('FAILED POSTS (48h):')
         for e in errors:

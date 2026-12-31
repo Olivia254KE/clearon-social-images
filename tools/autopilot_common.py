@@ -26,6 +26,9 @@ CHANNELS = {
     'tiktok':    {'acct': 'ig',   'id': '6af1b02e62b70b94b0ce7c97'},
     'youtube':   {'acct': 'ig',   'id': '6b2b9d6101be4a856cc5279a'},   # replaced Threads on 23 Dec 2026 (owner)
 }
+# Channels that go out as Buffer phone reminders ("notification publishing"): Buffer's free plan no longer posts to
+# YouTube by itself (owner, 31 Dec 2026). The owner publishes by hand when the phone reminder arrives.
+REMINDER_CHANNELS = {'youtube'}
 ID2CH = {v['id']: k for k, v in CHANNELS.items()}
 
 # daily slots: (HH:MM, what goes there). "Story A"/"Story B" are Instagram Stories. Owner, 23 Dec 2026:
@@ -135,7 +138,7 @@ def gql(acct, query, variables=None):
 def list_posts(acct, statuses, due_start=None, due_end=None):
     """All posts of an organisation with the given statuses (paged)."""
     q = '''query P($first:Int,$after:String,$input:PostsInput!){posts(first:$first,after:$after,input:$input){
-      edges{node{id status dueAt channelId channelService text error{message}}}
+      edges{node{id status dueAt channelId channelService text schedulingType notificationStatus error{message}}}
       pageInfo{hasNextPage endCursor}}}'''
     filt = {'status': statuses}
     if due_start or due_end:

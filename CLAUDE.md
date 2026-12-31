@@ -12,7 +12,7 @@ Clearon Logistics is a Kenyan clearing and forwarding company. It sells air and 
 - Speak to a business: stock, projects, tenders, plant downtime, landed cost, cash tied up in cargo. Ask for business inputs: invoice and packing list, tonnage or CBM, number of containers, delivery site, order schedule.
 - Skip small-buyer topics: single parcels, personal effects, one used car, small online orders, "your first small order", hobby or gift goods.
 
-Run once a day at **06:51 Africa/Nairobi** (main run), plus a light **20:51 Africa/Nairobi** check (see below). Each main run keeps every Buffer channel filled with designed posts, cards, carousels, videos and Stories. Everything is fully automatic: never ask the owner a question, never wait for approval, and never leave a step for the owner to do. If something fails, use the fallbacks and keep going. Fewer, better posts are preferred to full slots with weak content.
+Run once a day at **06:51 Africa/Nairobi** (main run), plus a light **20:51 Africa/Nairobi** check (see below). Each main run keeps every Buffer channel filled with designed posts, cards, carousels, videos and Stories. Everything is fully automatic: never ask the owner a question, never wait for approval, and never leave a step for the owner to do (one exception, by the owner's choice: YouTube goes out by phone reminder, §6). If something fails, use the fallbacks and keep going. Fewer, better posts are preferred to full slots with weak content.
 
 - **Main run (06:51):** build and schedule tomorrow's full set, plus any of today's slots that are still at least 2 hours away. Don't build further ahead: Instagram carries 7 a day (with 2 Stories) against Buffer's 10-per-channel cap, so one day ahead keeps room for retries.
 - **Evening check (20:51):** do only this until it says more work is needed. Run `git fetch origin main && git checkout -B main origin/main`, then `python3 tools/plan.py --evening` (without API keys, pass `--scheduled FILE` holding only `{"channel","dueAt"}` per post from `list_posts`; don't keep the full post bodies).
@@ -51,7 +51,7 @@ The scripts in `tools/` cost almost no tokens. Never do their jobs by hand.
  "link":"https://…(link preview, or Story sticker)","pdf":"posters/docs/…pdf","pdf_title":"…","thumb":"posters/…_01.jpg",
  "title":"TikTok title","card":true,"fact_source":"https://clearonlogistics.co.ke/<page>/"}
 ```
-`publish.py` fills in channel IDs, metadata (Facebook type, Instagram post/reel/story, TikTok title, YouTube title and category, link previews), UTC times, raw URLs and video offsets.
+`publish.py` fills in channel IDs, metadata (Facebook type, Instagram post/reel/story, TikTok title, YouTube title and category, link previews), UTC times, raw URLs, video offsets and the scheduling type (YouTube: phone reminder).
 
 **Other token-saving rules (quality stays the same):**
 1. Read Clearon pages as text: fetch with curl, strip to text with BeautifulSoup (cut at "Connecting Kenya to the world"), save to scratch files and grep. Never paste whole pages into context.
@@ -122,13 +122,17 @@ The scripts in `tools/` cost almost no tokens. Never do their jobs by hand.
 |---|---|---|
 | Instagram | 6af1ae8d62b70b94b0ce6f76 | feed 07:30, 10:00, 13:00, 18:00, 20:30; Stories 08:00 (A) and 18:30 (B) |
 | TikTok | 6af1b02e62b70b94b0ce7c97 | the 5 feed times |
-| YouTube | 6b2b9d6101be4a856cc5279a | one Short a day at 07:30 (video A). Replaced Threads on 23 Dec 2026 (owner) |
+| YouTube | 6b2b9d6101be4a856cc5279a | one Short a day at 07:30 (video A), **as a phone reminder** (below). Replaced Threads on 23 Dec 2026 (owner) |
 
 **Rules for both accounts:**
 - Never use a channel ID with the other connector. If a connector is missing or a channel is disconnected, skip those channels this run and report it in one line.
 - Both accounts are on Buffer's free plan: at most 10 scheduled posts per channel. On Instagram, Stories and feed posts share the 10.
 - A slot is filled if a post is already scheduled within 45 minutes of it. Leave existing posts alone and never add a second post beside them.
-- Every post: mode customScheduled, schedulingType automatic, dueAt with +03:00.
+- Every post: mode customScheduled, schedulingType automatic (YouTube: notification), dueAt with +03:00.
+- **YouTube goes out by phone reminder (owner, 31 Dec 2026).** Buffer's free plan no longer publishes to YouTube by itself. `publish.py` creates every YouTube post with `schedulingType: "notification"` on both routes; at 07:30 Buffer alerts the owner's phone and the owner publishes the video by hand.
+  - Build and schedule the YouTube post every day as before. Never set it to automatic and never try to get round the plan limit. If Buffer refuses a reminder, log the exact message, leave the slot empty and note it on issue #5.
+  - Scheduled, or even "sent" in Buffer, means only that the reminder was set or delivered. Say "reminder set" in the log, never "published". `plan.py` lists reminders the owner has not marked as published under "REMINDERS WAITING": they are not failures, so don't retry, repost, delete or chase them. The owner may post without marking it in Buffer.
+  - The owner may publish hours or days late, so a YouTube title or description never says "today", "tomorrow", "this week" or "from Friday": write the date. If the shared text has such a word, give YouTube its own wording with an `override`.
 - Never use shareNow. Never set firstComment (it needs a paid plan).
 - Do not use Metricool at all.
 - Don't add new slots on any platform (INSIGHTS).
@@ -183,7 +187,7 @@ Five pieces, each on a different topic:
 | Platform | Posts, in slot order |
 |---|---|
 | Instagram, TikTok | A, C, B, D, E; Instagram Stories: A at 08:00, B at 18:30 |
-| YouTube | One Short a day: video A; on Thursdays the long-form B (the widescreen film in narrated weeks); or B when it is the better search topic (`"youtube": true` on B in masters.json). No video that day: leave the slot empty. |
+| YouTube (phone reminder, §6) | One Short a day: video A; on Thursdays the long-form B (the widescreen film in narrated weeks); or B when it is the better search topic (`"youtube": true` on B in masters.json). No video that day: leave the slot empty. |
 | X | article link (no image, URL in the text), A, C, B, D |
 | Facebook | article link (link preview only), video A (Reel), C, video B (Reel). No Stories. |
 | LinkedIn | article link (link preview only), A, video B. When the day has a carousel, it replaces A on LinkedIn as a PDF document (set `"linkedin_slot": "b"` only if the still of A matters more than video B). |
@@ -343,7 +347,7 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
 | Instagram feed | Image or carousel assets (up to 10), `{type:"post",shouldShareToFeed:true}`. Reel: `{video:{url, metadata:{thumbnailOffset}}}` with `{type:"reel",shouldShareToFeed:true}`. Up to 6 hashtags; "link in bio". |
 | Instagram Story | One 9:16 image, no text, `{type:"story",shouldShareToFeed:false, link:<url>}`. |
 | TikTok | JPG image(s) or a video with thumbnailOffset; `metadata.tiktok.title` under 90 characters; hashtags; "link in bio". |
-| YouTube | One vertical video as a Short, or the widescreen film (`_wide.mp4`, `type:"regularVideo"`, chapters in the description): `metadata.youtube` with `type:"short"`, `title` (under 100 characters, the words a buyer would search for, no < or >), `categoryId:"27"`, public, not made for kids. Description = the long text, tracked URL, contact line, 3 hashtags. Buffer refuses a second post on the same day ("maximum number of posts YouTube allows in a day (1)"). |
+| YouTube | Always a phone reminder (`schedulingType:"notification"`, §6). One vertical video as a Short, or the widescreen film (`_wide.mp4`, `type:"regularVideo"`, chapters in the description): `metadata.youtube` with `type:"short"`, `title` (under 100 characters, the words a buyer would search for, no < or >), `categoryId:"27"`, public, not made for kids. Description = the long text, tracked URL, contact line, 3 hashtags. Buffer refuses a second post on the same day ("maximum number of posts YouTube allows in a day (1)"). |
 
 - **Video covers:** every Instagram and TikTok video sets thumbnailOffset (Facebook and LinkedIn don't take one) (the middle of the first slide, as printed by the template). If Buffer rejects it, schedule the still instead.
 - **Rejections:** if a platform rejects a multi-image post, post slide 1 only and say the full version is on Instagram. If it rejects a video, post the still. Record every error and keep scheduling the other channels.

@@ -886,3 +886,17 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 6. Seasonal: New Year greeting card (C), first post of the day.
 7. Empty in the next 2 days: YouTube on both days; 2 Jan, for the next main run.
 8. Owner action: issues #4 and #5 first, then #3 (above).
+
+### Scheduled by publish.py (2026-12-31 09:22 EAT)
+- youtube 2026-12-31T12:00 29 A: 6b35f4a0897ea29066e95fb1
+
+### Scheduled by publish.py (2026-12-31 09:22 EAT)
+- youtube 2027-01-01T07:30 1 A: 6b35f4b01ce30ac4b75185bd
+- youtube 2027-01-03T07:30 30 A: 6b35f4b15871fb99d5b4d94d
+- youtube 2027-01-04T07:30 31 B: 6b35f4b11ce30ac4b75185c1
+
+### YouTube switched to phone reminders (owner, 31 Dec 2026)
+- `publish.py` now creates YouTube posts as Buffer reminders (`schedulingType: notification`) on both routes; `plan.py` lists reminders waiting for the owner separately from failures. CLAUDE.md §6 has the rules.
+- Buffer accepted all four and each reads back as a reminder (not published until the owner posts it): 29 A today 12:00 (caption: "from Friday" changed to "from 1 January 2027"), 1 A on 1 Jan 07:30, 30 A on 3 Jan 07:30, film 31 B on 4 Jan 07:30. 2 Jan is left for the next main run. The videos A of 3 and 4 Jan do not go to YouTube (slot taken); other channels as usual.
+- Failures: the 29 Dec YouTube post (6b31e18265381f754b84dc0b) is handled, replaced by today's 12:00 reminder. Do not retry it.
+- This replaces "leave YouTube empty" in the entries above. Not yet confirmed: that a reminder reaches the owner's phone (issue #5 stays open).

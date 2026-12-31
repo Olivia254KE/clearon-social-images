@@ -133,8 +133,10 @@ How to do it (set up 23 Dec from that request):
   and interactions per post with the A and B stills of 10-23 Dec on the same platform; allow for the holiday weeks.
   In the first review after 7 Jan, recommend to the owner which format to keep on each platform.
 - YouTube Shorts (owner, 23 Dec 2026): Threads disconnected (94 posts, 153 views, 25 Nov-22 Dec) and YouTube connected in
-  its place. One Short a day from 24 Dec, the most Buffer accepts. Judge it after four weeks (new channel), and test
-  each week whether a second post a day is accepted yet. X videos: maybe later.
+  its place. One Short a day from 24 Dec. Judge it after four weeks (new channel). X videos: maybe later.
+- YouTube by phone reminder (owner, 31 Dec 2026): Buffer's free plan stopped posting to YouTube by itself, so the owner
+  publishes each video by hand from a Buffer reminder. Nothing went out 29 and 30 Dec. Count only videos really on the
+  channel, and stay at one a day: don't test a second.
 
 ## OWNER FEEDBACK, 23 Dec 2026: narrated long videos (keep in every weekly rewrite)
 - Owner approved the narrated format after a sample: likes the output and the transitions, wants it improved each time, checked for

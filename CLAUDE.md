@@ -44,7 +44,7 @@ The scripts in `tools/` cost almost no tokens. Never do their jobs by hand.
 | `captions.py build <dates>` | Builds `posts.json` from `masters.json` and `plan.json` (see below). `captions.py show` prints every built caption. |
 | `publish.py apitest` | One-off check of the API keys (saves a draft per account). |
 
-**`masters.json`** (in the work folder) is what Claude writes for scheduling: one entry per asset with every sentence written once (`long` for Instagram/Facebook/LinkedIn, `short` for TikTok, `yt_title` for the YouTube title, `x`, the card `question`, `hashtags`, images with alt text, video, Story, PDF). `captions.py build <dates>` turns it into **`posts.json`**: it adds the tracked links, "link in bio", contact lines and per-platform hashtags, and places each asset in the empty slots `plan.py` found, following §7 (videos on the A/B video slots, Stories, the LinkedIn PDF, X's 4-image limit). `captions.py`'s help text shows the format. To word one platform differently, add `"override": {"<platform>": "<full caption>"}`; for anything unusual (a failed-post retry), add entries to `posts.json` directly:
+**`masters.json`** (in the work folder) is what Claude writes for scheduling: one entry per asset with every sentence written once (`long` for Instagram/Facebook/LinkedIn, `short` for TikTok, `yt_title` for the YouTube title, `x`, the card `question`, `hashtags`, images with alt text, video, Story, PDF). `captions.py build <dates>` turns it into **`posts.json`**: it adds the plain links, "link in bio", contact lines and per-platform hashtags, and places each asset in the empty slots `plan.py` found, following §7 (videos on the A/B video slots, Stories, the LinkedIn PDF, X's 4-image limit). `captions.py`'s help text shows the format. To word one platform differently, add `"override": {"<platform>": "<full caption>"}`; for anything unusual (a failed-post retry), add entries to `posts.json` directly:
 ```
 {"label":"5 A","channel":"instagram|tiktok|youtube|x|facebook|linkedin","due":"2026-12-05T07:30",
  "text":"…","images":[{"path":"posters/…jpg","alt":"…"}],"video":"posters/videos/…mp4","story":true,
@@ -132,6 +132,7 @@ The scripts in `tools/` cost almost no tokens. Never do their jobs by hand.
 - **YouTube goes out by phone reminder (owner, 31 Dec 2026).** Buffer's free plan no longer publishes to YouTube by itself. `publish.py` creates every YouTube post with `schedulingType: "notification"` on both routes; at 07:30 Buffer alerts the owner's phone and the owner publishes the video by hand.
   - Build and schedule the YouTube post every day as before. Never set it to automatic and never try to get round the plan limit. If Buffer refuses a reminder, log the exact message, leave the slot empty and note it on issue #5.
   - Scheduled, or even "sent" in Buffer, means only that the reminder was set or delivered. Say "reminder set" in the log, never "published". `plan.py` lists reminders the owner has not marked as published under "REMINDERS WAITING": they are not failures, so don't retry, repost, delete or chase them. The owner may post without marking it in Buffer.
+  - The YouTube app's Shorts screen has a 100-character box for the title, so the reminder text starts with the title on its own line, then the description (`captions.py` does this; an `override` for YouTube must do the same).
   - The owner may publish hours or days late, so a YouTube title or description never says "today", "tomorrow", "this week" or "from Friday": write the date. If the shared text has such a word, give YouTube its own wording with an `override`.
 - Never use shareNow. Never set firstComment (it needs a paid plan).
 - Do not use Metricool at all.
@@ -229,7 +230,7 @@ If LOG.md already records a day's set, reuse those images and captions (newest _
   - Standard caption line: `📞 +254 115007849 · 💬 WhatsApp: wa.me/254115007849 · ✉️ info@clearonlogistics.co.ke`. On X: `📞/💬 WhatsApp +254 115007849`.
   - Prefer "Chat with us on WhatsApp" as the main ask, and make each ask specific about what to send.
   - Image footers: the phone number with a WhatsApp chat-bubble icon, plus the email.
-- **Tracking links:** every clearonlogistics.co.ke link (text, link preview, Story sticker) carries `?utm_source=<linkedin|facebook|x|instagram|tiktok|youtube>&utm_medium=social&utm_campaign=autopilot&utm_content=<YYYY-MM-DD>_<a–e|link>`.
+- **Plain links only (owner, 31 Dec 2026):** every clearonlogistics.co.ke link (text, link preview, Story sticker) is the page address and nothing else, ending in `/`. No `?utm_...` tracking tags: the owner finds them untidy. `qa_check.py` fails any link that has them.
   - Keep the trailing "/" before the "?". No parameters on wa.me links.
   - Instagram and TikTok captions carry no URL: write "link in bio".
 

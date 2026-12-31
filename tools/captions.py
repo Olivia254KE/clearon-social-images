@@ -5,7 +5,7 @@
   python3 tools/captions.py show                            # print every built caption, for reading over
 
 Claude still writes every sentence: a long text (Instagram, Facebook, LinkedIn), a short text (TikTok),
-an X text, and the closing line for cards ("question"). The script only does the mechanical part the same way every time: tracked
+an X text, and the closing line for cards ("question"). The script only does the mechanical part the same way every time: plain
 links, "link in bio", the contact line, hashtags per platform, alt text, the slot each asset goes to (CLAUDE.md §7,
 from plan.py's empty slots), videos on the A/B video slots (Instagram, TikTok, YouTube Shorts, Facebook Reels; B on LinkedIn), Stories, the LinkedIn PDF and X's 4-image limit.
 Any platform text can be replaced word for word with "override": {"<platform>": "<full caption>"}.
@@ -51,23 +51,24 @@ def join(*parts):
     return '\n\n'.join(p.strip() for p in parts if p and p.strip())
 
 
-def page_url(m, ch):
+def page_url(m):
     if not m.get('page'):
         return None
-    return utm(SITE + m['page'].strip('/') + '/', ch, m['date'], m['letter'])
+    return SITE + m['page'].strip('/') + '/'     # plain link, no tracking tags (owner, 31 Dec 2026)
 
 
 def caption(m, ch):
     over = (m.get('override') or {}).get(ch)
     if over:
         return over
-    q, url, card = m.get('question', ''), page_url(m, ch), m['letter'] in ('c', 'd', 'e')
+    q, url, card = m.get('question', ''), page_url(m), m['letter'] in ('c', 'd', 'e')
     if ch == 'instagram':
         return join((m.get('ig_long') or m['long']) + (' Guide: link in bio.' if url else ''), CONTACT, q, tags(m, ch))
     if ch == 'tiktok':
         return join(m['short'] + (' Guide: link in bio.' if url else ''), CONTACT, q, tags(m, ch))
     if ch == 'youtube':
-        return join(m['long'], m.get('chapters'), url and '📖 ' + url, CONTACT, tags(m, ch))
+        # title first: the owner pastes it into YouTube's 100-character box, then the rest as the description
+        return join(yt_title(m), m['long'], m.get('chapters'), url and '📖 ' + url, CONTACT, tags(m, ch))
     if ch == 'facebook':
         link_post = m['letter'] == 'link'
         return join(m['long'], None if link_post else (url and '📖 ' + url), CONTACT, q)
@@ -128,6 +129,10 @@ def tiktok_title(text, limit=89):
     return first[:limit].rsplit(' ', 1)[0].rstrip(',;:') + '…'
 
 
+def yt_title(m):
+    return m.get('yt_title') or m.get('title') or tiktok_title(m['short'])
+
+
 def build_post(m, kind, ch, due):
     p = {'label': f"{int(m['date'][8:]):d} {m['letter'].upper() if m['letter'] != 'link' else 'link'}",
          'channel': ch, 'due': due}
@@ -138,14 +143,14 @@ def build_post(m, kind, ch, due):
         p['label'] += ' Story'
         p['images'] = [m['story']]
         if ch == 'instagram':
-            p['link'] = page_url(m, ch) if m['letter'] == 'a' else WA
+            p['link'] = page_url(m) if m['letter'] == 'a' else WA
         return p
     p['text'] = caption(m, ch)
     if m['letter'] in ('c', 'd', 'e'):
         p['card'] = True
     if kind == 'link':
         if ch in ('facebook', 'linkedin'):
-            p['link'] = page_url(m, ch)
+            p['link'] = page_url(m)
         return p
     if kind == 'pdf':
         p.update(pdf=m['pdf'], pdf_title=m.get('pdf_title', ''), thumb=m['images'][0]['path'])
@@ -164,7 +169,7 @@ def build_post(m, kind, ch, due):
             imgs = [imgs[i - 1] for i in idx]
         p['images'] = imgs[:10]
     if ch == 'youtube':
-        p['title'] = m.get('yt_title') or m.get('title') or tiktok_title(m['short'])
+        p['title'] = yt_title(m)
     if ch == 'tiktok':
         p['title'] = m.get('title') or tiktok_title(m['short'])
     return p

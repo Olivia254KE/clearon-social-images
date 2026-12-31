@@ -194,13 +194,9 @@ def check_caption(i, c):
     if pf not in ('x',) and 'info@clearonlogistics.co.ke' not in t and pf != 'tiktok':
         fail(n, 'missing email')
     for u in re.findall(r'https?://(?:www\.)?clearonlogistics\.co\.ke/\S*', t) + ([c['link']] if c.get('link') else []):
-        if 'utm_source=' not in u: fail(n, f'link without UTM: {u}')
-        else:
-            if '/?utm_' not in u: fail(n, f'missing trailing slash before ?: {u}')
-            src = re.search(r'utm_source=(\w+)', u).group(1)
-            if src != pf: fail(n, f'utm_source={src} on a {pf} post')
-            if 'utm_medium=social' not in u or 'utm_campaign=autopilot' not in u or not re.search(r'utm_content=\d{4}-\d{2}-\d{2}_(\w+)', u):
-                fail(n, f'incomplete UTM: {u}')
+        # owner, 31 Dec 2026: plain links only, no tracking tags
+        if '?' in u or 'utm_' in u: fail(n, f'link has tracking tags, use the plain page address: {u}')
+        elif not u.endswith('/'): fail(n, f'missing trailing slash: {u}')
     if re.search(r'wa\.me/\S*utm_', t): fail(n, 'UTM on a wa.me link')
     if pf in ('instagram', 'tiktok') and re.search(r'https?://', t): fail(n, 'URL in IG/TikTok caption (say "link in bio")')
     # owner, 23 Dec 2026: no post asks for votes or comments; cards close with a useful next step instead

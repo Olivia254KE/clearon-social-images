@@ -186,6 +186,6 @@ Last review: week of 14-20 Dec 2026 (fifth review). Anything not listed as a cha
 - Link clicks remain rare (Facebook only). Keep tracked links early in the caption.
 
 ## Habits
-- Put tracked (UTM) links in the main caption text: first comments need a paid plan on both Buffer accounts.
+- Put the plain page link (no UTM tags; owner, 31 Dec 2026) in the main caption text: first comments need a paid plan on both Buffer accounts.
 - Make every call to action specific about what to send (documents, product, origin) and how to reach us.
 - If Instagram rejects an image, re-encode it as a baseline JPG without an ICC profile and retry once.

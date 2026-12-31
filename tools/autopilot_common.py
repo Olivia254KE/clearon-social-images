@@ -59,11 +59,6 @@ def parse_dt(s):
     return d.astimezone(EAT)
 
 
-def utm(page_url, platform, date, slot):
-    base = page_url if page_url.endswith('/') else page_url + '/'
-    return f'{base}?utm_source={platform}&utm_medium=social&utm_campaign=autopilot&utm_content={date}_{slot}'
-
-
 def load_json(path, default=None):
     try:
         with open(path) as f:

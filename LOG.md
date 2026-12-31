@@ -900,3 +900,8 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 - Buffer accepted all four and each reads back as a reminder (not published until the owner posts it): 29 A today 12:00 (caption: "from Friday" changed to "from 1 January 2027"), 1 A on 1 Jan 07:30, 30 A on 3 Jan 07:30, film 31 B on 4 Jan 07:30. 2 Jan is left for the next main run. The videos A of 3 and 4 Jan do not go to YouTube (slot taken); other channels as usual.
 - Failures: the 29 Dec YouTube post (6b31e18265381f754b84dc0b) is handled, replaced by today's 12:00 reminder. Do not retry it.
 - This replaces "leave YouTube empty" in the entries above. Not yet confirmed: that a reminder reaches the owner's phone (issue #5 stays open).
+
+### YouTube reminders moved (owner, 31 Dec 2026, 13:21 EAT)
+- The owner uploaded the used-car Short (29 A) by hand on 31 Dec. It is live on the channel.
+- Moved to today at the owner's request: 30 A to 13:35, film 31 B to 14:00. 1 A stays on 1 Jan 07:30.
+- So 3 and 4 Jan are free on YouTube again: the videos A of those days go to YouTube as usual. This replaces "do not go to YouTube (slot taken)" above.

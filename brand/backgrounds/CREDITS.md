@@ -236,3 +236,15 @@ All photos: Unsplash License (https://unsplash.com/license): free for commercial
 | floor-oak-grey_01.jpg | Pexels user introspectivedsgn | https://www.pexels.com/photo/rustic-grey-oak-wood-floor-texture-close-up-41253596/ | 3593x2400 | Pexels License; grey oak |
 | office-carpet-tiles_01.jpg | Mike van Schoonderwalt | https://www.pexels.com/photo/an-interior-of-an-office-hallway-5511093/ | 3600x2400 | Pexels License; carpet tiles in an office |
 | truck-tarpaulin-india_01.jpg | Pexels user shantumsingh | https://www.pexels.com/photo/heavy-cargo-trucks-on-indian-highway-29057946/ | 3900x2600 | Pexels License; Ashok Leyland truck with a covered load, India |
+
+## Added 31 Dec 2026 (no people; cartons, electrical equipment, cable reels, welding sparks)
+
+| File | Photographer | Source | Size | Licence and notes |
+|---|---|---|---|---|
+| cartons-stack-tall_01.jpg | Pexels user ihsanaditya | https://www.pexels.com/photo/stacked-boxes-in-a-warehouse-10834810/ | 2507x2600 | Pexels License; cropped to leave out product brands |
+| transformers-row_01.jpg | Pexels user princess-2150885580 | https://www.pexels.com/photo/high-voltage-electrical-transformers-outdoors-41112160/ | 3900x2600 | Pexels License; three transformers |
+| switchgear-grey_01.jpg | Shameer Vayalakkad Hydrose | https://www.pexels.com/photo/industrial-electrical-control-room-interior-33706880/ | 4080x2288 | Pexels License; switchgear room |
+| switchgear-blue_01.jpg | Pexels user vjanodic | https://www.pexels.com/photo/industrial-electrical-control-panel-room-39639325/ | 2400x3200 | Pexels License; blue control panels |
+| cable-reels-blue_01.jpg | Pexels user jahratreza | https://www.pexels.com/photo/close-up-of-industrial-cable-reels-outdoors-39375818/ | 3900x2600 | Pexels License; large cable reels |
+| insulators-colour_01.jpg | Pexels user didsss | https://www.pexels.com/photo/colorful-high-voltage-power-transformer-7867328/ | 3900x2600 | Pexels License; outdoor substation |
+| welding-sparks-rebar_01.jpg | Pexels user khanshaheb | https://www.pexels.com/photo/steel-frames-sparking-on-welding-rod-12475054/ | 2400x3200 | Pexels License; sparks on steel bars |

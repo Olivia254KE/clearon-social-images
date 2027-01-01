@@ -930,3 +930,10 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 - Corrected set "How LCL works" built: video, still, Story and captions, docs/ready/2027-01-04_a_lcl-explained.json. NOT scheduled: waits for the owner's approval.
 - "How LCL works" set (chakacha; dark opening, paper end; 31 s; offset 4400; containers-sky-lowangle_01, ship-one-cranes_01, warehouse-cartons_01 cropped, yard-lane-evergreen_01, truck-highway-hills_01): one reviewer, 2 rounds, pass. No page link on purpose: the LCL page talks about consolidation. warehouse-cartons_01 shows a person at full size, now in HAS_PEOPLE.
 - Owner approved the LCL video (1 Jan) and asked for more detail and the origin side. Rebuilt: 9 scenes, 54 s, chakacha, offset 4600; canton-tower_01, bagged-material-warehouse_01, container-doors-lowangle_01 and terminal-aerial_02 added. Sources: exw-vs-fob-china-to-kenya, lcl-shipping-china-to-kenya, import-declaration-form-kenya, advance-cargo-declaration-kenya, bill-of-lading-kenya-imports, owner. To be scheduled by the 3 Jan main run as 4 Jan A (see INSIGHTS.md).
+
+### Scheduled by publish.py (2027-01-01 20:52 EAT)
+- instagram 2027-01-02T18:00 2 B: 6b37e7c25491fab35044e9ce
+- instagram 2027-01-02T20:30 2 E: 6b37e7c25871fb99d58a7892
+- instagram 2027-01-02T08:00 2 A Story: 6b37e7c27dc5efb2735a9425
+- instagram 2027-01-02T18:30 2 B Story: 6b37e7c3392b2fb2d3d28893
+- Evening check 1 Jan: scheduled 4 held Instagram posts for 2 Jan (B, E, Story A, Story B); none still held.

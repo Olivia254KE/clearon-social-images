@@ -918,3 +918,9 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 6. Seasonal: dates before Ramadan (expected about 8 February 2027, subject to the moon).
 7. Empty in the next 2 days: 3 Jan, for the next main run (Sunday recap).
 8. Owner action: nothing new; see "For the owner" above.
+
+### Owner correction (1 Jan 2027, 10:22 EAT): 1 A "Sharing a container?" withdrawn
+- Wrong: it mixed LCL with group consolidation, which Clearon does not offer. Rule added to CLAUDE.md section 8 and INSIGHTS.md.
+- Stopped before publishing (moved to Buffer drafts; do not schedule again): X 10:30 6b35d6c16fcef7f14c55a780, Facebook 13:00 6b35d6c20ddb17bb3e3a2f2d. Those two slots stay empty today.
+- Already out, Buffer can't remove them, the owner deletes them by hand: Instagram Story 08:01 6b3696a15ba8f61323969306, TikTok 10:02 6b35d68cbb0f54f22da9efbc, Instagram Reel 10:04 6b35d68c2d966fc1e3fbec73. The YouTube reminder went out at 07:30 (6b35f4b01ce30ac4b75185bd): not to be published, or to be deleted if it was.
+- Nothing scheduled or held for 2 January uses this topic.

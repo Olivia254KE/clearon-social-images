@@ -127,6 +127,11 @@ How to do it (set up 23 Dec from that request):
   4. They are surprised by destination inspection at a penalty when PVoC was missed. (Page: what-happens-if-you-ship-goods-to-kenya-without-a-certificate-of-conformity-...)
   Customers are inquisitive: explain plainly, one idea per post, never as if the reader should have known.
 
+## OWNER FEEDBACK, 1 Jan 2027: LCL is not group consolidation (keep in every weekly rewrite)
+- The 1 Jan A video "Sharing a container? KRA wants your name" was wrong: it applied KRA's consolidated-cargo rules to LCL. Clearon does direct
+  importation only (FCL and LCL, full documents, normal clearance) and does not want group consolidation advertised. Rule: CLAUDE.md section 8.
+- Leave that video out of performance comparisons and out of the Sunday recap.
+
 ## OWNER FEEDBACK, 23 Dec 2026: video test (keep in every weekly rewrite until decided)
 - Owner approved: videos A and B on Facebook as Reels in place of the stills, video B on LinkedIn, no Facebook Stories.
 - Two-week test: Facebook from 24 Dec 2026, LinkedIn from 25 Dec 2026, to 7 Jan 2027. In the weekly review, compare reach

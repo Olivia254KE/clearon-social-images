@@ -2,13 +2,13 @@
  {
   "date": "2027-01-04",
   "letter": "a",
-  "status": "WAITING FOR THE OWNER'S APPROVAL. Do not schedule before the owner says yes.",
+  "status": "APPROVED by the owner on 1 Jan 2027, with more detail and the origin side added. Video A of Monday 4 Jan 2027.",
   "title": "How LCL works: shared container, normal customs clearance",
-  "yt_title": "How LCL shipping to Kenya works: shared container, normal customs clearance",
-  "video_offset": 4400,
-  "long": "Your order doesn't fill a container? You can ship it LCL, which means less than container load. 🚢\n\nWhat LCL changes is the sea journey, not your customs clearance:\n1. Your goods sail in the same container as other importers' cargo\n2. At Mombasa, the container goes to a container freight station (CFS), where each importer's cargo is separated\n3. Your goods are then cleared as normal, through the same customs process as a full container\n\nSo the documents are the same too:\n• Import Declaration Form, before shipping\n• Advance Cargo Declaration, before loading\n• Commercial invoice and packing list\n• Bill of lading\n• Certificate of origin\n• Export declaration\n• Marine insurance from a Kenya-licensed insurer\n• Certificate of conformity and permits, only for goods that need them\n\nChecked January 2027.\n\nLCL can suit a planned restock between full containers, machinery parts, or a trial order of a new line.\n\nChat with us on WhatsApp: send the commercial invoice and packing list, and we'll check the duties, taxes and permits and prepare your quotation.",
-  "short": "LCL (less than container load) means a shared container, not a different customs process. At Mombasa your cargo is separated at a container freight station, then cleared as normal with full documents. WhatsApp us your invoice and packing list before it ships.",
-  "x": "LCL (less than container load): a shared container, normal clearance, full documents. Send us your invoice and packing list before it ships.",
+  "yt_title": "How LCL shipping to Kenya works: from your supplier to your site, step by step",
+  "video_offset": 4600,
+  "long": "Your order doesn't fill a container? You can ship it LCL, which means less than container load. Here is the whole journey, from your supplier to your site. 🚢\n\nAT ORIGIN\n1. Agree the term. On FOB, your supplier delivers the goods and clears them for export. On EXW, collection and export are on your side: from China, we handle the export customs for you.\n2. Measure and weigh. LCL starts from 1 cubic metre and is usually charged by volume or weight, whichever is greater. Check the carton sizes and weights on the packing list: if the cargo measures more than declared, you can be billed again.\n3. Collect the supplier's papers: commercial invoice, packing list, certificate of origin and export declaration.\n4. Arrange the papers for Kenya: Import Declaration Form before shipping, Advance Cargo Declaration before loading, and marine insurance from a Kenya-licensed insurer. Some goods also need a certificate of conformity or a permit.\n\nAT SEA\n5. Your goods sail in one container with other importers' cargo. You normally get your own house bill of lading, so check every detail on it.\n\nAT MOMBASA\n6. The container goes to a container freight station (CFS), where your cargo is taken out and identified as yours.\n7. Your goods clear through the same customs process as a full container, with duty and taxes worked out on your own goods.\n\nTHEN TO YOU\n8. We coordinate delivery to your site, or pickup.\n\nChecked January 2027.\n\nFrom China, India, Dubai, the UK or anywhere else: chat with us on WhatsApp and send the commercial invoice and packing list. We'll check the duties, taxes and permits and prepare your quotation.",
+  "short": "LCL (less than container load), from supplier to site. At origin: agree EXW or FOB, measure, weigh, get the papers. At sea: one container, other importers' cargo too. At Mombasa: your cargo is separated, then cleared like a full container. WhatsApp us your invoice and packing list before it ships.",
+  "x": "LCL (less than container load): papers ready at origin, one shared container at sea, separated at Mombasa, then cleared like a full container. Send us your invoice and packing list before it ships.",
   "hashtags": [
    "LCL",
    "SeaFreight",
@@ -20,13 +20,13 @@
   "images": [
    {
     "path": "posters/2027-01-04_a_lcl-explained.jpg",
-    "alt": "LCL explained. Shared container, normal clearance. Your goods sail with other importers' cargo, are separated at a container freight station at Mombasa, then clear through the same customs process as a full container. Photo of blue and orange containers."
+    "alt": "LCL, less than container load: shared container, normal clearance. At origin, EXW or FOB agreed, cargo measured, papers ready; at sea, in one container with other importers' cargo; at Mombasa, separated at a container freight station; customs, the same process as a full container; then delivery or pickup coordinated. Photo of blue and orange containers."
    }
   ],
   "video": "posters/videos/2027-01-04_a_lcl-explained.mp4",
   "story": {
    "path": "posters/stories/2027-01-04_a_lcl-explained_story.jpg",
-   "alt": "LCL explained: shared container, normal clearance, full documents"
+   "alt": "LCL from origin to your site: papers ready at origin, shared container at sea, separated at Mombasa, cleared like a full container, delivery or pickup coordinated"
   }
  }
 ]

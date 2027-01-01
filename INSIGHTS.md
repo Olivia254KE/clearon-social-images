@@ -132,7 +132,12 @@ How to do it (set up 23 Dec from that request):
   importation only (FCL and LCL, full documents, normal clearance) and does not want group consolidation advertised. Rule: CLAUDE.md section 8.
 - The 15 Dec B post "Buying from 3 Alibaba suppliers? Make it one shipment" is withdrawn too: it attracts the same customers. No multi-supplier
   consolidation posts.
-- A corrected LCL set is in docs/ready/2027-01-04_a_lcl-explained.json. Schedule it only after the owner has approved it.
+- [ ] **Corrected LCL set, approved by the owner on 1 Jan 2027: use it as Monday 4 January's A** (54 s video, still, Story; already reviewed). The Sunday
+  3 January main run copies docs/ready/2027-01-04_a_lcl-explained.json into masters.json as letter "a" and schedules it in the normal A slots, YouTube
+  reminder included. It has no page link on purpose (the website's LCL page talks about consolidation): keep it so, and set the Story link in posts.json to
+  https://wa.me/254115007849. Don't make another A that day, and don't use its photos on 3 January. Tick when scheduled.
+- Owner, 1 Jan: the first version "used too little information" and left out the origin side. Educational videos may run 45-60 s with 8-9 scenes when the
+  subject is a process, and should cover the whole journey: origin, sea, Mombasa, clearance, delivery.
 - Leave that video out of performance comparisons and out of the Sunday recap.
 
 ## OWNER FEEDBACK, 23 Dec 2026: video test (keep in every weekly rewrite until decided)

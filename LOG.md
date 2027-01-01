@@ -871,3 +871,50 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 - instagram 2027-01-01T08:00 1 A Story: 6b3696a15ba8f61323969306
 - instagram 2027-01-01T18:30 1 B Story: 6b3696a157624d7ef750efbf
 - Evening check 31 Dec: scheduled 4 held Instagram posts for 1 Jan (18:00 B, 20:30 E, Stories 08:00 and 18:30); nothing still held.
+
+### Scheduled by publish.py (2027-01-01 07:09 EAT)
+- instagram 2027-01-02T07:30 2 A: 6b3726ef392b2fb2d3807428
+- tiktok 2027-01-02T07:30 2 A: 6b3726ef7dc5efb273073c98
+- youtube 2027-01-02T07:30 2 A: 6b3726f0392b2fb2d3807429
+- instagram 2027-01-02T10:00 2 C: 6b3726f057624d7ef78c30ae
+- tiktok 2027-01-02T10:00 2 C: 6b3726f04ded4d9c91bfd2d0
+- instagram 2027-01-02T13:00 2 D: 6b3726f11ce30ac4b7d4e884
+- tiktok 2027-01-02T13:00 2 D: 6b3726f27dc5efb273073d53
+- tiktok 2027-01-02T18:00 2 B: 6b3726f25871fb99d538bd92
+- tiktok 2027-01-02T20:30 2 E: 6b3726f34ded4d9c91bfd2df
+
+### Scheduled this run, Buffer connector (2027-01-02)
+- x 08:00 link 6b3727245871fb99d538d6b4; facebook 10:00 link 6b3727271ce30ac4b7d4fd1e; x 10:30 A 6b3727277dc5efb2730746c3; linkedin 11:00 link 6b37272885d68a419c023f51; x 12:00 C 6b37272857624d7ef78c43e5; facebook 13:00 A 6b37272985d68a419c023f55; linkedin 13:00 RETRY flooring PDF 6b372729392b2fb2d3808486; facebook 17:00 C 6b37272a392b2fb2d3808487; linkedin 17:00 B 6b37272a1ce30ac4b7d4fd2a; x 17:00 B 6b37272b1ce30ac4b7d4fd80; facebook 20:00 B 6b37272c57624d7ef78c48fc; x 20:00 D 6b37272c5871fb99d538d7d2.
+- Held in held.json (4, Instagram at 10 posts): 2 B Reel 18:00, E 20:30, Story A 08:00, Story B 18:30.
+
+## 2027-01-02 (Sat) set, built in the 1 Jan main run
+- 2 A `posters/2027-01-02_a_dates-window.jpg`: EDUCATIONAL "Dates at 0% duty. Until 28 Feb.": step chart, HS 0804.10.00, 0% in January and February 2027, 25% from 1 March; a ship that docks in March pays 25%. EAC Gazette 30 June 2026, item 304, read today; dates-dark-pile_01. Lane: Dubai. Source: importing-dates-from-dubai-to-kenya/. QA: pass.
+- Story A `posters/stories/2027-01-02_a_dates-window_story.jpg` (IG sticker: dates page). QA: pass.
+- 2 A video `posters/videos/2027-01-02_a_dates-window.mp4` (+ _cover.jpg): coastal; light opening, photo end; 28 s; offset 4600; dates-dark-pile_01, dates-golden_01, port-aerial-berth_01, dates-stalks_01. Scenes: dates, 1 March, March arrival, papers. QA: fixed (heading overlapped the list, rate-free opening, fuller source line with every rate).
+- 2 B `posters/2027-01-02_b_racking-code.jpg`: CTA "Is your pallet racking furniture?": heading 94.03 or 73.08, the design decides; send drawings, load tables, fixing details; racking-aisle-blue_01. Lane: worldwide. Source: clearing-agent-for-forklift-racking-suppliers-kenya/. QA: pass.
+- Story B `posters/stories/2027-01-02_b_racking-code_story.jpg` (IG sticker: wa.me). QA: pass.
+- 2 B video `posters/videos/2027-01-02_b_racking-code.mp4` (+ _cover.jpg): cinematic; photo opening, navy end; 25 s; offset 4300; racking-aisle-blue_01, racking-red-front_01, racking-white-frame_01, racking-yellow-forklift_01. QA: pass.
+- 2 C `posters/2027-01-02_c_aeo-site.jpg`: DID YOU KNOW "Your container, checked at your own site" (AEO status; 3 years operating, audited accounts, duty unchanged); container-maersk-road_01. Lane: compliance. Source: authorised-economic-operator-kenya/. QA: fixed (heading "What you need").
+- 2 D CAROUSEL, 6 slides `posters/2027-01-02_d_lifting-gear_01..06.jpg`: CHECKLIST "Which number lifts the load?": breaking force against working load limit, certificate per reel, markings, one invoice line each; wire-rope-coils_01, crane-hook-yellow_01, crane-hook-bluesky_01, crane-ball-hook_01. Lane: India. Source: importing-wire-ropes-and-lifting-gear-from-india-to-kenya/. PDF made, not posted (LinkedIn slot used by the retry). QA: fixed (slide 2 crop; slides 3 and 4 new photos).
+- 2 E `posters/2027-01-02_e_ceiling-load.jpg`: QUICK TIP "Space left. Weight gone.": 1,000 gypsum boards about 26 t (example), light goods above; drywall-studs_01. Lane: China. Source: importing-gypsum-boards-from-china-to-kenya/. QA: fixed (worker cropped out of the photo, new layout).
+- 2 link: avocado oil season closed for processors since 30 Oct 2026, only verified stocks cleared (AFA notice 28 Oct 2026, confirmed in Nation and Kenyans.co.ke). Lane: exports. Source: exporting-avocado-oil-from-kenya/. QA: pass.
+- New devices today: step chart for a date-limited rate, two offset code cards on a racking aisle, left photo rail, weight and space bars. Avoid next week: step chart, left photo rail.
+- Not used, free for later: gypsum filler at 25% and steel frame by weight (rates not checked), shackles against rope duty, forklift at 0%, agricultural equipment season planning.
+
+### Failures (1 Jan main run)
+- linkedin 2026-12-31 13:00, flooring PDF (6b348426ee76f8b08e4aa7ba): Buffer "An unknown error has occurred". Retried once as `posters/docs/2026-12-31_d_flooring-core_v2.pdf` on 2 Jan 13:00, page re-read, link without tracking tags. Do not retry again.
+- No other new failed posts.
+
+### For the owner (1 Jan 2027)
+- Issue #4 looks done: both used-vehicle pages now give 1 January 2020 as the cut-off. The owner can close it.
+- Still open: cable seizure date on the electrical equipment page (issue #6, still says August 2026 today); YouTube reminders (issue #5); Buffer connector upload permission (issue #3). Posting by link still works (12 of 12 today).
+
+### Summary (main run 2027-01-01 06:51)
+1. Push check: OK ("Everything up-to-date"). 18 of 18 media links answer 200.
+2. Quality gate: 4 single images, a 6-slide carousel, 2 Stories, 2 videos, the flooring retry and captions; one fresh reviewer, 2 rounds. Passed first time: A and B stills, both Stories, video B, link post, retry. Fixed: video A, C, D, E, X caption for A (its last three words were added as the reviewer asked, not re-reviewed). Dropped: none. Music was measured, not heard.
+3. Slots for Sat 2 Jan: 21 set (Instagram 3, TikTok 5, X 5, Facebook 4, LinkedIn 3, YouTube 1 reminder set); 4 Instagram posts held for the 20:51 check. Fri 1 Jan was already full.
+4. New creative: see the devices line. Photos added: 12 (CREDITS.md).
+5. Failed posts: one LinkedIn PDF from 31 Dec, retried once (above).
+6. Seasonal: dates before Ramadan (expected about 8 February 2027, subject to the moon).
+7. Empty in the next 2 days: 3 Jan, for the next main run (Sunday recap).
+8. Owner action: nothing new; see "For the owner" above.

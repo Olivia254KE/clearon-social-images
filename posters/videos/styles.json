@@ -312,5 +312,31 @@
 "iris",
 "doors"
 ]
+},
+{
+"file": "2027-01-02_b_racking-code.mp4",
+"mood": "cinematic",
+"intro": "photo",
+"end": "navy",
+"transitions": [
+"slide",
+"cut",
+"doors",
+"iris",
+"stack"
+]
+},
+{
+"file": "2027-01-02_a_dates-window.mp4",
+"mood": "coastal",
+"intro": "light",
+"end": "photo",
+"transitions": [
+"pan",
+"stack",
+"cut",
+"doors",
+"iris"
+]
 }
 ]

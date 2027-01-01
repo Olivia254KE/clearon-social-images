@@ -248,3 +248,20 @@ All photos: Unsplash License (https://unsplash.com/license): free for commercial
 | cable-reels-blue_01.jpg | Pexels user jahratreza | https://www.pexels.com/photo/close-up-of-industrial-cable-reels-outdoors-39375818/ | 3900x2600 | Pexels License; large cable reels |
 | insulators-colour_01.jpg | Pexels user didsss | https://www.pexels.com/photo/colorful-high-voltage-power-transformer-7867328/ | 3900x2600 | Pexels License; outdoor substation |
 | welding-sparks-rebar_01.jpg | Pexels user khanshaheb | https://www.pexels.com/photo/steel-frames-sparking-on-welding-rod-12475054/ | 2400x3200 | Pexels License; sparks on steel bars |
+
+## Added 1 Jan 2027 (no people; dates, pallet racking, wire rope and lifting hooks, drywall)
+
+| File | Photographer | Source | Size | Licence and notes |
+|---|---|---|---|---|
+| dates-dark-pile_01.jpg | engin akyurt | https://unsplash.com/photos/pile-of-dried-dates-at-a-market-S5xCObZtTZk | 2400x3200 | Unsplash License; pile of dark dried dates |
+| dates-golden_01.jpg | Mustafa akın | https://unsplash.com/photos/a-pile-of-dried-dates-1VZi7-YH_DY | 3200x2134 | Unsplash License; golden dates |
+| dates-stalks_01.jpg | Pexels user radwanmenzer | https://www.pexels.com/photo/bunches-of-date-palm-stalks-with-ripe-fruits-17877599/ | 3200x2133 | Pexels License; dates on cut stalks |
+| racking-aisle-blue_01.jpg | Ruchindra Gunasekara | https://unsplash.com/photos/large-warhause-GK8x_XCcDZg | 2400x3200 | Unsplash License; tall racking aisle |
+| racking-red-front_01.jpg | Rack Manufacturing Expert | https://unsplash.com/photos/a-large-warehouse-filled-with-lots-of-shelves-wHfvgx506PM | 3200x2400 | Unsplash License; red and white pallet racking |
+| racking-white-frame_01.jpg | Petr | https://unsplash.com/photos/white-metal-frame-on-white-floor-hgBbLfOWowQ | 3200x2134 | Unsplash License; part-empty racking frame |
+| racking-yellow-forklift_01.jpg | AFINIS Group | https://unsplash.com/photos/a-large-warehouse-filled-with-lots-of-pallets-OnbSOhz0oig | 3200x2133 | Unsplash License; yellow racking and a forklift |
+| wire-rope-coils_01.jpg | Jalal Ajmal | https://unsplash.com/photos/a-close-up-of-a-coil-of-wires-LMTyPzondZQ | 2403x3200 | Unsplash License; coiled steel rope |
+| crane-hook-bluesky_01.jpg | Bence Rubányi | https://unsplash.com/photos/f1i2YDxNIyY | 2133x3200 | Unsplash License; hook on a crane arm |
+| crane-hook-yellow_01.jpg | Sean Thoman | https://unsplash.com/photos/MAiWJ634gCA | 3200x2133 | Unsplash License; workshop crane hook |
+| crane-ball-hook_01.jpg | Justin Wilkens | https://unsplash.com/photos/5ZcIKtSCZHo | 2400x3200 | Unsplash License; ball hook on a crane line |
+| drywall-studs_01.jpg | Olek Buzunov | https://unsplash.com/photos/N-CJHuo04Ao | 1638x3200 | Unsplash License; gypsum boards; cropped to leave out a worker |

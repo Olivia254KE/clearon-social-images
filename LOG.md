@@ -924,3 +924,7 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 - Stopped before publishing (moved to Buffer drafts; do not schedule again): X 10:30 6b35d6c16fcef7f14c55a780, Facebook 13:00 6b35d6c20ddb17bb3e3a2f2d. Those two slots stay empty today.
 - Already out, Buffer can't remove them, the owner deletes them by hand: Instagram Story 08:01 6b3696a15ba8f61323969306, TikTok 10:02 6b35d68cbb0f54f22da9efbc, Instagram Reel 10:04 6b35d68c2d966fc1e3fbec73. The YouTube reminder went out at 07:30 (6b35f4b01ce30ac4b75185bd): not to be published, or to be deleted if it was.
 - Nothing scheduled or held for 2 January uses this topic.
+
+### Owner answers (1 Jan 2027): 15 Dec post withdrawn, corrected LCL video requested
+- No more posts about combining several suppliers' goods in China (CLAUDE.md section 8). Live copies of 15 Dec B for the owner to delete by hand: X 17:00 6b1f6bba409ff95798adabf0, Instagram Reel 18:00 6b1f7971409ff95798b197bd, TikTok 18:00 6b1f6b8e5764005428baadb0, Facebook 20:00 6b20bd3ff0389ed5ed42a483. Stories have expired.
+- Corrected set "How LCL works" built: video, still, Story and captions, docs/ready/2027-01-04_a_lcl-explained.json. NOT scheduled: waits for the owner's approval.

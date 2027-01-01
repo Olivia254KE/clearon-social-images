@@ -130,6 +130,9 @@ How to do it (set up 23 Dec from that request):
 ## OWNER FEEDBACK, 1 Jan 2027: LCL is not group consolidation (keep in every weekly rewrite)
 - The 1 Jan A video "Sharing a container? KRA wants your name" was wrong: it applied KRA's consolidated-cargo rules to LCL. Clearon does direct
   importation only (FCL and LCL, full documents, normal clearance) and does not want group consolidation advertised. Rule: CLAUDE.md section 8.
+- The 15 Dec B post "Buying from 3 Alibaba suppliers? Make it one shipment" is withdrawn too: it attracts the same customers. No multi-supplier
+  consolidation posts.
+- A corrected LCL set is in docs/ready/2027-01-04_a_lcl-explained.json. Schedule it only after the owner has approved it.
 - Leave that video out of performance comparisons and out of the Sunday recap.
 
 ## OWNER FEEDBACK, 23 Dec 2026: video test (keep in every weekly rewrite until decided)

@@ -1,0 +1,32 @@
+[
+ {
+  "date": "2027-01-04",
+  "letter": "a",
+  "status": "WAITING FOR THE OWNER'S APPROVAL. Do not schedule before the owner says yes.",
+  "title": "How LCL works: shared container, normal customs clearance",
+  "yt_title": "How LCL shipping to Kenya works: shared container, normal customs clearance",
+  "video_offset": 4400,
+  "long": "Your order doesn't fill a container? You can ship it LCL, which means less than container load. 🚢\n\nWhat LCL changes is the sea journey, not your customs clearance:\n1. Your goods sail in the same container as other importers' cargo\n2. At Mombasa, the container goes to a container freight station (CFS), where each importer's cargo is separated\n3. Your goods are then cleared as normal, through the same customs process as a full container\n\nSo the documents are the same too:\n• Import Declaration Form, before shipping\n• Advance Cargo Declaration, before loading\n• Commercial invoice and packing list\n• Bill of lading\n• Certificate of origin\n• Export declaration\n• Marine insurance from a Kenya-licensed insurer\n• Certificate of conformity and permits, only for goods that need them\n\nChecked January 2027.\n\nLCL can suit a planned restock between full containers, machinery parts, or a trial order of a new line.\n\nChat with us on WhatsApp: send the commercial invoice and packing list, and we'll check the duties, taxes and permits and prepare your quotation.",
+  "short": "LCL (less than container load) means a shared container, not a different customs process. At Mombasa your cargo is separated at a container freight station, then cleared as normal with full documents. WhatsApp us your invoice and packing list before it ships.",
+  "x": "LCL (less than container load): a shared container, normal clearance, full documents. Send us your invoice and packing list before it ships.",
+  "hashtags": [
+   "LCL",
+   "SeaFreight",
+   "KenyaImports",
+   "CustomsClearance",
+   "Mombasa",
+   "ClearonLogistics"
+  ],
+  "images": [
+   {
+    "path": "posters/2027-01-04_a_lcl-explained.jpg",
+    "alt": "LCL explained. Shared container, normal clearance. Your goods sail with other importers' cargo, are separated at a container freight station at Mombasa, then clear through the same customs process as a full container. Photo of blue and orange containers."
+   }
+  ],
+  "video": "posters/videos/2027-01-04_a_lcl-explained.mp4",
+  "story": {
+   "path": "posters/stories/2027-01-04_a_lcl-explained_story.jpg",
+   "alt": "LCL explained: shared container, normal clearance, full documents"
+  }
+ }
+]

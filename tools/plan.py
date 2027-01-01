@@ -45,7 +45,7 @@ def log_lines():
 
 
 # owner, 22 Dec 2026: no photos with clearly visible people who are not part of Clearon
-HAS_PEOPLE = {'tractor-field_01', 'mangoes-crates_01', 'air-night-apron_01', 'water-pumps_01', 'caliper-measuring_01'}
+HAS_PEOPLE = {'tractor-field_01', 'mangoes-crates_01', 'air-night-apron_01', 'water-pumps_01', 'caliper-measuring_01', 'warehouse-cartons_01'}
 
 
 def recent_usage(days_photo=7, days_page=28):

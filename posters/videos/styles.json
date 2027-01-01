@@ -338,5 +338,19 @@
 "doors",
 "iris"
 ]
+},
+{
+"file": "2027-01-04_a_lcl-explained.mp4",
+"mood": "chakacha",
+"intro": "dark",
+"end": "paper",
+"transitions": [
+"slide",
+"stack",
+"cut",
+"iris",
+"doors",
+"pan"
+]
 }
 ]

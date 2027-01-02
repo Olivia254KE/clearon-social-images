@@ -265,3 +265,15 @@ All photos: Unsplash License (https://unsplash.com/license): free for commercial
 | crane-hook-yellow_01.jpg | Sean Thoman | https://unsplash.com/photos/MAiWJ634gCA | 3200x2133 | Unsplash License; workshop crane hook |
 | crane-ball-hook_01.jpg | Justin Wilkens | https://unsplash.com/photos/5ZcIKtSCZHo | 2400x3200 | Unsplash License; ball hook on a crane line |
 | drywall-studs_01.jpg | Olek Buzunov | https://unsplash.com/photos/N-CJHuo04Ao | 1638x3200 | Unsplash License; gypsum boards; cropped to leave out a worker |
+| truck-wideload-usa_01.jpg | Pexels user r9media | https://www.pexels.com/photo/heavy-duty-truck-carrying-construction-equipment-40906554/ | 3020x3200 | Pexels License; American low-loader; rental company name and phone removed from the door |
+| truck-peterbilt-yellow_01.jpg | Pexels user r9media | https://www.pexels.com/photo/vibrant-yellow-dump-truck-on-sunny-road-40380187/ | 3066x2400 | Pexels License; American tipper truck |
+| graders-lowloader-dirt_01.jpg | Pexels user construccion-total | https://www.pexels.com/photo/cargo-truck-transporting-a-heavy-machinery-5961982/ | 3206x2400 | Pexels License; grader on a low-loader, dirt road; rental company sign painted out |
+| mesh-rolls-stacked_01.jpg | Pexels user joselyn-diaz | https://www.pexels.com/photo/coiled-steel-wire-mesh-rolls-in-warehouse-38280705/ | 2592x1728 | Pexels License; stacked welded mesh rolls |
+| mesh-welded-roll_01.jpg | Pexels user willians-huerta | https://www.pexels.com/photo/close-up-of-steel-wire-mesh-roll-36398139/ | 3600x2400 | Pexels License; welded mesh close-up (not used yet) |
+| chainlink-shadow_01.jpg | Pexels user thanh-nguy-n | https://www.pexels.com/photo/close-up-of-chain-link-fence-with-shadows-31832146/ | 2959x2219 | Pexels License; chain link (not used yet) |
+| pigment-paste-mixing_01.jpg | Pexels user mittalchemplast | https://www.pexels.com/photo/industrial-pigment-mixing-process-in-india-41552148/ | 3600x2400 | Pexels License; pigment paste being mixed |
+| grinding-disc-sparks_01.jpg | Pexels user gun-play | https://www.pexels.com/photo/close-up-of-angle-grinder-with-sparks-flying-38837874/ | 2375x3200 | Pexels License; grinder disc and sparks; gloved hand darkened out |
+| steel-tanks-brewery_01.jpg | Pexels user nc-farm-bureau-mark | https://www.pexels.com/photo/steel-tanks-in-brewery-17765433/ | 3600x2400 | Pexels License; rows of stainless steel tanks |
+| process-pipes-steel_01.jpg | Pexels user policarpo-brito | https://www.pexels.com/photo/stainless-steel-industrial-equipment-in-a-factory-33514501/ | 3598x2400 | Pexels License; stainless process pipes (not used yet) |
+| refrigeration-compressor_01.jpg | Pexels user cimco-refrigeration | https://www.pexels.com/photo/industrial-refrigeration-system-in-burlington-facility-39365171/ | 1816x2420 | Pexels License; industrial refrigeration compressor (teal machine: use in grey) |
+| drinks-crates-stacked_01.jpg | Pexels user pixabay | https://www.pexels.com/photo/pile-of-beverage-crates-533353/ | 3600x2400 | Pexels License; stacked drinks crates |

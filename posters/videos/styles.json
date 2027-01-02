@@ -356,5 +356,33 @@
 "cut",
 "iris"
 ]
+},
+{
+"file": "2027-01-03_b_three-rulebooks.mp4",
+"mood": "highlife",
+"intro": "light",
+"end": "photo",
+"transitions": [
+"doors",
+"iris",
+"slide",
+"pan",
+"cut",
+"stack"
+]
+},
+{
+"file": "2027-01-03_a_week-tips.mp4",
+"mood": "gengetone",
+"intro": "photo",
+"end": "paper",
+"transitions": [
+"cut",
+"doors",
+"iris",
+"slide",
+"pan",
+"stack"
+]
 }
 ]

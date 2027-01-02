@@ -2,86 +2,6 @@
 
 Note (2026-11-18 run 1): clearonlogistics.co.ke could not be reached from the session (web fetch blocked), so no article-specific figures were used. Facts below are standard trade definitions only. The Claude Docs content plan connector was not available; fallback article list used.
 
-## Assets made in run 2026-12-18 06:51 (cloud scheduled task; Sat 19 Dec set)
-Push check: OK (main = origin/main after fetch; dry-run "Everything up-to-date"). Metricool not used. Claude Docs not read (lane cycling per CLAUDE.md §5). No Buffer API keys: queues read and posts sent through the Buffer MCP connectors (plan.py --scheduled; publish.py schedule --via mcp).
-Pages read this run: importing-footwear-from-china-to-kenya, importing-steel-products-from-india-to-kenya, exporting-honey-from-kenya, q1-2027-import-planning-checklist-kenya, importing-perfumes-from-dubai-to-kenya, importing-agricultural-machinery-from-india-to-kenya (also fetched, unused: exporting-cut-flowers-from-kenya, epr-import-certificate-kenya, sitemaps).
-Lanes 19 Dec: China footwear/sector (A), India steel/sector (B), exports from Kenya, honey (C), China seasonal, Chinese New Year (D), Dubai perfume (E). Link posts: India agricultural machinery.
-Chinese New Year 2027 = 6 Feb 2027, re-confirmed by web search this run (Farmers' Almanac, Office Holidays).
-Photos (none used 12–18 Dec, checked against LOG prose): terminal-aerial_01 (A, Story A, A video), containers-dark-sky_01 (B rail, Story B, B video), container-stack-texture_01 (C), yard-night-aerial_01 (D slide 1). E and D slides 2–7 have no photo. No new photos added (search hosts still unreachable, issue #1; not retried). Reviewer note: containers-dark-sky_01 comes from the same orange low-angle shoot as containers-teal-sky_01 (14 Dec E), so don't use the two within a week of each other.
-Tool note: plan.py's "photos free" list wrongly included photos used 17–18 Dec (sts-crane-portrait_01, ship-aerial_01, air-night-apron_01, container-trailer-sky_01). It only matches photo names on lines that carry an ISO date, so the "Photos (…)" prose lines are missed. Check the photos by hand until this is fixed.
-- 19 A `posters/2026-12-19_a_shoe-brands.jpg`: EDUCATIONAL "Branded shoes from China? Declare the brand." Woven brand label (™ ®, stitched border) on the photo: footwear, HS chapter 64, brand rights checked at import, on the ACA's Phase II list since 1 May 2023. Two icon points: declare the trademarks on KenTrade's single window when the IDF is applied for, and the ACA import permit is processed there; buy only genuine stock from authorised suppliers, since counterfeits face seizure, forfeiture or prosecution. Plus "Own-brand or unbranded stock? Declare it clearly too." Source: importing-footwear-from-china-to-kenya/. QA: fixed (r1 hang tag repeated 14 Dec C → woven label; scrim seam feathered).
-- Story A `posters/stories/2026-12-19_a_shoe-brands_story.jpg` (cue "Tap the link for all 7 footwear checks" above the sticker zone). QA: fixed (r1 tag + scrim; r2 logo scrim, self-checked). Not scheduled this run (Instagram/Facebook cap; Stories are skipped first per INSIGHTS).
-- 19 A video `posters/videos/2026-12-19_a_shoe-brands.mp4` (+ _cover.jpg): seed 20261220; wipe; pluck; 7 s; 13.6 s; offset 5100; headline "Branded shoes? Declare it"; tagline "FROM CHINA · CLEARED AND DELIVERED". QA: fixed (re-rendered from the fixed A).
-- 19 B `posters/2026-12-19_b_steel-lines.jpg`: CTA "'MS pipes' is not a description" (steel from India). Light paper layout with an orange container photo rail, a struck-through "MS pipes, assorted / 1 lot" invoice line, and chips for what each line needs: product type, steel grade, coated or galvanised, size and wall thickness, length, pieces and bundles, weight, value. Ask: send your supplier's draft invoice before the order is fixed, WhatsApp button. Source: importing-steel-products-from-india-to-kenya/. QA: pass.
-- Story B `posters/stories/2026-12-19_b_steel-lines_story.jpg` (WhatsApp ask and number on the image). QA: pass. Not scheduled yet (cap).
-- 19 B video `posters/videos/2026-12-19_b_steel-lines.mp4` (+ _cover.jpg): seed 20261221; wipe_up; ambient; 7 s; 13.6 s; offset 5100; headline "Steel from India? Read this". QA: pass.
-- 19 C `posters/2026-12-19_c_honey-lab.jpg`: DID YOU KNOW "Exporting honey? The lab report checks 4 things": four honeycomb hexagons (moisture, HMF, diastase, antibiotic and pesticide residues); some destination markets ask for extra tests. Source: exporting-honey-from-kenya/. QA: pass.
-- 19 D CAROUSEL, 7 slides `posters/2026-12-19_d_cny-dates_01..07.jpg`, PDF `posters/docs/2026-12-19_d_cny-dates.pdf`, SEASONAL (Chinese New Year): "Ask every supplier for 4 dates". 02 last day to place orders; 03 last production day; 04 last cargo-ready day; 05 first production day after the holiday, with each date confirmed per factory since closures vary; 06 running late: bring production forward, or move part of the order by air (air costs more per kg but can save a selling window; sea stays economical for planned volume); 07 WhatsApp CTA. Device: a blank date field plus a 4-dot track to a "6 Feb 2027" marker. Source: q1-2027-import-planning-checklist-kenya/. No closure lengths or transit times. QA: fixed (r1 pre-printed 2027 on slides 2–4 → blank year; slide 6 cards sized to content).
-- 19 E `posters/2026-12-19_e_perfume-kebs-ppb.jpg`: THIS OR THAT "Your perfume stock: KEBS or PPB?", as stacked A/B answer strips on paper: A KEBS (everyday cosmetics; a plain fragrance sits on the cosmetic side); B PPB (medicinal claims or pharmacologically active ingredients can cross into Pharmacy and Poisons Board territory); read every box. Source: importing-perfumes-from-dubai-to-kenya/. QA: fixed (r1 OR-seam split repeated 15 Dec C → stacked strips).
-- Link posts (X, FB, LinkedIn): importing-agricultural-machinery-from-india-to-kenya (no single published age-limit standard for used farm equipment, unlike vehicles; valuation draws closer examination; have a condition report and valuation support ready).
-Device note: new devices today: a woven brand label with ™ ®, a struck-through invoice line with spec chips beside a photo rail, a honeycomb hexagon cluster, a blank date field with a 4-dot countdown track, stacked A/B answer strips.
-
-## Scheduled this run (2026-12-18 06:51)
-Quality gate: 12 images + PDF + 2 Stories + 2 videos/covers + 23 captions. One fresh reviewer agent, 2 rounds. r1: B, Story B, C, B video and captions B/D/E/link passed; A, Story A, D, E, the A video and captions A/C were sent back for fixes. r2: A, A video, D, E and caption C passed; Story A's logo scrim and the A alt text got final mechanical fixes, self-checked. Dropped: none.
-Buffer 2:
-- Instagram 19 Dec 07:30 A REEL (6b24b140fe56bf747ce87841); 10:00 C (6b24b161fe56bf747ce88017); 13:00 D carousel (7) (6b24b18ac0c7ba1de1768b0b)
-- TikTok 19 Dec 07:30 A VIDEO (6b24b1409ad967ec1eee1046); 10:00 C (6b24b1619ad967ec1eee216a); 13:00 D carousel (6b24b18b51188606e6119967); 18:00 B VIDEO (6b24b15f1944729d88aa0c3a); 20:30 E (6b24b1a19ad967ec1eee3380)
-- Threads 19 Dec 07:30 A (6b24b14151188606e6117ec1); 10:00 C (6b24b189fe56bf747ce8a1cd); 18:00 B (6b24b15f4487d8c9691f1418)
-Buffer:
-- X 19 Dec 08:00 link agri machinery (6b24b1a24487d8c9691f2aa2); 10:30 A (6b24b14151188606e6117ec2); 12:00 C (6b24b189c0c7ba1de1768af6); 17:00 B (6b24b16051188606e6118510); 20:00 D slides 1, 2, 6, 7 (6b24b18cfe56bf747ce8a1e1)
-- Facebook 19 Dec 10:00 link (6b24b1a31944729d88aa2be0); 13:00 A (6b24b1421944729d88aa0410); 17:00 C (6b24b18ac0c7ba1de1768af8); 20:00 B (6b24b16051188606e6118511)
-- LinkedIn 19 Dec 11:00 link (6b24b1a41944729d88aa2be1); 13:00 A (6b24b14251188606e6117ee6); 17:00 D PDF document (6b24b1a151188606e6119dd1)
-All 23 posts accepted, no errors.
-Held for the 20:51 evening check (10-post caps reached; they free up as today's posts publish): Instagram 19 Dec 08:00 Story A, 18:00 B Reel (posters/videos/2026-12-19_b_steel-lines.mp4), 18:30 Story B (wa.me), 20:30 E; Facebook 19 Dec 08:00 Story A, 18:30 Story B. All assets and captions for these are ready in this entry (captions: reuse the TikTok/Facebook wording with "link in bio" on Instagram).
-Failures: no new error posts. All existing error posts (newest 15 Dec IG Story A) are older than 48 h and were handled in earlier runs. None deleted.
-
-### Summary (main run 2026-12-18 06:51)
-1. Push check: OK (main = origin/main; dry-run "Everything up-to-date"). Assets pushed to main after the gate (commit fe089b0); all 16 raw URLs returned 200.
-2. Quality gate: 12 images + PDF + 2 Stories + 2 videos + 23 captions; one fresh reviewer agent, 2 rounds. Passed first time: B, Story B, C, B video, captions B/D/E/link. Fixed: A (hang tag → woven label, scrim), Story A (scrim, logo scrim), A video (re-rendered), D (blank year on slides 2–4, slide 6 cards), E (OR split → stacked strips), captions A (Threads/X ask, WhatsApp marker, alt text) and C (Threads WhatsApp marker). Dropped: none.
-3. Slots filled for Sat 19 Dec, 23 posts. A: branded shoes from China, declare the brand (China; terminal-aerial_01), IG Reel + TikTok video (wipe, pluck). B: steel from India, "MS pipes" is not a description (India; containers-dark-sky_01), TikTok video (wipe_up, ambient); the IG Reel is held for the evening run. C: honey export lab report, did you know (exports; container-stack-texture_01). D: 7-slide carousel, Chinese New Year, 4 dates to get from your supplier (China, seasonal; yard-night-aerial_01 hook; LinkedIn PDF). E: perfume from Dubai, KEBS or PPB, this or that (Dubai; no photo; TikTok only so far). Link posts: India agricultural machinery. Today (18 Dec) was already full.
-4. New creative: woven brand label, struck-through invoice line with spec chips, honeycomb hexagons, a date field with a 4-dot countdown track, stacked A/B answer strips. Photos added: none.
-5. Failed posts: none new.
-6. Seasonal: 19 D, the Chinese New Year (6 Feb 2027) "get 4 dates from every supplier" carousel. Next: greeting cards on 25 and 26 Dec.
-7. Empty in the next 2 days: Sat 19 Dec IG 08:00 Story A, 18:00 B Reel, 18:30 Story B, 20:30 E, and FB 08:00 Story A, 18:30 Story B. These are blocked by the 10-post caps until today's posts publish, so the 20:51 evening check should fill them from the assets above. Sun 20 Dec (recap carousel) is left for the 19 Dec main run.
-8. Owner action: none new. Still open: the photo search hosts are unreachable (issue #1).
-
-### Scheduled by publish.py (2026-12-18 09:11 EAT)
-- instagram 2026-12-19T18:00 19 B reel: 6b24ce96b91efb231718f571
-- instagram 2026-12-19T20:30 19 E: 6b24ce9653ff05cb29067dac
-- facebook 2026-12-19T08:00 19 Story A (MCP): 6b24cea4081fd37b14a77def
-Held posts from the 18 Dec main run: 3 of 6 scheduled now (IG 18:00 B Reel and 20:30 E via the Buffer API, the first real API posts; FB 08:00 Story A via MCP). IG Story A 08:00, IG Story B 18:30 and FB Story B 18:30 are in held.json for the 20:51 evening check (no room under the 10-post cap until today's posts publish). Captions reused from the reviewed 19 Dec set.
-
-### Scheduled by publish.py (2026-12-18 20:52 EAT)
-- instagram 2026-12-19T08:00 19 Story A: 6b2572dc81f4f96425dc7aa2
-- instagram 2026-12-19T18:30 19 Story B: 6b2572dde7c97fdf6b25bdc2
-- Evening check 18 Dec: scheduled 3 held 19 Dec Stories (IG A, IG B, FB B); nothing still held.
-
-### Scheduled by publish.py (2026-12-19 07:07 EAT)
-- instagram 2026-12-20T07:30 20 A: 6b260300d0c4ec9f2a36155f
-- threads 2026-12-20T07:30 20 A: 6b260301d0c4ec9f2a361560
-- tiktok 2026-12-20T07:30 20 A: 6b2603014d1fecd24a854d72
-- instagram 2026-12-20T10:00 20 C: 6b26030287352906befbc954
-- threads 2026-12-20T10:00 20 C: 6b260302a35e6e409d9c82f8
-- tiktok 2026-12-20T10:00 20 C: 6b260302d0c4ec9f2a361565
-- instagram 2026-12-20T13:00 20 D: 6b260303d0c4ec9f2a361566
-- tiktok 2026-12-20T13:00 20 D: 6b26030326775268ff264e88
-- threads 2026-12-20T18:00 20 B: 6b260304d0c4ec9f2a361567
-- tiktok 2026-12-20T18:00 20 B: 6b2603054d1fecd24a854db1
-- tiktok 2026-12-20T20:30 20 E: 6b260305d0c4ec9f2a36156b
-- x 2026-12-20T08:00 20 link (MCP): 6b26032d4d1fecd24a855c98
-- facebook 2026-12-20T10:00 20 link (MCP): 6b26032fa35e6e409d9c89dd
-- x 2026-12-20T10:30 20 A (MCP): 6b260330d0c4ec9f2a361b28
-- linkedin 2026-12-20T11:00 20 link (MCP): 6b26033126775268ff265a9a
-- x 2026-12-20T12:00 20 C (MCP): 6b26033187352906befbd40d
-- facebook 2026-12-20T13:00 20 A (MCP): 6b2603324d1fecd24a855ca2
-- linkedin 2026-12-20T13:00 20 A PDF (MCP): 6b2603504d1fecd24a85629d
-- facebook 2026-12-20T17:00 20 C (MCP): 6b260350d0c4ec9f2a36250b
-- linkedin 2026-12-20T17:00 20 B (MCP): 6b260351b69b913abb9e6424
-- x 2026-12-20T17:00 20 B (MCP): 6b26035126775268ff2664dd
-- facebook 2026-12-20T20:00 20 B (MCP): 6b260352b69b913abb9e6427
-- x 2026-12-20T20:00 20 D (MCP): 6b260352a35e6e409d9c8c43
-Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG 08:00 Story A, IG 18:30 Story B, FB 08:00 Story A, FB 18:30 Story B (held.json).
-
 ## 2026-12-20 (Sun) set, built in the 19 Dec main run
 - 20 A SUNDAY RECAP CAROUSEL, 7 slides `posters/2026-12-20_a_week-tips_01..07.jpg`, PDF `posters/docs/2026-12-20_a_week-tips.pdf`. Hook: full-bleed port-aerial-berth_01 under navy, day-tab list panel (MON machinery from China / TUE tiles from India / THU furniture from China / FRI goods from the UK / SAT steel from India). Tip slides: navy, Mon–Sat day-tab strip with the source day lit, headline, white icon card, teal NEXT STEP arrow line, source line. Slide 7 teal-to-navy WhatsApp CTA. Tips as first posted: 14 A machine-incentive, 15 A tile-certificate, 17 A furniture-packing, 18 C uk-myth, 19 B steel-lines (same sources). Tracked link: importing-furniture-from-china-to-kenya. QA: fixed (r1 hook too close to 13 Dec + DO THIS box repeat + dead space → new hook and NEXT STEP line; r2 headline contrast → navy band behind headline, r3 self-checked).
 - Story A `posters/stories/2026-12-20_a_week-tips_story.jpg` (native 9:16 hook; IG sticker → furniture page UTM instagram 2026-12-20_a). QA: fixed (r1 sticker zone, r2 contrast + scrim seam; r3 self-checked).
@@ -937,3 +857,17 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 - instagram 2027-01-02T08:00 2 A Story: 6b37e7c27dc5efb2735a9425
 - instagram 2027-01-02T18:30 2 B Story: 6b37e7c3392b2fb2d3d28893
 - Evening check 1 Jan: scheduled 4 held Instagram posts for 2 Jan (B, E, Story A, Story B); none still held.
+
+## 2027-01-03 (Sun) set, built in the 2 Jan main run
+- 3 A SUNDAY RECAP CAROUSEL, 7 slides `posters/2027-01-03_a_week-tips_01..07.jpg`, PDF `posters/docs/2027-01-03_a_week-tips.pdf`: tips of 28 A wont-run, 29 A year-2019, 30 C gas-quota, 31 A shelf-life, 1 D model-match (same sources, pages re-read today; 1 Jan A left out as ordered). Photos: container-wall-colour_01, steel-tanks-brewery_01, roro-ship-wallenius_01, refrigeration-compressor_01, drinks-crates-stacked_01, cable-drums_01. QA: fixed (slide 4 CO2 subscript).
+- Story A `posters/stories/2027-01-03_a_week-tips_story.jpg` (IG sticker: refrigerant quota page). QA: fixed (deadline with its year).
+- 3 A video `posters/videos/2027-01-03_a_week-tips.mp4` (+ _cover.jpg): gengetone; photo opening, paper end; 30 s; offset 4350; containers-dark-sky_01 and the same five photos. QA: fixed (ship clear of the logo, paper end card, CO2 subscript).
+- 3 B `posters/2027-01-03_b_three-rulebooks.jpg`: CTA "One container. Three rule books." (USA to Uganda through Mombasa): export filing names Uganda, Kenyan transit entry and bond, Ugandan taxes and certificates; truck-wideload-usa_01. Lane: transit, USA. Source: shipping-from-usa-to-uganda-via-mombasa/. QA: pass.
+- Story B `posters/stories/2027-01-03_b_three-rulebooks_story.jpg` (IG sticker: wa.me). QA: pass.
+- 3 B video `posters/videos/2027-01-03_b_three-rulebooks.mp4` (+ _cover.jpg): highlife; light opening, photo end; 30 s; offset 4350; truck-wideload-usa_01, truck-peterbilt-yellow_01, ship-cranes-dusk_01, graders-lowloader-dirt_01, excavator-lowloader_01. QA: fixed (fleet mark painted out of the truck photo).
+- 3 C `posters/2027-01-03_c_mesh-blank.jpg`: FILL IN THE BLANK "One missing word. Different duty?": galvanised ___ mesh (welded), what each invoice line must state, no rates shown; mesh-rolls-stacked_01. Lane: China. Source: importing-wire-mesh-and-fencing-from-china-to-kenya/. QA: fixed (headline states the stake, lighter photo, caption wording).
+- 3 D `posters/2027-01-03_d_binder-50.jpg`: CHECKLIST "Binder 50 tells customs nothing" (paint manufacturers): chemical name, CAS number, solids content, data sheet; pigment-paste-mixing_01. Lane: neutral, manufacturers. Source: clearing-agent-for-paint-manufacturers-kenya/. QA: pass.
+- 3 E `posters/2027-01-03_e_disc-speed.jpg`: QUESTION OF THE DAY "The disc fits. Can it take the speed?": disc maximum operating speed equal to or above the grinder's no-load speed; grinding-disc-sparks_01. Lane: India. Source: importing-grinding-and-cutting-discs-from-india-to-kenya/. QA: pass.
+- 3 link: import duty refund, 12 months from the payment date, customs duty only. Lane: compliance. Source: import-duty-refund-kenya/. QA: fixed (unsupported "many importers" removed).
+- New devices today: giant numeral filled with a photo, three-country rule table, tilted invoice with a blank, two speed bars. Avoid next week: tilted invoice, speed bars, photo-filled numeral.
+- Not used, free for later: welded mesh and barbed wire at 35% or USD 375 a tonne, paint resin excise, PVoC exemption for manufacturers (rates and fees not checked in the Gazette), lead limit in paint, rolls packed straight, cold-room parts on separate lines.

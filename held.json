@@ -1,0 +1,53 @@
+[
+ {
+  "label": "3 B",
+  "channel": "instagram",
+  "due": "2027-01-03T18:00",
+  "fact_source": "https://clearonlogistics.co.ke/shipping-from-usa-to-uganda-via-mombasa/",
+  "text": "Buying machinery in the USA for a site in Uganda? One container, three rule books. 🚛\n\nUSA: the export filing names the country of ultimate destination. For your cargo that is Uganda, not Kenya. A supplier who sees “Mombasa” on the booking can easily get it wrong.\n\nKenya: the container moves in transit, with a transit declaration and a bond. No Kenyan import duty is paid, as long as the goods leave Kenya as declared.\n\nUganda: settle the taxes, or the bond to a bonded warehouse, and the product certificates with your Ugandan customs agent early. The container can't leave the port for Uganda until the Uganda declaration is released.\n\nOne more check: a certificate rule for Kenya doesn't answer the question for Uganda. Goods on Uganda's compulsory standards list must be verified before shipment (checked January 2027).\n\nWe run the sea freight, the Kenyan transit and the trucking, 20ft or 40ft, as one job. Your Ugandan agent clears the goods into Uganda.\n\nChat with us on WhatsApp: send the invoice, the packing list and the final destination in Uganda, and we'll plan the route and quote it. Buying in China, Korea, India or Dubai for Uganda instead? Send us the same papers. Guide: link in bio.\n\n📞 +254 115007849 · 💬 WhatsApp: wa.me/254115007849 · ✉️ info@clearonlogistics.co.ke\n\n#UgandaImports #TransitCargo #Mombasa #USAToUganda #HeavyMachinery #ClearonLogistics",
+  "video": "posters/videos/2027-01-03_b_three-rulebooks.mp4",
+  "video_offset": 4350
+ },
+ {
+  "label": "3 E",
+  "channel": "instagram",
+  "due": "2027-01-03T20:30",
+  "fact_source": "https://clearonlogistics.co.ke/importing-grinding-and-cutting-discs-from-india-to-kenya/",
+  "text": "The disc fits the grinder. Can it take the speed? ⚙️\n\nStocking cutting and grinding discs from India? Check one number before you order. Every disc carries a maximum operating speed, and it must be equal to or higher than the no-load speed of the grinder. A disc run above its rating can burst.\n\nSo before you confirm a container line:\n• Ask the factory for the rated speed of each size\n• Compare it with the grinders your customers actually use\n• Ask for burst test reports with a batch number that matches the cartons\n• Ask for the expiry date: resin bonds age, so refuse old stock\n\nFresh production matters more for this product than for most hardware. Guide: link in bio.\n\n📞 +254 115007849 · 💬 WhatsApp: wa.me/254115007849 · ✉️ info@clearonlogistics.co.ke\n\nBuying discs with other hardware? Send us the packing list on WhatsApp, and we'll check the weight and the invoice lines before you book.\n\n#IndiaToKenya #Hardware #GrindingDiscs #KenyaWholesale #KenyaImports #ClearonLogistics",
+  "card": true,
+  "images": [
+   {
+    "path": "posters/2027-01-03_e_disc-speed.jpg",
+    "alt": "The disc fits. Can it take the speed? The disc's maximum operating speed must be equal to or higher than the grinder's no-load speed. A disc run above its rating can burst. Photo of a grinding disc throwing sparks."
+   }
+  ]
+ },
+ {
+  "label": "3 A Story",
+  "channel": "instagram",
+  "due": "2027-01-03T08:00",
+  "fact_source": "https://clearonlogistics.co.ke/hfc-refrigerant-import-quota-kenya/",
+  "story": true,
+  "images": [
+   {
+    "path": "posters/stories/2027-01-03_a_week-tips_story.jpg",
+    "alt": "This week's 5 import tips: food processing lines, used vehicles, refrigerant gases, food and drinks, transformers and cable"
+   }
+  ],
+  "link": "https://clearonlogistics.co.ke/hfc-refrigerant-import-quota-kenya/"
+ },
+ {
+  "label": "3 B Story",
+  "channel": "instagram",
+  "due": "2027-01-03T18:30",
+  "fact_source": "https://clearonlogistics.co.ke/shipping-from-usa-to-uganda-via-mombasa/",
+  "story": true,
+  "images": [
+   {
+    "path": "posters/stories/2027-01-03_b_three-rulebooks_story.jpg",
+    "alt": "One container, three rule books: shipping from the USA to Uganda through Mombasa"
+   }
+  ],
+  "link": "https://wa.me/254115007849"
+ }
+]

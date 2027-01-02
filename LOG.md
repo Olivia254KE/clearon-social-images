@@ -871,3 +871,34 @@ Held for the 20:51 evening check (10-post caps): IG 18:00 B Reel, IG 20:30 E, IG
 - 3 link: import duty refund, 12 months from the payment date, customs duty only. Lane: compliance. Source: import-duty-refund-kenya/. QA: fixed (unsupported "many importers" removed).
 - New devices today: giant numeral filled with a photo, three-country rule table, tilted invoice with a blank, two speed bars. Avoid next week: tilted invoice, speed bars, photo-filled numeral.
 - Not used, free for later: welded mesh and barbed wire at 35% or USD 375 a tonne, paint resin excise, PVoC exemption for manufacturers (rates and fees not checked in the Gazette), lead limit in paint, rolls packed straight, cold-room parts on separate lines.
+
+### Scheduled by publish.py (2027-01-02 07:20 EAT)
+- instagram 2027-01-03T07:30 3 A: 6b387b097dc5efb2739aefd5
+- tiktok 2027-01-03T07:30 3 A: 6b387b0a5871fb99d5ca3ced
+- youtube 2027-01-03T07:30 3 A: 6b387b0a5871fb99d5ca3cfb
+- instagram 2027-01-03T10:00 3 C: 6b387b0a57624d7ef71ffc4d
+- tiktok 2027-01-03T10:00 3 C: 6b387b0b4ded4d9c9151bf3e
+- instagram 2027-01-03T13:00 3 D: 6b387b0b5491fab35083eb43
+- tiktok 2027-01-03T13:00 3 D: 6b387b0b7dc5efb2739aefd8
+- tiktok 2027-01-03T18:00 3 B: 6b387b0c7dc5efb2739aefd9
+- tiktok 2027-01-03T20:30 3 E: 6b387b0c5871fb99d5ca3ff6
+
+### Scheduled this run, Buffer connector (2027-01-03)
+- x 08:00 link 6b387b3f57624d7ef7201165; facebook 10:00 link 6b387b414ded4d9c9151cdcd; x 10:30 A 6b387b427dc5efb2739b039f; linkedin 11:00 link 6b387b427dc5efb2739b03a1; x 12:00 C 6b387b427dc5efb2739b03a3; facebook 13:00 A 6b387b435871fb99d5ca5bff; linkedin 13:00 A PDF 6b387b434ded4d9c9151cf66; facebook 17:00 C 6b387b44392b2fb2d312c416; linkedin 17:00 B 6b387b4485d68a419c94dcb4; x 17:00 B 6b387b455871fb99d5ca5cc8; facebook 20:00 B 6b387b4657624d7ef720120a; x 20:00 D 6b387b464ded4d9c9151cf87.
+- Held in held.json (4, Instagram at 10 posts): 3 B Reel 18:00, E 20:30, Story A 08:00, Story B 18:30.
+
+### Failures (2 Jan main run)
+- No new failed posts. The 31 Dec LinkedIn PDF is already handled (its retry goes out on 2 Jan 13:00). The YouTube failures of 29 and 30 Dec were handled as reminders.
+
+### For the owner (2 Jan 2027)
+- Nothing new. Still open: issue #6 (cable seizure date, page still says August 2026 today), #5 (YouTube reminders waiting in Buffer: 3 from 31 Dec; the one from 1 Jan, "Sharing a container", must not be published), #3 (connector upload permission; posting by link still works, 12 of 12 today). Issue #4 looks done and can be closed.
+
+### Summary (main run 2027-01-02 06:51)
+1. Push check: OK ("Everything up-to-date"). 15 of 15 media links answer 200.
+2. Quality gate: a 7-slide carousel with PDF, 4 single images, 2 Stories, 2 videos and captions; one fresh reviewer, all pass after 2 rounds. Passed first time: B, D, E, Story B, six slides, captions A, B, D, E. Fixed: slide 4, C, Story A, both videos, captions C and link. Dropped: none. Music was measured, not heard.
+3. Slots for Sun 3 Jan: 21 set (Instagram 3, TikTok 5, X 5, Facebook 4, LinkedIn 3, YouTube 1 reminder set); 4 Instagram posts held for the 20:51 check. Sat 2 Jan was already full.
+4. New creative: see the devices line. Photos added: 12, 3 of them not used yet (CREDITS.md); other companies' names were painted out of three of them.
+5. Failed posts: none new.
+6. Seasonal: none (Sunday recap).
+7. Empty in the next 2 days: 4 Jan, for the next main run. Its A is ready: docs/ready/2027-01-04_a_lcl-explained.json. Monday also needs the trend review and follower counts.
+8. Owner action: nothing new; see "For the owner" above.
